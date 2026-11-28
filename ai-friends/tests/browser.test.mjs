@@ -103,8 +103,15 @@ test("desktop, tablet and mobile can open AI Friends, chat and return to the ori
       }
     });
     await page.goto(origin + prefix, { waitUntil: "domcontentloaded" });
-    await page.locator("#biggerButton").click();
-    await page.getByRole("link", { name: "Open AI Friends chat" }).click();
+    const mobile = viewport.width <= 1024;
+    const mobilePortal = page.getByRole("navigation", { name: "CHOOSE YOUR PATH" });
+    if (mobile) {
+      await page.getByRole("button", { name: "Choose your path", exact: true }).click();
+      await mobilePortal.getByRole("link", { name: "AI Friends", exact: true }).click();
+    } else {
+      await page.locator("#biggerButton").click();
+      await page.getByRole("link", { name: "Open AI Friends chat" }).click();
+    }
     await page.waitForURL(origin + prefix + "ai-friends/");
     assert.equal(await page.getByText("CHOOSE YOUR PATH", { exact: true }).count(), 0);
     const picker = page.locator("#friendsAgent");
@@ -263,8 +270,13 @@ test("desktop, tablet and mobile can open AI Friends, chat and return to the ori
     await page.waitForURL(origin + prefix + "#choose-your-path");
     assert.equal(await page.locator("#ai-friends").count(), 0);
     assert.ok(await page.locator("#universe").evaluate(element => element.classList.contains("open")));
-    assert.ok(await page.locator("#booksHotspot").isVisible());
-    assert.ok(await page.locator("#discoverHotspot").isVisible());
+    if (mobile) {
+      assert.ok(await mobilePortal.getByRole("link", { name: "Books", exact: true }).isVisible());
+      assert.ok(await mobilePortal.getByRole("button", { name: "Discover", exact: true }).isVisible());
+    } else {
+      assert.ok(await page.locator("#booksHotspot").isVisible());
+      assert.ok(await page.locator("#discoverHotspot").isVisible());
+    }
     await page.close();
   }
 });
