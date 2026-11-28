@@ -63,6 +63,7 @@ test("desktop, tablet and mobile can open AI Friends, chat and return to the ori
       SITE_ORIGIN: origin,
       TURNSTILE_SECRET: "test-only",
       CHAT_LIMIT: { limit: async () => ({ success: true }) },
+      GROUP_LIMIT: { limit: async () => ({ success: true }) },
       AI: { run: async (_model, options) => {
         calls.push(options.messages);
         if (unavailable) throw new Error("Provider unavailable");
@@ -111,7 +112,7 @@ test("desktop, tablet and mobile can open AI Friends, chat and return to the ori
     const dialog = await page.locator("#ai-friends").boundingBox();
     assert.equal(await page.locator("#ai-friends").evaluate(el => getComputedStyle(el).borderWidth), "0px");
     assert.ok(dialog.width > viewport.width * (viewport.width > 500 ? 0.6 : 0.9));
-    assert.equal(await picker.locator("option").count(), 8);
+    assert.equal(await picker.locator("option").count(), 9);
     await picker.selectOption("NX-20260919-AREN");
     assert.equal(await page.locator("#friendsPortrait").getAttribute("alt"), "AREN Noxis");
     assert.equal(await save.isEnabled(), false);
@@ -220,6 +221,43 @@ test("desktop, tablet and mobile can open AI Friends, chat and return to the ori
     });
     await page.getByText("Attachment: song-test.wav", { exact: true }).waitFor();
     assert.match(calls.at(-1)[0].content, /^You are Nyxin Noxis/);
+
+    const chatLog = page.locator("#friendsMessages");
+    const send = page.getByRole("button", { name: "Send", exact: true });
+    const composer = page.locator("#friendsMessage");
+    await picker.selectOption("masa-noxis");
+    assert.equal(await chatLog.locator("article").count(), 0);
+    await composer.fill("Ce lansăm prima dată?");
+    const roundStart = calls.length;
+    await send.click();
+    await chatLog.locator(".friends-speaker").nth(6).waitFor();
+    assert.equal(await chatLog.locator(".friends-message-user").count(), 1);
+    assert.equal(await chatLog.locator(".friends-speaker img").count(), 7);
+    assert.equal(calls.length - roundStart, 7);
+
+    const groupDownload = page.waitForEvent("download");
+    await save.click();
+    const groupTranscript = await readFile(await (await groupDownload).path(), "utf-8");
+    assert.match(groupTranscript, /Nyxin Noxis\nRăspuns/);
+    assert.match(groupTranscript, /Nyra Noxis\nRăspuns/);
+
+    await composer.fill("@Nyxin Ce propui?");
+    const targetedRequest = page.waitForRequest(chat);
+    await send.click();
+    const targetedData = (await targetedRequest).postDataJSON();
+    assert.equal(targetedData.agentId, "NX-20260601-NYXIN");
+    assert.equal(targetedData.history.length, 8);
+    await chatLog.locator(".friends-speaker").nth(7).waitFor();
+    assert.match(calls.at(-1)[0].content, /^You are Nyxin Noxis/);
+    assert.match(calls.at(-1).at(-1).content, /"speaker":"AREN Noxis"/);
+
+    await picker.selectOption("NX-20260601-NYXIN");
+    assert.equal(await chatLog.locator(".friends-message-user").count(), 1);
+    assert.equal(await chatLog.locator(".friends-speaker").count(), 0);
+    await picker.selectOption("masa-noxis");
+    assert.equal(await chatLog.locator(".friends-message-user").count(), 2);
+    await page.getByRole("button", { name: "Clear chat" }).click();
+    assert.equal(await chatLog.locator("article").count(), 0);
 
     await page.getByRole("link", { name: "Back to Choose Your Path" }).click();
     await page.waitForURL(origin + prefix + "#choose-your-path");

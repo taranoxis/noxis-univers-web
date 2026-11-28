@@ -17,3 +17,8 @@ binding = "AI"
 name = "CHAT_LIMIT"
 namespace_id = "48521001"
 simple = { limit = 8, period = 60 }
+
+[[ratelimits]]
+name = "GROUP_LIMIT"
+namespace_id = "48521002"
+simple = { limit = 3, period = 60 }

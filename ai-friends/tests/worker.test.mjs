@@ -188,3 +188,51 @@ test("long replies keep the poem and remove formatting markers from text", async
   }), env);
   assert.equal(next.status, 200);
 });
+
+test("group chat streams available replies while another agent is still thinking", { timeout: 5_000 }, async t => {
+  const { env, run, verify } = setup(t);
+  env.GROUP_LIMIT = { limit: async () => ({ success: true }) };
+  const slow = Promise.withResolvers();
+  run.mock.mockImplementation(async (_model, params) => {
+    const instruction = params.messages[0].content;
+    if (instruction.startsWith("You are Nyxar Noxis")) await slow.promise;
+    if (instruction.startsWith("You are Nyra Noxis")) throw new Error("Provider failed");
+    return { response: "O idee pentru publicare." };
+  });
+  const broadcast = {
+    ...valid,
+    group: true,
+    agentId: undefined,
+    history: [{ agentId: "NX-20260919-AREN", content: "Aș începe cu EP-ul." }],
+  };
+  const response = await worker.fetch(request(broadcast), env);
+  assert.match(response.headers.get("Content-Type"), /application\/x-ndjson/);
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  const replies = [];
+  try {
+    const first = await reader.read();
+    replies.push(JSON.parse(first.value));
+    assert.notEqual(replies[0].agentId, "NX-20260519-NYXAR");
+  } finally {
+    slow.resolve();
+  }
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    replies.push(JSON.parse(value));
+  }
+  assert.deepEqual(new Set(replies.map(({ agentId }) => agentId)), new Set(agents.keys()));
+  assert.deepEqual(replies.find(({ agentId }) => agentId === "NX-ID-NYRA"), { agentId: "NX-ID-NYRA", reply: "" });
+  assert.equal(verify.mock.callCount(), 1);
+  assert.equal(run.mock.callCount(), 7);
+  assert.match(run.mock.calls[0].arguments[1].messages.at(-1).content, /"speaker":"AREN Noxis"/);
+
+  const single = await worker.fetch(request({ ...broadcast, agentId: "NX-20260601-NYXIN" }), env);
+  assert.deepEqual(JSON.parse(await single.text()), { agentId: "NX-20260601-NYXIN", reply: "O idee pentru publicare." });
+  assert.equal(run.mock.callCount(), 8);
+
+  env.GROUP_LIMIT.limit = async () => ({ success: false });
+  assert.equal((await worker.fetch(request(broadcast), env)).status, 429);
+  assert.equal((await worker.fetch(request({ ...broadcast, history: [{ agentId: "invalid", content: "Hi" }] }), env)).status, 400);
+  assert.equal(run.mock.callCount(), 8);
+});

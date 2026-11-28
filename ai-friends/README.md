@@ -4,6 +4,10 @@ The existing AI Friends card opens a dedicated chat page. Its selector uses the 
 
 The site uses the public configuration in `config.js`. Empty values disable sending. The frontend holds each conversation in memory until the page is reloaded or the visitor clears the chat. Each request sends at most two previous exchanges and the new message to the Worker. The Worker validates Cloudflare Turnstile tokens, checks the site origin and applies per-IP rate limiting. It returns text only and does not store chat messages.
 
+Masa NOXIS sends a message to all seven agents with one verification. The Worker starts up to four inference requests at a time and sends replies as each finishes. A leading mention such as `@Nyxin` addresses one agent within the same conversation. Group rounds carry short excerpts from the previous two rounds so agents can discuss earlier replies. Group conversations stay in the browser's memory just like individual chats. A broadcast also uses a group rate limit of three rounds per minute per IP.
+
+Deploy the updated Worker with its `GROUP_LIMIT` binding before publishing the group-chat frontend. The updated Worker continues to accept the existing individual chat requests.
+
 ## Local verification
 
 From the repository root, with Node.js 22 or later:
