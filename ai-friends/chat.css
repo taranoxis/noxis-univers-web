@@ -134,6 +134,17 @@
   background: #254563a6;
 }
 
+#friendsMessages .friends-speaker {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+#friendsMessages .friends-speaker img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 #friendsMessages .friends-message p {
   margin: .3rem 0 0;
   white-space: pre-wrap;

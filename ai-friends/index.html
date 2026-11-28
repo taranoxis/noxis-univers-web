@@ -15,15 +15,17 @@
   </header>
   <div class="friends-picker">
     <img id="friendsPortrait" alt="" width="56" height="56" hidden>
-    <label>Choose a NOXIS agent
+    <label>Choose a conversation
       <select id="friendsAgent" autofocus>
-        <option value="">Choose an agent</option>
+        <option value="">Choose a conversation</option>
+        <option value="masa-noxis">Masa NOXIS · All agents</option>
       </select>
     </label>
   </div>
   <div id="friendsMessages" role="log" aria-label="Conversation" tabindex="0" hidden></div>
   <form id="friendsForm" hidden>
     <p class="friends-note">You’re chatting with AI. Messages, images and text files are sent to Cloudflare when you press Send. Songs are analyzed in your browser and only their timing and level measurements are shared. Please avoid sharing private information.</p>
+    <p id="friendsGroupHint" class="friends-note" hidden>Send a message to all seven agents. Start with a name like @Nyxin to ask one agent, or ask everyone to discuss earlier replies.</p>
     <label for="friendsMessage">Your message</label>
     <textarea id="friendsMessage" rows="2" maxlength="4000"></textarea>
     <div class="friends-attachment" id="friendsAttachment" hidden>

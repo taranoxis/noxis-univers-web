@@ -20,6 +20,9 @@ const removeFile = document.getElementById("friendsRemoveFile");
 const fileStatus = document.getElementById("friendsFileStatus");
 const verification = document.getElementById("friendsVerification");
 const status = document.getElementById("friendsStatus");
+const groupHint = document.getElementById("friendsGroupHint");
+const GROUP_ID = "masa-noxis";
+const group = { name: "Masa NOXIS", img: "../noxis-favicon.svg", history: [], draft: "", notice: "" };
 const agents = new Map();
 const configured = Boolean(endpoint && siteKey);
 let challengeLoad;
@@ -32,6 +35,10 @@ for (const { dataset } of document.querySelectorAll("#friendsRoster [data-agent-
   agents.set(agentId, { name, img, history: [], draft: "", notice: "" });
   picker.add(new Option(name, agentId));
 }
+
+const memberIds = [...agents.keys()];
+const mentions = new Map(memberIds.map(id => [agents.get(id).name.split(" ")[0].toLowerCase(), id]));
+agents.set(GROUP_ID, group);
 
 function updateControls() {
   const agent = agents.get(picker.value);
@@ -178,12 +185,24 @@ function codeBlock({ code, language }) {
   return block;
 }
 
-function appendMessage(agent, { role, content, attachment }) {
+function appendMessage(agent, { role, content, attachment, agentId }) {
   const line = document.createElement("article");
   line.className = "friends-message friends-message-" + role;
   const name = document.createElement("strong");
-  name.textContent = role === "assistant" ? agent.name : "You";
-  line.append(name);
+  const speaker = agents.get(agentId);
+  name.textContent = role === "assistant" ? (speaker ?? agent).name : "You";
+  if (speaker) {
+    const heading = document.createElement("header");
+    heading.className = "friends-speaker";
+    const image = document.createElement("img");
+    image.src = speaker.img;
+    image.alt = "";
+    image.width = image.height = 32;
+    heading.append(image, name);
+    line.append(heading);
+  } else {
+    line.append(name);
+  }
   const parts = role === "assistant" ? messageParts(content) : [{ text: content }];
   for (const part of parts) {
     if (part.text === undefined) line.append(codeBlock(part));
@@ -214,6 +233,9 @@ function showAgent() {
   portrait.hidden = !agent;
   messages.hidden = !agent;
   form.hidden = !agent || !configured;
+  groupHint.hidden = agent !== group;
+  if (agent === group) input.setAttribute("aria-describedby", groupHint.id);
+  else input.removeAttribute("aria-describedby");
   messages.replaceChildren();
   input.value = agent?.draft ?? "";
   if (agent) {
@@ -323,8 +345,8 @@ save.addEventListener("click", () => {
   const agent = agents.get(picker.value);
   if (!agent?.history.length) return;
 
-  const transcript = agent.history.map(({ role, content, attachment }) =>
-    (role === "assistant" ? agent.name : "You") + "\n" + content
+  const transcript = agent.history.map(({ role, content, attachment, agentId }) =>
+    (role === "assistant" ? (agents.get(agentId) ?? agent).name : "You") + "\n" + content
       + (attachment ? "\n[Attachment: " + attachment.name + "]" : "")
   ).join("\n\n");
   const agentName = agent.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -349,6 +371,78 @@ const errors = {
   429: "The chat has reached a usage limit. Please try again later.",
 };
 
+async function requestChat(body) {
+  const response = await fetch(endpoint, {
+    method: "POST",
+    credentials: "omit",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(75_000),
+  });
+  if (!response.ok) throw new Error(errors[response.status] || "");
+  return response;
+}
+
+function groupHistory() {
+  let turns = 0;
+  let start = group.history.length;
+  while (start > 0) {
+    if (group.history[--start].role === "user" && ++turns === 2) break;
+  }
+  return group.history.slice(start).map(({ agentId, content, attachment }) => ({
+    agentId,
+    content: (content || (attachment ? "[Attachment: " + attachment.name + "]" : "")).slice(0, 1_000),
+  }));
+}
+
+async function* groupReplies(response) {
+  if (!response.headers.get("Content-Type")?.startsWith("application/x-ndjson")) throw new Error();
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let pending = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const lines = (pending + value).split("\n");
+      pending = lines.pop();
+      for (const line of lines) yield JSON.parse(line);
+    }
+    if (pending) throw new Error();
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
+function appendGroupMessage(message) {
+  group.history.push(message);
+  if (picker.value === GROUP_ID) appendMessage(group, message);
+}
+
+async function sendToGroup(userMessage, token, recipient) {
+  const missing = new Set(recipient ? [recipient] : memberIds);
+  const response = await requestChat({
+    group: true, agentId: recipient, messages: [userMessage], history: groupHistory(), token,
+  });
+
+  let received = 0;
+  try {
+    for await (const { agentId, reply } of groupReplies(response)) {
+      if (!missing.has(agentId) || typeof reply !== "string" || !reply.trim()) continue;
+      if (received++ === 0) appendGroupMessage(userMessage);
+      appendGroupMessage({ role: "assistant", content: reply, agentId });
+      missing.delete(agentId);
+      if (picker.value === GROUP_ID) updateControls();
+    }
+  } catch (error) {
+    if (!received) throw error;
+  }
+  if (!received) throw new Error();
+  return missing.size
+    ? "No reply from " + [...missing].map(id => agents.get(id).name).join(", ") + "."
+    : "";
+}
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const agentId = picker.value;
@@ -357,6 +451,12 @@ form.addEventListener("submit", async event => {
   if (!configured || !agent || (!content && !agent.attachment) || agent.readingFile || !token || busy) return;
 
   const attachment = agent.attachment;
+  const mention = agent === group ? content.match(/^@([\p{L}\p{N}_-]+)/u)?.[1] : undefined;
+  const recipient = mention && mentions.get(mention.toLowerCase());
+  if (mention && !recipient) {
+    status.textContent = agent.notice = "Unknown agent. Try a name such as @Nyxin or @AR_IN.";
+    return;
+  }
   const prompt = content || (attachment?.song
     ? "Use the measured audio timeline to suggest visual scene changes. Distinguish measured changes from creative suggestions."
     : "");
@@ -366,30 +466,27 @@ form.addEventListener("submit", async event => {
   token = undefined;
   busy = true;
   input.readOnly = true;
-  agent.notice = agent.name + " is replying…";
+  agent.notice = agent === group && !recipient
+    ? "Masa NOXIS is replying…"
+    : (agents.get(recipient) ?? agent).name + " is replying…";
   status.textContent = agent.notice;
   updateControls();
 
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      credentials: "omit",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        agentId,
-        messages: [...agent.history.slice(-4), userMessage],
-        token: challenge,
-      }),
-      signal: AbortSignal.timeout(75_000),
-    });
-    if (!response.ok) throw new Error(errors[response.status] || "");
-    const { reply } = await response.json();
-    if (typeof reply !== "string" || !reply.trim()) throw new Error();
-    agent.history.push(userMessage, { role: "assistant", content: reply });
+    if (agent === group) {
+      agent.notice = await sendToGroup(userMessage, challenge, recipient);
+    } else {
+      const response = await requestChat({
+        agentId, messages: [...agent.history.slice(-4), userMessage], token: challenge,
+      });
+      const { reply } = await response.json();
+      if (typeof reply !== "string" || !reply.trim()) throw new Error();
+      agent.history.push(userMessage, { role: "assistant", content: reply });
+      agent.notice = "";
+    }
     if (agent.draft === draft) agent.draft = "";
     if (agent.attachment === attachment) agent.attachment = undefined;
     agent.fileError = "";
-    agent.notice = "";
   } catch (error) {
     agent.notice = Object.values(errors).includes(error.message) ? error.message
       : "AI Friends is temporarily unavailable. Your message is ready to retry.";
@@ -398,7 +495,13 @@ form.addEventListener("submit", async event => {
     input.readOnly = false;
     window.turnstile.reset(widget);
     if (picker.value === agentId) {
-      showAgent();
+      if (agent === group) {
+        input.value = group.draft;
+        status.textContent = group.notice;
+        updateControls();
+      } else {
+        showAgent();
+      }
       input.focus();
     } else {
       updateControls();
