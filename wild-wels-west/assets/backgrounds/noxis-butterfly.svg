@@ -1,0 +1,33 @@
+/*
+ * NOXIS BUTTERFLY - brand mark of TARA NOXIS / NOXIS UNIVERS.
+ * Discreet violet butterfly inspired by the official EP cover.
+ * (Replace this SVG with the official brand asset if one is provided.)
+ */
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="NOXIS butterfly">
+  <defs>
+    <linearGradient id="nbfWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9b2f5"/>
+      <stop offset="0.45" stop-color="#8f5fe8"/>
+      <stop offset="1" stop-color="#4a2a9e"/>
+    </linearGradient>
+    <linearGradient id="nbfWing2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b39bef"/>
+      <stop offset="0.55" stop-color="#7444d4"/>
+      <stop offset="1" stop-color="#371f7e"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M59 48 C50 30 34 12 20 10 C6 8 2 20 6 34 C10 48 26 56 44 58 C30 60 18 66 14 76 C10 86 18 94 30 90 C44 86 54 72 58 58 Z"
+          fill="url(#nbfWing)" stroke="#241354" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M63 48 C72 30 88 12 102 10 C116 8 120 20 116 34 C112 48 96 56 78 58 C92 60 104 66 108 76 C112 86 104 94 92 90 C78 86 68 72 64 58 Z"
+          fill="url(#nbfWing2)" stroke="#241354" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M58 44 C50 30 40 18 30 14 M64 44 C72 30 82 18 92 14" stroke="#3b2a86" stroke-width="2" fill="none" opacity="0.7"/>
+    <ellipse cx="60" cy="50" rx="3.4" ry="16" fill="#1c1038"/>
+    <circle cx="60" cy="32" r="3.6" fill="#1c1038"/>
+    <path d="M58 30 C54 24 50 20 46 18 M62 30 C66 24 70 20 74 18" stroke="#1c1038" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="34" cy="26" r="2.4" fill="#e8ddff" opacity="0.85"/>
+    <circle cx="86" cy="26" r="2.4" fill="#e8ddff" opacity="0.85"/>
+    <circle cx="28" cy="70" r="2" fill="#e8ddff" opacity="0.7"/>
+    <circle cx="92" cy="70" r="2" fill="#e8ddff" opacity="0.7"/>
+  </g>
+</svg>
