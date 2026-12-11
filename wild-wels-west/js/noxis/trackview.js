@@ -28,6 +28,7 @@
     this.volume = parseFloat(localStorage.getItem("noxis-www-volume") || "0.9");
 
     this.audio = new Audio();
+    if (window.NoxisEQ) window.NoxisEQ.register(this.audio);
     this.audio.preload = "metadata";
     var el = this.el = {};
     root.querySelectorAll("[data-tv]").forEach(function (n) {
@@ -218,6 +219,7 @@
     }
     if (!this.audio.error) this.el.status.hidden = true;
     var activeTrack = this.track;
+    if (window.NoxisEQ) window.NoxisEQ.prepare(this.audio, true);
     var playback = this.audio.play();
     if (playback && playback.catch) playback.catch(function (error) {
       if (!automatic || self.track !== activeTrack || !self.audio.src || error.name !== "NotAllowedError") return;

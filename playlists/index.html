@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playlists · NOXIS Univers</title><link rel="icon" href="../assets/favicon.png?v=2"><link rel="stylesheet" href="style.css?v=1">
-<script defer src="../assets/noxis-sleep-global.js?v=3"></script><script type="module" src="player.mjs?v=1"></script></head>
+<script defer src="../assets/noxis-sleep-global.js?v=3"></script><link rel="stylesheet" href="../assets/noxis-eq.css?v=1"><script defer src="../assets/noxis-eq.js?v=1"></script><script type="module" src="player.mjs?v=2"></script></head>
 <body><main>
 <nav class="site"><a href="../">← NOXIS UNIVERS</a><a href="../?open=sleep-timer">☾ Sleep Timer</a></nav>
 <header><p class="eyebrow">TARA NOXIS · MUSIC</p><h1>Playlists</h1><p>Pick songs from different worlds and put them in your own order.</p></header>
 <section class="player" aria-label="Playlist player">
   <div><p class="eyebrow">NOW PLAYING</p><strong id="now">Choose a song to start</strong><small id="nowAlbum"></small></div>
   <audio id="player" controls controlslist="nodownload" preload="none" aria-label="Playlist audio"></audio>
-  <div class="player-steps"><button type="button" id="prev" disabled>‹ Previous</button><button type="button" id="next" disabled>Next ›</button><small id="timer" aria-live="off"></small></div>
+  <div class="player-steps"><button type="button" id="prev" disabled>‹ Previous</button><button type="button" id="next" disabled>Next ›</button><button type="button" class="noxis-eq-trigger" data-noxis-eq-open aria-label="Equalizer" aria-haspopup="dialog" aria-controls="noxisEqDialog">Equalizer</button><small id="timer" aria-live="off"></small></div>
 </section>
 <p id="status" role="status" class="status"></p>
 <div class="layout">

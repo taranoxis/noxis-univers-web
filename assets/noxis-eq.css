@@ -1,0 +1,39 @@
+.scene .noxis-eq-card{left:68%;top:54%;width:20%;height:20%;border-radius:16px}
+.scene .noxis-eq-card:focus-visible{outline:2px solid #82e1dd;outline-offset:3px}
+.noxis-eq-card-copy{position:absolute;inset:54% 3% 6%;display:grid;align-content:center;gap:.22em;text-align:center;background:linear-gradient(#050f18,#070b10);color:#f4e3ba;font:500 clamp(8px,1.3vw,23px)/1.08 Georgia,serif;text-shadow:0 1px 5px #000;pointer-events:none}
+.noxis-eq-card-copy small{color:#e1e9e9;font-size:.69em}
+.noxis-hero-pending .noxis-eq-card-copy{visibility:hidden}
+@media(max-aspect-ratio:4/5){.scene .noxis-eq-card{display:none}}
+.noxis-eq-trigger{min-height:42px;padding:.42rem .75rem;border:0;border-radius:0;background:transparent;color:#f4ddaa;font:inherit;cursor:pointer;white-space:nowrap}
+.noxis-eq-trigger:hover{color:#e0ffff;text-shadow:0 0 8px #77d6d688}
+.noxis-eq-trigger:focus-visible,#noxisEqDialog :focus-visible{outline:2px solid #88dcdd;outline-offset:3px}
+#noxisEqDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(34rem,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(17px,5vw,32px);border:0;border-radius:14px;color:#f7ecdb;background:radial-gradient(ellipse at 70% 8%,#211635 0,transparent 58%),linear-gradient(145deg,#101121,#07111b 78%);box-shadow:0 18px 90px #000b;font:400 1rem/1.35 Georgia,serif;color-scheme:dark;letter-spacing:normal;text-align:left}
+#noxisEqDialog::backdrop{background:#02050ac7}
+#noxisEqDialog .neq-head p{margin:0;color:#cbade6;font:600 .68rem/1.4 system-ui,sans-serif;letter-spacing:.23em}
+#noxisEqDialog h2{margin:.16rem 2rem .75rem 0;color:#f1d599;font:500 clamp(1.7rem,6vw,2.4rem)/1.05 Georgia,serif;letter-spacing:.02em}
+#noxisEqDialog .neq-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#f1d599;font:500 1.65rem/1 Georgia,serif;cursor:pointer}
+#noxisEqDialog .neq-toggle{display:flex;align-items:center;gap:.6rem;min-height:42px;color:#e7edf4;cursor:pointer}
+#noxisEqDialog .neq-toggle input{width:20px;height:20px;margin:0;accent-color:#7bcacc}
+#noxisEqDialog .neq-presets,#noxisEqDialog .neq-links{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+#noxisEqDialog .neq-presets button,#noxisEqDialog .neq-reset{min-height:42px;padding:.42rem .65rem;border:0;border-radius:0;background:transparent;color:#ede0c2;font:500 .92rem/1.05 Georgia,serif;cursor:pointer}
+#noxisEqDialog .neq-presets button[aria-pressed=true]{color:#e6ffff;text-decoration:underline;text-underline-offset:.35em;text-decoration-color:#76d1cd;text-shadow:0 0 9px #76d1cd88}
+#noxisEqDialog .neq-plot{display:block;width:100%;height:94px;margin:.45rem 0 .25rem;overflow:visible}
+#noxisEqDialog .neq-grid{stroke:#ad9ed431;fill:none;stroke-width:1}
+#noxisEqDialog .neq-curve{stroke:#88ddd8;fill:none;stroke-width:2}
+#noxisEqDialog .neq-star{fill:#fff0c3;stroke:#654e68;stroke-width:.7;filter:drop-shadow(0 0 4px #b58ce1)}
+#noxisEqDialog .neq-bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}
+#noxisEqDialog .neq-band{display:grid;justify-items:center;gap:.15rem;min-width:0;text-align:center;font-size:.82rem;color:#dbdce9}
+#noxisEqDialog .neq-band input{display:block;width:100%;height:42px;min-width:0;accent-color:#80cfd0;margin:0;cursor:ew-resize}
+#noxisEqDialog .neq-band output{font:500 .74rem/1.1 system-ui,sans-serif;color:#f1d599;white-space:nowrap}
+#noxisEqDialog .neq-resetline{display:flex;align-items:center;justify-content:space-between;margin-top:.7rem;gap:.5rem}
+#noxisEqDialog .neq-resetline small,#noxisEqDialog .neq-note{color:#c3c6d9}
+#noxisEqDialog .neq-note{margin:.68rem 0 .22rem;font-size:.86rem}
+#noxisEqDialog .neq-links{gap:.15rem .65rem}
+#noxisEqDialog .neq-links a{padding:.37rem 0;color:#efdcad;font-size:.85rem;text-underline-offset:.2em}
+@media(max-width:480px){
+  #noxisEqDialog .neq-presets button{padding-inline:.38rem;font-size:.81rem}
+  #noxisEqDialog .neq-plot{height:60px;margin-block:.1rem}
+  #noxisEqDialog .neq-bands{display:block}
+  #noxisEqDialog .neq-band{grid-template-columns:3rem minmax(0,1fr) 3rem;align-items:center;text-align:left}
+  #noxisEqDialog .neq-band input{height:38px;cursor:pointer}
+}

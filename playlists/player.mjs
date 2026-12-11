@@ -142,6 +142,7 @@ const catalog = new Map(songs.map(song => [song.id, song]));
 const key = 'noxis-univers:playlists-v1';
 const $ = id => document.getElementById(id);
 const audio = $('player');
+window.NoxisEQ?.register(audio);
 const sleep = window.NoxisSleep;
 const fresh = () => ({ active: 'default', lists: [{ id: 'default', name: 'My playlist', songs: [] }] });
 function restore() {
@@ -274,6 +275,7 @@ async function playSong(id, automatic = false) {
   current = id;
   audio.src = catalog.get(id).src;
   renderQueue();
+  window.NoxisEQ?.prepare(audio, true);
   try { await audio.play(); }
   catch {
     if (request === playRequest && !sleepStopped) notify('Playback could not start. Press Play again or choose another song.');

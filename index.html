@@ -2350,6 +2350,7 @@ button.hotspot,
 <link rel="stylesheet" href="ai-friends/chat.css">
 <style>.scene .wild-wels-west-hotspot{left:81%;top:73%;width:9%;height:17%;border-radius:48% 48% 12% 12%;z-index:25}.scene .wild-wels-west-hotspot:focus-visible{outline:2px solid #F0C76D;outline-offset:3px}@media(max-aspect-ratio:4/5){.scene .wild-wels-west-hotspot{position:fixed;left:auto;right:12px;top:auto;bottom:12px;width:auto;height:auto;padding:10px 12px;border:1px solid #73D9DE;border-radius:20px;background:#071522!important;color:#F4FBFC}.scene .wild-wels-west-hotspot:after{content:"WILD WELS WEST";font-size:11px}}</style>
 <link rel="stylesheet" href="assets/noxis-guestbook.css?v=2">
+<link rel="stylesheet" href="assets/noxis-eq.css?v=1">
 <style>
 .scene .noxis-playlists-card{left:31.5%;top:55.4%;width:18.2%;height:21.4%;border-radius:16px}
 .scene .noxis-playlists-card:focus-visible{outline:2px solid #73d9de;outline-offset:3px}
@@ -2489,6 +2490,7 @@ button.hotspot,
     <a class="hotspot music-video-hotspot" href="music-video/" aria-label="Music and Video Studio" style="left:9%;top:53.5%;width:19%;height:22%;border-radius:16px"></a>
     <a class="hotspot noxis-playlists-card" href="playlists/" aria-label="Playlists"></a>
     <button class="hotspot noxis-sleep-card" id="noxisSleepCard" type="button" aria-label="Sleep Timer" aria-haspopup="dialog" aria-controls="noxisSleepDialog"></button>
+    <button class="hotspot noxis-eq-card" id="noxisEqCard" type="button" data-noxis-eq-open aria-label="Equalizer" aria-haspopup="dialog" aria-controls="noxisEqDialog"><span class="noxis-eq-card-copy">NOXIS EQUALIZER<small>Shape the sound of the universe.</small></span></button>
     <a class="hotspot home-books-hotspot" href="books/" aria-label="Books"></a>
     <a class="hotspot home-ai-hotspot" href="ai-tools/" aria-label="AI Tools: AI Release Assistant"></a>
     <a class="hotspot home-tv-card" href="noxis-tv/" aria-label="NOXIS TV — Play music with a video or cover"></a>
@@ -2529,7 +2531,7 @@ button.hotspot,
       <p>
         Noxis Univers already brings together music,
         video, playlists, local media, sleep timer
-        and a real Android equalizer.
+        and a web equalizer for its music players.
         <br><br>
         The universe is designed to grow toward books,
         AI Friends, music-video creation and future
@@ -5036,7 +5038,8 @@ if (returnPortal) {
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
 <link rel="stylesheet" href="assets/noxis-mobile.css?v=1">
-<script src="assets/noxis-mobile-guestbook.js?v=3"></script>
+<script src="assets/noxis-mobile-guestbook.js?v=4"></script>
+<script defer src="assets/noxis-eq.js?v=1"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
   <div class="sleep-face">

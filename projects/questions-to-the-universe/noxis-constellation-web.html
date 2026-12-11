@@ -187,6 +187,8 @@ h1{font-family:Cinzel,serif;margin-top:6px;font-size:clamp(1.02rem,5vw,2.9rem);f
 @media(max-width:640px){header{padding-top:62px}}
 
 </style>
+<link rel="stylesheet" href="../../assets/noxis-eq.css?v=1">
+<style>#player .noxis-eq-trigger{min-width:36px;padding:0 .45rem;font-size:.73rem;line-height:1;height:36px;min-height:36px}</style>
 </head>
 <body>
 <a id="homeBack" href="../../index.html" aria-label="Back to main page">← Back</a>
@@ -258,6 +260,7 @@ h1{font-family:Cinzel,serif;margin-top:6px;font-size:clamp(1.02rem,5vw,2.9rem);f
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12z"/></svg>
           </button>
           <button id="lyricsBtn">Lyrics</button>
+          <button type="button" class="noxis-eq-trigger" data-noxis-eq-open aria-label="Equalizer" aria-haspopup="dialog" aria-controls="noxisEqDialog">EQ</button>
         </div>
       </div>
     </div>
@@ -386,6 +389,7 @@ addEventListener("keydown",e=>{
 window.KARAOKE=K;window.lyricsTick=lyricsTick;window.renderLyrics=renderLyrics;window.karaokeStart=startEdit;window.karaokeExit=exitEdit;
 })();
 </script>
+<script src="../../assets/noxis-eq.js?v=1"></script>
 <script>
 /* ================= TARA NOXIS — standalone engine ================= */
 const TRACKS=[
@@ -533,7 +537,7 @@ const engine={
     this.ctx=new AC();
     this.master=this.ctx.createGain();this.master.gain.value=0;
     const comp=this.ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=4;
-    this.master.connect(comp);comp.connect(this.ctx.destination);
+    this.master.connect(comp);if(window.NoxisEQ)window.NoxisEQ.connectOutput(this.ctx,comp,this.ctx.destination);else comp.connect(this.ctx.destination);
     const conv=this.ctx.createConvolver();
     const rate=this.ctx.sampleRate,len=(3.4*rate)|0,buf=this.ctx.createBuffer(2,len,rate);
     for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)*.5;}
@@ -557,7 +561,7 @@ const engine={
     return this.probeCache[id]=null;
   },
   async load(track,autoplay){
-    this.stopProc();if(this.el){this.el.pause();this.el.src="";this.el=null;}
+    this.stopProc();if(this.el){this.el.pause();window.NoxisEQ?.release(this.el);this.el.src="";this.el=null;}
     this.id=track.id;this.offset=0;this.dur=track.dur;
     const url=await this.probe(track.id);
     if(this.id!==track.id)return;
@@ -579,7 +583,7 @@ const engine={
     if(!this.id||globalSleepBlocked)return;const ctx=this.ensure();if(!ctx)return;
     if(ctx.state==="suspended")await ctx.resume();
     if(globalSleepBlocked)return;
-    if(this.mode==="file"&&this.el){try{await this.el.play();}catch(e){return;}}
+    if(this.mode==="file"&&this.el){window.NoxisEQ?.register(this.el,ctx);window.NoxisEQ?.prepare(this.el,true);try{await this.el.play();}catch(e){return;}}
     else this.startProc();
     if(globalSleepBlocked){if(this.el)this.el.pause();this.stopProc();return;}
     this.playing=true;this.startWall=performance.now()/1000;

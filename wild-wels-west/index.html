@@ -16,6 +16,7 @@
     .tv-sleep-clock { font-variant-numeric:tabular-nums; color:#88dbe0 }
     .tv-sleep-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
   </style>
+<link rel="stylesheet" href="../assets/noxis-eq.css?v=1">
 </head>
 <body data-view="cover">
 
@@ -172,6 +173,7 @@
           </div>
 
           <div class="tv-actions">
+            <button type="button" class="noxis-eq-trigger tv-action" data-noxis-eq-open aria-label="Equalizer" aria-haspopup="dialog" aria-controls="noxisEqDialog">Equalizer</button>
             <button class="tv-action" data-tv="lyricsBtn" aria-expanded="false" hidden>LYRICS</button>
             <a class="tv-action tv-action-gold" data-tv="buy" hidden>BUY THIS SONG</a>
           </div>
@@ -232,7 +234,8 @@
   <script src="js/noxis/galaxy3d.js?v=25"></script>
   <script src="js/noxis/galaxy2d.js?v=25"></script>
   <script src="../assets/noxis-sleep-global.js?v=3"></script>
-  <script src="js/noxis/trackview.js?v=sleep2"></script>
+  <script src="../assets/noxis-eq.js?v=1"></script>
+  <script src="js/noxis/trackview.js?v=eq1"></script>
   <script src="js/noxis/app.js?v=23b"></script>
 <script>
 (function(){
