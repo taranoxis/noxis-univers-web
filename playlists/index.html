@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playlists · NOXIS Univers</title><link rel="icon" href="../assets/favicon.png?v=2"><link rel="stylesheet" href="style.css?v=1">
+<script defer src="../assets/noxis-sleep-global.js?v=1"></script><script type="module" src="player.mjs?v=1"></script></head>
+<body><main>
+<nav class="site"><a href="../">← NOXIS UNIVERS</a><a href="../?open=sleep-timer">☾ Sleep Timer</a></nav>
+<header><p class="eyebrow">TARA NOXIS · MUSIC</p><h1>Playlists</h1><p>Pick songs from different worlds and put them in your own order.</p></header>
+<section class="player" aria-label="Playlist player">
+  <div><p class="eyebrow">NOW PLAYING</p><strong id="now">Choose a song to start</strong><small id="nowAlbum"></small></div>
+  <audio id="player" controls controlslist="nodownload" preload="none" aria-label="Playlist audio"></audio>
+  <div class="player-steps"><button type="button" id="prev" disabled>‹ Previous</button><button type="button" id="next" disabled>Next ›</button><small id="timer" aria-live="off"></small></div>
+</section>
+<p id="status" role="status" class="status"></p>
+<div class="layout">
+  <section class="pane" aria-labelledby="library-title">
+    <h2 id="library-title">Music library <small id="total"></small></h2>
+    <div class="filters">
+      <label>Album<select id="album"><option value="">All albums</option></select></label>
+      <label>Search songs<input type="search" id="search" placeholder="Song title"></label>
+    </div>
+    <ul class="songs" id="library"></ul>
+  </section>
+  <section class="pane" aria-labelledby="playlist-title">
+    <h2 id="playlist-title">Your playlists</h2>
+    <label>Playlist <select id="lists"></select></label>
+    <form id="create" class="create"><label>New playlist name<input id="name" maxlength="60" required placeholder="e.g. After midnight"></label><button type="submit">Create</button></form>
+    <div class="queue-tools"><button id="playList" type="button" disabled>▶ Play playlist</button><button id="removeList" type="button">Delete playlist</button></div>
+    <p class="local">Saved in this browser. No account needed.</p>
+    <ol class="songs queue" id="queue"></ol>
+  </section>
+</div></main></body></html>

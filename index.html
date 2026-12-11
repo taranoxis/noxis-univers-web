@@ -2351,6 +2351,8 @@ button.hotspot,
 <style>.scene .wild-wels-west-hotspot{left:81%;top:73%;width:9%;height:17%;border-radius:48% 48% 12% 12%;z-index:25}.scene .wild-wels-west-hotspot:focus-visible{outline:2px solid #F0C76D;outline-offset:3px}@media(max-aspect-ratio:4/5){.scene .wild-wels-west-hotspot{position:fixed;left:auto;right:12px;top:auto;bottom:12px;width:auto;height:auto;padding:10px 12px;border:1px solid #73D9DE;border-radius:20px;background:#071522!important;color:#F4FBFC}.scene .wild-wels-west-hotspot:after{content:"WILD WELS WEST";font-size:11px}}</style>
 <link rel="stylesheet" href="assets/noxis-guestbook.css?v=2">
 <style>
+.scene .noxis-playlists-card{left:31.5%;top:55.4%;width:18.2%;height:21.4%;border-radius:16px}
+.scene .noxis-playlists-card:focus-visible{outline:2px solid #73d9de;outline-offset:3px}
 .scene .noxis-sleep-card{left:50.1%;top:55.4%;width:18.25%;height:21.4%;border-radius:16px}
 .scene .noxis-sleep-card:focus-visible,#noxisSleepDialog :focus-visible{outline:2px solid #73d9de;outline-offset:3px}
 #noxisSleepDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(34rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:20px;padding:clamp(20px,5vw,36px);background:#081420f5;color:#f4fbfc;box-shadow:0 12px 70px #000b;font:400 1rem/1.5 Georgia,serif;color-scheme:dark}
@@ -2477,6 +2479,7 @@ button.hotspot,
 
     
     <a class="hotspot music-video-hotspot" href="music-video/" aria-label="Music and Video Studio" style="left:9%;top:53.5%;width:19%;height:22%;border-radius:16px"></a>
+    <a class="hotspot noxis-playlists-card" href="playlists/" aria-label="Playlists"></a>
     <button class="hotspot noxis-sleep-card" id="noxisSleepCard" type="button" aria-label="Sleep Timer" aria-haspopup="dialog" aria-controls="noxisSleepDialog"></button>
     <a class="hotspot home-books-hotspot" href="books/" aria-label="Books"></a>
     <a class="hotspot home-ai-hotspot" href="ai-tools/" aria-label="AI Tools: AI Release Assistant"></a>
@@ -5025,7 +5028,7 @@ if (returnPortal) {
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
 <link rel="stylesheet" href="assets/noxis-mobile.css?v=1">
-<script src="assets/noxis-mobile-guestbook.js?v=2"></script>
+<script src="assets/noxis-mobile-guestbook.js?v=3"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
   <h2 id="noxisSleepTitle">☾ Sleep Timer</h2>
@@ -5046,10 +5049,11 @@ if (returnPortal) {
     <a href="projects/questions-to-the-universe/noxis-constellation-web.html">Questions to the Universe</a>
     <a href="noxis-tv/">NOXIS TV</a>
     <a href="music-video/">Music &amp; Video Studio</a>
+    <a href="playlists/">Playlists</a>
   </nav>
 </dialog>
 <script src="assets/noxis-sleep-global.js?v=1"></script>
-<script type="module" src="assets/noxis-home-sleep.mjs?v=2"></script>
+<script type="module" src="assets/noxis-home-sleep.mjs?v=3"></script>
 <dialog id="book" aria-labelledby="book-title">
   <button type="button" class="close" data-close aria-label="Close Guestbook">×</button>
   <div class="eyebrow">NOXIS UNIVERS</div><h1 class="heading" id="book-title">Guestbook</h1>

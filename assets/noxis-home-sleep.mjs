@@ -38,3 +38,5 @@ cancel.addEventListener('click', () => {
 });
 timer.onExpire(() => { status.textContent = 'NOXIS Sleep Timer ended.'; });
 window.addEventListener('storage', () => { if (dialog.open) render(); });
+
+if (new URLSearchParams(location.search).get('open') === 'sleep-timer') card.click();
