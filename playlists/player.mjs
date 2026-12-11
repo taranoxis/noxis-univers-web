@@ -1,3 +1,5 @@
+import {readLibrary, readAudio, saveLocalTrack, removeLocalTrack} from './local-library.mjs?v=1';
+
 const songs = [
   {
     "id": "w:track-01",
@@ -139,6 +141,8 @@ const songs = [
   }
 ];
 const catalog = new Map(songs.map(song => [song.id, song]));
+const localAlbum = 'Your files';
+const localId = id => typeof id === 'string' && /^local:[a-z0-9-]{8,70}$/.test(id);
 const key = 'noxis-univers:playlists-v1';
 const $ = id => document.getElementById(id);
 const audio = $('player');
@@ -154,13 +158,15 @@ function restore() {
     for (const l of s.lists.slice(0, 40)) {
       if (!l || typeof l.id !== 'string' || seen.has(l.id) || typeof l.name !== 'string' || !l.name.trim() || !Array.isArray(l.songs)) continue;
       seen.add(l.id);
-      lists.push({ id: l.id, name: l.name.trim().slice(0, 60), songs: [...new Set(l.songs.filter(id => catalog.has(id)))] });
+      lists.push({ id: l.id, name: l.name.trim().slice(0, 60), songs: [...new Set(l.songs.filter(id => catalog.has(id) || localId(id)))] });
     }
     return lists.length ? { active: seen.has(s.active) ? s.active : lists[0].id, lists } : fresh();
   } catch { return fresh(); }
 }
 let state = restore();
-let current = null, sleepStopped = false, playRequest = 0;
+let current = null, playbackMode = 'playlist', sleepStopped = false, playRequest = 0;
+let activeObjectUrl = null;
+const activeQueue = () => playbackMode === 'playlist' ? selected().songs.filter(id => catalog.has(id)) : [];
 const selected = () => state.lists.find(l => l.id === state.active);
 const notify = text => { $('status').textContent = text; };
 function save() {
@@ -197,33 +203,50 @@ function renderLists() {
 function renderLibrary() {
   const album = $('album').value;
   const query = $('search').value.trim().toLocaleLowerCase();
-  const found = songs.filter(song => (!album || song.album === album) &&
+  const found = [...catalog.values()].filter(song => (!album || song.album === album) &&
     (!query || song.title.toLocaleLowerCase().includes(query)));
   const included = new Set(selected().songs);
   $('total').textContent = '(' + found.length + ')';
   $('library').replaceChildren(...(found.length ? found.map(song => {
     const item = make('li');
     const done = included.has(song.id);
+    const actions = make('div'); actions.className = 'actions library-actions';
+    const play = button('▶ Play', 'Play from library: ' + song.title, () => playSong(song.id, {mode:'single'}));
     const add = button(done ? 'Added' : '+ Add', 'Add ' + song.title, () => {
       selected().songs.push(song.id);
       add.disabled = true; add.textContent = 'Added';
-      notify('Added ' + song.title + '.');
-      save(); renderQueue();
-      const next = Array.from($('library').querySelectorAll('button:not(:disabled)')).find(b => item.compareDocumentPosition(b) & 4);
-      (next || $('search')).focus();
+      notify('Added ' + song.title + ' to ' + selected().name + '.');
+      save(); renderQueue(); play.focus();
     }, done);
-    item.append(title(song), add);
+    actions.append(play, add);
+    if (song.local) {
+      const forget = button('×', 'Remove local file: ' + song.title, () => forgetFile(song.id));
+      forget.className = 'forget-file'; actions.append(forget);
+    }
+    item.append(title(song), actions);
     return item;
   }) : [empty('No songs match.')]));
 }
 function renderPlayer() {
-  const ids = selected().songs;
+  const ids = activeQueue();
   const n = ids.indexOf(current);
+  const song = catalog.get(current);
   $('prev').disabled = n <= 0;
   $('next').disabled = n < 0 || n + 1 >= ids.length;
-  $('playList').disabled = !ids.length;
-  $('now').textContent = current ? catalog.get(current).title : 'Choose a song to start';
-  $('nowAlbum').textContent = current ? catalog.get(current).album : '';
+  $('playList').disabled = !selected().songs.some(id => catalog.has(id));
+  $('now').textContent = song ? song.title : 'Choose a song to start';
+  $('nowAlbum').textContent = song ? song.album + (playbackMode === 'single' ? ' · Single track' : ' · ' + selected().name) : '';
+}
+
+function updateNavigation() {
+  const playing = !audio.paused && !audio.ended;
+  for (const id of ['homeLink','sleepLink']) {
+    const link = $(id);
+    if (playing) link.target = '_blank';
+    else link.removeAttribute('target');
+  }
+  $('homeLink').textContent = playing ? 'NOXIS UNIVERS ↗' : '← NOXIS UNIVERS';
+  $('sleepLink').textContent = playing ? '☾ Sleep Timer ↗' : '☾ Sleep Timer';
 }
 function focusQueue(id, action) {
   const b = [...$('queue').querySelectorAll('button')].find(x => x.dataset.song === id && x.dataset.action === action && !x.disabled);
@@ -232,14 +255,14 @@ function focusQueue(id, action) {
 function renderQueue() {
   const ids = selected().songs;
   $('queue').replaceChildren(...(ids.length ? ids.map((id, i) => {
-    const song = catalog.get(id);
+    const song = catalog.get(id) || {title:'Local file unavailable', album:'Your files'};
     const item = make('li'); const actions = make('div'); actions.className = 'actions';
-    if (id === current) { item.classList.add('active'); item.setAttribute('aria-current', 'true'); }
-    const play = button('▶', 'Play ' + song.title, () => { playSong(id); focusQueue(id, 'play'); });
+    if (id === current && playbackMode === 'playlist') { item.classList.add('active'); item.setAttribute('aria-current', 'true'); }
+    const play = button('▶', 'Play ' + song.title, () => { playSong(id); focusQueue(id, 'play'); }, !catalog.has(id));
     const up = button('↑', 'Move up: ' + song.title, () => shift(i, -1), i === 0);
     const down = button('↓', 'Move down: ' + song.title, () => shift(i, 1), i + 1 === ids.length);
     const remove = button('×', 'Remove ' + song.title, () => {
-      if (current === id) resetPlayer();
+      if (current === id && playbackMode === 'playlist') resetPlayer();
       ids.splice(i, 1);
       notify('Removed ' + song.title + '.'); save(); renderQueue(); renderLibrary();
       if (ids.length) focusQueue(ids[Math.min(i, ids.length - 1)], 'remove');
@@ -258,34 +281,110 @@ function shift(index, delta) {
   if (n < 0 || n >= ids.length) return;
   const id = ids[index];
   [ids[n], ids[index]] = [ids[index], ids[n]];
-  notify('Moved ' + catalog.get(id).title + ' to ' + (n + 1) + '.');
+  notify('Moved ' + (catalog.get(id)?.title || 'local file') + ' to ' + (n + 1) + '.');
   save(); renderQueue(); focusQueue(id, delta > 0 ? 'down' : 'up');
 }
-function resetPlayer() {
-  playRequest++; audio.pause(); current = null;
+function clearSource() {
+  audio.pause();
   audio.removeAttribute('src'); audio.load();
+  if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+  activeObjectUrl = null;
 }
-async function playSong(id, automatic = false) {
+function resetPlayer() {
+  playRequest++; current = null; playbackMode = 'playlist';
+  clearSource(); updateNavigation();
+}
+async function playSong(id, {automatic = false, mode = 'playlist'} = {}) {
   sleep?.check();
   if (automatic && sleepStopped) return;
-  if (!catalog.has(id) || !selected().songs.includes(id)) return;
+  const song = catalog.get(id);
+  if (!song || (mode === 'playlist' && !selected().songs.includes(id))) return;
   const request = ++playRequest;
   if (!automatic) sleepStopped = false;
-  audio.pause();
-  current = id;
-  audio.src = catalog.get(id).src;
+  clearSource();
+  current = id; playbackMode = mode;
   renderQueue();
-  window.NoxisEQ?.prepare(audio, true);
-  try { await audio.play(); }
-  catch {
-    if (request === playRequest && !sleepStopped) notify('Playback could not start. Press Play again or choose another song.');
+  window.NoxisEQ?.prepare(audio, !automatic);
+  try {
+    let source = song.src;
+    if (song.local) {
+      const blob = await readAudio(id);
+      if (request !== playRequest || sleepStopped) return;
+      if (!(blob instanceof Blob) || !blob.size) {
+        notify('This local file is unavailable. Add the file again or choose another song.');
+        return;
+      }
+      source = activeObjectUrl = URL.createObjectURL(blob);
+    }
+    if (request !== playRequest || sleepStopped) return;
+    audio.src = source;
+    window.NoxisEQ?.prepare(audio, !automatic);
+    await audio.play();
+  } catch (error) {
+    if (request !== playRequest || sleepStopped) return;
+    notify(error?.name === 'NotAllowedError' ? 'Press Play on the audio bar to start.' :
+      'Playback could not start. Try another song or a different audio format.');
   }
 }
 function go(by, automatic = false) {
-  const ids = selected().songs;
+  const ids = activeQueue();
   const i = ids.indexOf(current) + by;
-  if (i >= 0 && i < ids.length) playSong(ids[i], automatic);
-  else if (automatic && !sleepStopped) notify('End of playlist.');
+  if (i >= 0 && i < ids.length && playbackMode === 'playlist') playSong(ids[i], {automatic});
+  else if (automatic && !sleepStopped && playbackMode === 'playlist') notify('End of playlist.');
+}
+
+const isAudioFile = file => file.size > 0 &&
+  (/^audio\//i.test(file.type) || /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|aif|aiff)$/i.test(file.name));
+const signature = file => JSON.stringify([file.name, file.size, file.lastModified]);
+const syncLocalLibrary = async () => {
+  const tracks = await readLibrary();
+  for (const song of tracks) {
+    if (!localId(song.id) || typeof song.title !== 'string') continue;
+    catalog.set(song.id, {...song, local:true, album:localAlbum});
+  }
+};
+
+async function importFiles(files) {
+  if (!files.length) return;
+  const choose = $('chooseAudio');
+  choose.disabled = true;
+  let added = 0, skipped = 0, failed = 0;
+  try {
+    await libraryReady;
+    const signatures = new Set([...catalog.values()].filter(x => x.local).map(x => x.signature));
+    for (const file of files) {
+      const sig = signature(file);
+      if (!isAudioFile(file) || signatures.has(sig)) { skipped++; continue; }
+      const track = {
+        id:'local:' + (crypto.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)),
+        title:file.name.replace(/\.[^.]+$/, '').trim().slice(0,200) || 'Audio file',
+        local:true, album:localAlbum, signature:sig
+      };
+      try {
+        await saveLocalTrack(track, file);
+        catalog.set(track.id, track); signatures.add(sig); added++;
+      } catch { failed++; }
+    }
+    if (added) { $('album').value = localAlbum; $('search').value = ''; renderLibrary(); renderQueue(); }
+    const parts = [];
+    if (added) parts.push(added + (added === 1 ? ' file saved in this browser.' : ' files saved in this browser.'));
+    if (skipped) parts.push(skipped + ' duplicate or unsupported ' + (skipped === 1 ? 'file skipped.' : 'files skipped.'));
+    if (failed) parts.push('Could not save ' + failed + (failed === 1 ? ' file. ' : ' files. ') + 'Browser storage may be full or unavailable.');
+    notify(parts.join(' '));
+  } finally { choose.disabled = false; choose.focus(); }
+}
+
+async function forgetFile(id) {
+  const song = catalog.get(id);
+  if (!song?.local || !window.confirm('Remove this saved copy from this browser and from any playlists that use it? Your original file is not changed.')) return;
+  try {
+    await removeLocalTrack(id);
+    if (current === id) resetPlayer();
+    catalog.delete(id);
+    for (const l of state.lists) l.songs = l.songs.filter(s => s !== id);
+    save(); renderLibrary(); renderQueue(); $('chooseAudio').focus();
+    notify('Removed the browser copy. Your original file was not changed.');
+  } catch { notify('Could not remove the saved copy. Try again.'); }
 }
 function renderTimer() {
   if (!sleep) return;
@@ -294,7 +393,16 @@ function renderTimer() {
   const t = r ? '☾ ' + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') : '';
   if ($('timer').textContent !== t) $('timer').textContent = t;
 }
-$('album').append(...[...new Set(songs.map(s => s.album))].map(a => new Option(a, a)));
+$('album').append(...[...new Set(songs.map(s => s.album)), localAlbum].map(a => new Option(a, a)));
+const libraryReady = syncLocalLibrary().then(() => { renderLibrary(); renderQueue(); }).catch(() => {
+  $('localMediaNote').textContent = 'Local storage is unavailable or full. NOXIS tracks still work.';
+});
+$('chooseAudio').addEventListener('click', () => $('audioFiles').click());
+$('audioFiles').addEventListener('change', event => {
+  const files = Array.from(event.target.files || []);
+  event.target.value = '';
+  void importFiles(files);
+});
 $('album').addEventListener('change', renderLibrary);
 $('search').addEventListener('input', renderLibrary);
 $('lists').addEventListener('change', () => { resetPlayer(); state.active = $('lists').value; save(); renderLibrary(); renderQueue(); });
@@ -316,12 +424,13 @@ $('removeList').addEventListener('click', () => {
   state.lists = state.lists.filter(l => l.id !== state.active); state.active = state.lists[0].id;
   notify('Playlist deleted.'); save(); renderLists(); renderLibrary(); renderQueue(); $('lists').focus();
 });
-$('playList').addEventListener('click', () => playSong(selected().songs[0]));
+$('playList').addEventListener('click', () => playSong(selected().songs.find(id => catalog.has(id))));
 $('prev').addEventListener('click', () => go(-1));
 $('next').addEventListener('click', () => go(1));
 audio.addEventListener('timeupdate', () => sleep?.check());
-audio.addEventListener('play', () => { if (!audio.paused) sleepStopped = false; });
-audio.addEventListener('ended', () => { sleep?.check(); if (!sleepStopped) go(1, true); });
+audio.addEventListener('play', () => { if (!audio.paused) sleepStopped = false; updateNavigation(); });
+audio.addEventListener('pause', updateNavigation);
+audio.addEventListener('ended', () => { updateNavigation(); sleep?.check(); if (!sleepStopped) go(1, true); });
 audio.addEventListener('error', () => { if (current && !sleepStopped) notify('This song could not load. Try another one.'); });
 sleep?.onExpire(() => {
   if (!current) return;
@@ -330,5 +439,6 @@ sleep?.onExpire(() => {
   notify('Sleep timer ended. Playback paused.');
 });
 const tick = setInterval(renderTimer, 1000);
-window.addEventListener('pagehide', event => { if (!event.persisted) clearInterval(tick); });
+window.addEventListener('pagehide', event => { if (!event.persisted) { clearInterval(tick); if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl); } });
 renderLists(); renderLibrary(); renderQueue(); renderTimer();
+
