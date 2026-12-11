@@ -8,6 +8,14 @@
   <link rel="icon" type="image/svg+xml" href="assets/backgrounds/noxis-butterfly.svg">
   <title>WILD WELS WEST | TARA NOXIS</title>
   <link rel="stylesheet" href="css/style.css?v=public1">
+  <style>
+    .tv-sleep { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .55rem; margin:.42rem 0 0; color:#e4e9f2; font-size:.78rem }
+    .tv-sleep label { white-space:nowrap; color:#e8c986 }
+    .tv-sleep select { min-height:2.55rem; max-width:100%; padding:.3rem .5rem; border:1px solid #a68a58; border-radius:.45rem; color:#f8eaca; background:#0b1521; color-scheme:dark; font:inherit }
+    .tv-sleep select:focus-visible { outline:2px solid #73d9de; outline-offset:3px }
+    .tv-sleep-clock { font-variant-numeric:tabular-nums; color:#88dbe0 }
+    .tv-sleep-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  </style>
 </head>
 <body data-view="cover">
 
@@ -149,6 +157,20 @@
             <span>Autoplay next planet</span>
           </label>
 
+          <div class="tv-sleep">
+            <label for="tvSleepTimer"><span aria-hidden="true">☾</span> Sleep timer</label>
+            <select id="tvSleepTimer" data-tv="sleep">
+              <option value="0">Off</option>
+              <option value="end">End of song</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">60 minutes</option>
+            </select>
+            <span class="tv-sleep-clock" data-tv="sleepClock" aria-hidden="true"></span>
+            <span class="tv-sleep-status" data-tv="sleepStatus" role="status"></span>
+          </div>
+
           <div class="tv-actions">
             <button class="tv-action" data-tv="lyricsBtn" aria-expanded="false" hidden>LYRICS</button>
             <a class="tv-action tv-action-gold" data-tv="buy" hidden>BUY THIS SONG</a>
@@ -209,7 +231,7 @@
   <script src="js/noxis/spiral-entry.js?v=21"></script>
   <script src="js/noxis/galaxy3d.js?v=25"></script>
   <script src="js/noxis/galaxy2d.js?v=25"></script>
-  <script src="js/noxis/trackview.js?v=4"></script>
+  <script src="js/noxis/trackview.js?v=sleep1"></script>
   <script src="js/noxis/app.js?v=23b"></script>
 <script>
 (function(){

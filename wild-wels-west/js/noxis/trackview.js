@@ -20,6 +20,10 @@
     this.root = root;
     this.track = null;
     this.seeking = false;
+    this.sleepDeadline = 0;
+    this.sleepInterval = null;
+    this.sleepEndTrack = null;
+    this.sleepExpired = false;
     this.volume = parseFloat(localStorage.getItem("noxis-www-volume") || "0.9");
 
     this.audio = new Audio();
@@ -43,6 +47,11 @@
 
     el.play.addEventListener("click", function () { self.togglePlay(); });
     el.stop.addEventListener("click", function () { self.stop(); });
+    if (el.sleep) {
+      el.sleep.addEventListener("change", function () { self.setSleepTimer(el.sleep.value); });
+      document.addEventListener("visibilitychange", function () { self._checkSleepTimer(); });
+      window.addEventListener("pageshow", function () { self._checkSleepTimer(); });
+    }
     el.autoplay.addEventListener("change", function () {
       try { localStorage.setItem("noxis-www-autoplay", el.autoplay.checked ? "on" : "off"); } catch (e) { /* session only */ }
     });
@@ -53,7 +62,7 @@
         a.currentTime = (parseFloat(el.progress.value) / 1000) * a.duration;
       }
     });
-    a.addEventListener("timeupdate", function () { self._tick(); });
+    a.addEventListener("timeupdate", function () { self._checkSleepTimer(); self._tick(); });
     a.addEventListener("loadedmetadata", function () {
       el.dur.textContent = U.formatTime(a.duration);
       self._tick();
@@ -63,6 +72,7 @@
     a.addEventListener("ended", function () {
       a.currentTime = 0;
       self._setPlayState(false);
+      if (self._checkSleepTimer(true)) return;
       if (self.track && el.autoplay.checked && self.onEnded) self.onEnded(self.track);
     });
     a.addEventListener("error", function () {
@@ -100,7 +110,9 @@
   /** Populate the view for a track (called before it becomes visible). */
   TrackView.prototype.open = function (track, catalog) {
     var el = this.el;
+    if (this.sleepEndTrack && this.sleepEndTrack !== track) this.setSleepTimer("0");
     this.track = track;
+    this._checkSleepTimer();
     var ep = catalog.ep;
 
     el.title.textContent = track.title;
@@ -189,6 +201,11 @@
   TrackView.prototype.play = function (automatic) {
     var self = this;
     if (!this.audio.src) return;
+    if (this._checkSleepTimer()) {
+      if (automatic) return;
+      this.sleepExpired = false;
+      this._showSleep("");
+    }
     if (!this.audio.error) this.el.status.hidden = true;
     var activeTrack = this.track;
     var playback = this.audio.play();
@@ -219,6 +236,53 @@
     this.audio.removeAttribute("src");
     try { this.audio.load(); } catch (e) { /* ignore */ }
     this._setPlayState(false);
+  };
+
+  TrackView.prototype._showSleep = function (text, announcement) {
+    if (!this.el.sleep) return;
+    if (this.el.sleepClock.textContent !== text) this.el.sleepClock.textContent = text;
+    if (announcement !== undefined) this.el.sleepStatus.textContent = announcement;
+  };
+
+  TrackView.prototype.setSleepTimer = function (value) {
+    var self = this;
+    if (!this.el.sleep) return;
+    if (this.sleepInterval !== null) clearInterval(this.sleepInterval);
+    this.sleepInterval = null;
+    this.sleepDeadline = 0;
+    this.sleepEndTrack = null;
+    this.sleepExpired = false;
+    if (value === "end" && this.track && this.audio.src) {
+      this.sleepEndTrack = this.track;
+      this._showSleep("At song end", "Playback will stop after this song.");
+    } else if (["15", "30", "45", "60"].indexOf(value) !== -1) {
+      this.sleepDeadline = Date.now() + Number(value) * 60000;
+      this._showSleep("", "Sleep timer set for " + value + " minutes.");
+      this._checkSleepTimer();
+      this.sleepInterval = setInterval(function () { self._checkSleepTimer(); }, 500);
+    } else {
+      this.el.sleep.value = "0";
+      this._showSleep("", "Sleep timer off.");
+    }
+  };
+
+  TrackView.prototype._checkSleepTimer = function (songEnded) {
+    if (this.sleepExpired) return true;
+    if ((this.sleepDeadline && Date.now() >= this.sleepDeadline) ||
+        (songEnded && this.sleepEndTrack && this.sleepEndTrack === this.track)) {
+      this.setSleepTimer("0");
+      this.sleepExpired = true;
+      this.audio.pause();
+      this._setPlayState(false);
+      this._showSleep("Timer ended", "Sleep timer ended. Playback paused.");
+      return true;
+    }
+    if (this.sleepDeadline) {
+      var seconds = Math.ceil((this.sleepDeadline - Date.now()) / 1000);
+      var minutes = Math.floor(seconds / 60);
+      this._showSleep(minutes + ":" + String(seconds % 60).padStart(2, "0"));
+    }
+    return false;
   };
 
   TrackView.prototype._setVolume = function (v) {
