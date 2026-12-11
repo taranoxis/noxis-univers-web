@@ -20,8 +20,9 @@ function render() {
   const two = n => String(n).padStart(2, '0');
   const hours = Math.floor(seconds / 3600);
   remaining.textContent = (hours ? two(hours) + ':' : '') + two(Math.floor(seconds / 60) % 60) + ':' + two(seconds % 60);
-  minuteHand.setAttribute('transform', 'rotate(' + ((seconds % 3600) / 10) + ' 150 100)');
-  secondHand.setAttribute('transform', 'rotate(' + ((seconds % 60) * 6) + ' 150 100)');
+  // A countdown falls, but on a dial clockwise is positive.
+  minuteHand.setAttribute('transform', 'rotate(' + (-(seconds % 3600) / 10) + ' 150 100)');
+  secondHand.setAttribute('transform', 'rotate(' + (-(seconds % 60) * 6) + ' 150 100)');
 }
 card.addEventListener('click', () => {
   if (dialog.open) return;
