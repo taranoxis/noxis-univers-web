@@ -5,6 +5,9 @@ const form = document.getElementById('noxisSleepForm');
 const minutes = document.getElementById('noxisSleepMinutes');
 const cancel = document.getElementById('noxisSleepCancel');
 const remaining = document.getElementById('noxisSleepRemaining');
+const minuteHand = document.getElementById('noxisSleepMinuteHand');
+const secondHand = document.getElementById('noxisSleepSecondHand');
+let renderedSeconds = null;
 const status = document.getElementById('noxisSleepStatus');
 let refresh = null;
 function render() {
@@ -12,8 +15,13 @@ function render() {
   cancel.disabled = !state.deadline;
   const preselection = Math.max(0, Math.min(720, minutes.valueAsNumber || 0));
   const seconds = state.deadline ? Math.ceil(state.remaining / 1000) : Math.floor(preselection) * 60;
-  const formatted = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
-  if (remaining.textContent !== formatted) remaining.textContent = formatted;
+  if (seconds === renderedSeconds) return;
+  renderedSeconds = seconds;
+  const two = n => String(n).padStart(2, '0');
+  const hours = Math.floor(seconds / 3600);
+  remaining.textContent = (hours ? two(hours) + ':' : '') + two(Math.floor(seconds / 60) % 60) + ':' + two(seconds % 60);
+  minuteHand.setAttribute('transform', 'rotate(' + ((seconds % 3600) / 10) + ' 150 100)');
+  secondHand.setAttribute('transform', 'rotate(' + ((seconds % 60) * 6) + ' 150 100)');
 }
 card.addEventListener('click', () => {
   if (dialog.open) return;

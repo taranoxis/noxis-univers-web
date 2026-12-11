@@ -2372,7 +2372,12 @@ button.hotspot,
 #noxisSleepDialog .sleep-actions button{cursor:pointer}
 #noxisSleepDialog .sleep-actions button:disabled{opacity:.5;cursor:default}
 #noxisSleepStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#noxisSleepDialog .sleep-count{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);white-space:nowrap;color:#f4d598;font:600 clamp(1.3rem,5.6vw,2.1rem)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px #020508,0 0 2px #020508}
+#noxisSleepDialog .sleep-hands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#noxisSleepDialog .sleep-hand-minute{fill:#e9f4f8;filter:drop-shadow(0 0 2px #68b7db)}
+#noxisSleepDialog .sleep-hand-second{stroke:#f0c77b;stroke-width:1.55;stroke-linecap:round;filter:drop-shadow(0 0 1.4px #d89248)}
+#noxisSleepDialog .sleep-hand-center{fill:#f4d598;stroke:#0a1322;stroke-width:1}
+#noxisSleepDialog .sleep-digital{text-align:center;margin:0 0 .85rem}
+#noxisSleepDialog .sleep-count{white-space:nowrap;color:#f4d598;font:500 clamp(1.7rem,6.6vw,2.75rem)/1.05 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.08em;text-shadow:0 0 12px #9b61382e}
 #noxisSleepDialog a{color:#efd589;text-underline-offset:.2em}
 @media(max-width:500px){#noxisSleepDialog .sleep-controls{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -5037,9 +5042,18 @@ if (returnPortal) {
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
   <div class="sleep-face">
-    <img class="sleep-cover" src="assets/noxis-sleep-cover.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
-    <span class="sleep-count" id="noxisSleepRemaining" role="timer" aria-label="Time remaining">30:00</span>
+    <img class="sleep-cover" src="assets/noxis-sleep-cover.webp?v=cosmos" alt="" width="900" height="600" loading="lazy" decoding="async">
+    <svg class="sleep-hands" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+      <g id="noxisSleepMinuteHand" transform="rotate(180 150 100)">
+        <path class="sleep-hand-minute" d="M150 40 L153.25 98 Q153.5 104 150 104 Q146.5 104 146.75 98 Z"/>
+      </g>
+      <g id="noxisSleepSecondHand" transform="rotate(0 150 100)">
+        <path class="sleep-hand-second" d="M150 27 V111"/>
+      </g>
+      <circle class="sleep-hand-center" cx="150" cy="100" r="3"/>
+    </svg>
   </div>
+  <div class="sleep-digital"><span class="sleep-count" id="noxisSleepRemaining" role="timer" aria-label="Time remaining">30:00</span></div>
   <h2 id="noxisSleepTitle">☾ Sleep Timer</h2>
   <p>Set a time for reading, listening or just browsing. When it ends, NOXIS pauses. You can continue where you left off.</p>
   <form id="noxisSleepForm" class="sleep-controls">
@@ -5054,7 +5068,7 @@ if (returnPortal) {
   <div id="noxisSleepStatus" role="status"></div>
 </dialog>
 <script src="assets/noxis-sleep-global.js?v=2"></script>
-<script type="module" src="assets/noxis-home-sleep.mjs?v=4"></script>
+<script type="module" src="assets/noxis-home-sleep.mjs?v=5"></script>
 <dialog id="book" aria-labelledby="book-title">
   <button type="button" class="close" data-close aria-label="Close Guestbook">×</button>
   <div class="eyebrow">NOXIS UNIVERS</div><h1 class="heading" id="book-title">Guestbook</h1>
