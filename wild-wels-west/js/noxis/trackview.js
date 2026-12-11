@@ -24,6 +24,7 @@
     this.sleepInterval = null;
     this.sleepEndTrack = null;
     this.sleepExpired = false;
+    this.globalSleepBlocked = false;
     this.volume = parseFloat(localStorage.getItem("noxis-www-volume") || "0.9");
 
     this.audio = new Audio();
@@ -44,6 +45,11 @@
     var self = this;
     var a = this.audio;
     var el = this.el;
+    if (window.NoxisSleep) window.NoxisSleep.onExpire(function () {
+      self.globalSleepBlocked = true;
+      a.pause();
+      self._setPlayState(false);
+    });
 
     el.play.addEventListener("click", function () { self.togglePlay(); });
     el.stop.addEventListener("click", function () { self.stop(); });
@@ -62,7 +68,7 @@
         a.currentTime = (parseFloat(el.progress.value) / 1000) * a.duration;
       }
     });
-    a.addEventListener("timeupdate", function () { self._checkSleepTimer(); self._tick(); });
+    a.addEventListener("timeupdate", function () { if (window.NoxisSleep) window.NoxisSleep.check(); self._checkSleepTimer(); self._tick(); });
     a.addEventListener("loadedmetadata", function () {
       el.dur.textContent = U.formatTime(a.duration);
       self._tick();
@@ -72,7 +78,8 @@
     a.addEventListener("ended", function () {
       a.currentTime = 0;
       self._setPlayState(false);
-      if (self._checkSleepTimer(true)) return;
+      if (window.NoxisSleep) window.NoxisSleep.check();
+      if (self.globalSleepBlocked || self._checkSleepTimer(true)) return;
       if (self.track && el.autoplay.checked && self.onEnded) self.onEnded(self.track);
     });
     a.addEventListener("error", function () {
@@ -201,6 +208,9 @@
   TrackView.prototype.play = function (automatic) {
     var self = this;
     if (!this.audio.src) return;
+    if (window.NoxisSleep) window.NoxisSleep.check();
+    if (automatic && this.globalSleepBlocked) return;
+    if (!automatic) this.globalSleepBlocked = false;
     if (this._checkSleepTimer()) {
       if (automatic) return;
       this.sleepExpired = false;

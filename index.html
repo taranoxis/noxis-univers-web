@@ -2360,8 +2360,13 @@ button.hotspot,
 #noxisSleepDialog .sleep-close{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:#f1d796;font-size:1.55rem;cursor:pointer}
 #noxisSleepDialog .sleep-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
 #noxisSleepDialog label{display:grid;gap:.22rem;min-width:0;color:#ead19a}
-#noxisSleepDialog select{width:100%;min-height:44px;background:#102131;color:#f4fbfc;padding:.45rem;border:1px solid #4d6976;border-radius:.5rem;font:inherit}
-#noxisSleepDialog audio{display:block;width:100%;min-height:52px}
+#noxisSleepDialog input,#noxisSleepDialog .sleep-actions button{min-height:44px;background:#102131;color:#f4fbfc;padding:.45rem .6rem;border:1px solid #4d6976;border-radius:.5rem;font:inherit}
+#noxisSleepDialog input{width:100%;max-width:9rem}
+#noxisSleepDialog .sleep-controls{align-items:end;grid-template-columns:minmax(5rem,9rem) minmax(0,1fr)}
+#noxisSleepDialog .sleep-actions,#noxisSleepDialog .sleep-links{display:flex;flex-wrap:wrap;gap:.45rem .75rem;align-items:center}
+#noxisSleepDialog .sleep-actions button{cursor:pointer}
+#noxisSleepDialog .sleep-actions button:disabled{opacity:.5;cursor:default}
+#noxisSleepStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #noxisSleepDialog .sleep-count{color:#85dce0;font-variant-numeric:tabular-nums;min-height:1.55em;margin:.6rem 0}
 #noxisSleepDialog a{color:#efd589;text-underline-offset:.2em}
 @media(max-width:500px){#noxisSleepDialog .sleep-controls{grid-template-columns:minmax(0,1fr)}}
@@ -5024,44 +5029,27 @@ if (returnPortal) {
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
   <h2 id="noxisSleepTitle">☾ Sleep Timer</h2>
-  <p>Choose a starting song, set your timer and press Play. With a time limit, the music continues to the next song until the timer ends.</p>
-  <div class="sleep-controls">
-    <label>WILD WELS WEST
-      <select id="noxisSleepSong" aria-label="Song">
-        <option value="wild-wels-west/assets/music/wild-wels-west.mp3">Wild Wels West</option>
-        <option value="wild-wels-west/assets/music/a-deep-hole-in-my-soul.mp3">A Deep Hole in My Soul</option>
-        <option value="wild-wels-west/assets/music/broken-dream-christmas-tree.mp3">A Broken Dream Under the Christmas Tree</option>
-        <option value="wild-wels-west/assets/music/midnight-collapse.mp3">Midnight Collapse</option>
-        <option value="wild-wels-west/assets/music/echoes-of-the-dawn.mp3">Echoes of the Dawn</option>
-        <option value="wild-wels-west/assets/music/a-december-day-in-wels.mp3">A December Day in Wels, That Cries</option>
-        <option value="wild-wels-west/assets/music/forgotten-tales-wels.mp3">Forgotten Tales – Wels</option>
-        <option value="wild-wels-west/assets/music/my-heart-beating-bitter-ice.mp3">My Heart Beating, Bitter Ice</option>
-        <option value="wild-wels-west/assets/music/the-quill-of-voice.mp3">The Quill of Voice</option>
-        <option value="wild-wels-west/assets/music/torn-pages-black-words.mp3">Torn Pages, Black Words</option>
-        <option value="wild-wels-west/assets/music/the-dragons-oath.mp3">The Dragon’s Oath</option>
-        <option value="wild-wels-west/assets/music/tears-unwept-wounds-unhealed.mp3">Tears Unwept, Wounds Unhealed</option>
-        <option value="wild-wels-west/assets/music/wounded-soul.mp3">Wounded Soul</option>
-        <option value="wild-wels-west/assets/music/only-the-shadow-remains.mp3">Only the Shadow Remains</option>
-        <option value="wild-wels-west/assets/music/the-unseen-face-of-longing.mp3">The Unseen Face of Longing</option>
-      </select>
+  <p>One timer for NOXIS playback. Start it here, then listen or watch in any of the NOXIS players below.</p>
+  <form id="noxisSleepForm" class="sleep-controls">
+    <label>Minutes
+      <input id="noxisSleepMinutes" type="number" inputmode="numeric" min="1" max="720" step="1" value="30" required>
     </label>
-    <label>Stop playback
-      <select id="noxisSleepDuration" aria-label="Stop playback">
-        <option value="end">At the end of the song</option>
-        <option value="15">After 15 minutes</option>
-        <option value="30">After 30 minutes</option>
-        <option value="45">After 45 minutes</option>
-        <option value="60">After 60 minutes</option>
-        <option value="0">No timer</option>
-      </select>
-    </label>
-  </div>
-  <audio id="noxisSleepAudio" controls controlslist="nodownload" preload="none" aria-label="Sleep Timer player"></audio>
-  <p class="sleep-count" id="noxisSleepRemaining" aria-live="off"></p>
+    <div class="sleep-actions">
+      <button type="submit">Start timer</button>
+      <button type="button" id="noxisSleepCancel" disabled>Turn off</button>
+    </div>
+  </form>
+  <p class="sleep-count" id="noxisSleepRemaining" aria-live="off">Timer off.</p>
   <div id="noxisSleepStatus" role="status"></div>
-  <a href="wild-wels-west/">Explore WILD WELS WEST</a>
+  <nav aria-label="NOXIS players" class="sleep-links">
+    <a href="wild-wels-west/">Wild Wels West</a>
+    <a href="projects/questions-to-the-universe/noxis-constellation-web.html">Questions to the Universe</a>
+    <a href="noxis-tv/">NOXIS TV</a>
+    <a href="music-video/">Music &amp; Video Studio</a>
+  </nav>
 </dialog>
-<script type="module" src="assets/noxis-home-sleep.mjs?v=1"></script>
+<script src="assets/noxis-sleep-global.js?v=1"></script>
+<script type="module" src="assets/noxis-home-sleep.mjs?v=2"></script>
 <dialog id="book" aria-labelledby="book-title">
   <button type="button" class="close" data-close aria-label="Close Guestbook">×</button>
   <div class="eyebrow">NOXIS UNIVERS</div><h1 class="heading" id="book-title">Guestbook</h1>

@@ -521,6 +521,7 @@ const coverEls=[];
 })();
 
 /* ---------- procedural audio engine ---------- */
+let globalSleepBlocked=false;
 const hz=m=>440*Math.pow(2,(m-69)/12);
 const engine={
   ctx:null,master:null,wet:null,dry:null,voices:[],timer:null,nextT:0,step:0,cfg:null,
@@ -563,7 +564,7 @@ const engine={
     if(url){
       this.mode="file";
       const el=new Audio(url);el.volume=Math.pow(this.effVol(),1.6);
-      el.addEventListener("ended",()=>{this.playing=false;ui.playing(false);advance(1,true);});
+      el.addEventListener("ended",()=>{window.NoxisSleep?.check();this.playing=false;ui.playing(false);if(!globalSleepBlocked)advance(1,true);});
       el.addEventListener("loadedmetadata",()=>{if(isFinite(el.duration)&&el.duration>0){this.dur=el.duration;ui.time(this.getTime(),this.dur);}});
       this.el=el;
       document.getElementById("pMode").style.display="inline";
@@ -574,10 +575,13 @@ const engine={
   fade(target,sec){const g=this.master.gain,t=this.ctx.currentTime;
     g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(target,t+sec);},
   async play(){
-    if(!this.id)return;const ctx=this.ensure();if(!ctx)return;
+    window.NoxisSleep?.check();
+    if(!this.id||globalSleepBlocked)return;const ctx=this.ensure();if(!ctx)return;
     if(ctx.state==="suspended")await ctx.resume();
+    if(globalSleepBlocked)return;
     if(this.mode==="file"&&this.el){try{await this.el.play();}catch(e){return;}}
     else this.startProc();
+    if(globalSleepBlocked){if(this.el)this.el.pause();this.stopProc();return;}
     this.playing=true;this.startWall=performance.now()/1000;
     this.fade(Math.pow(this.effVol(),1.6),1.1);ui.playing(true);
   },
@@ -715,6 +719,7 @@ async function select(i,autoplay){
   await engine.load(TRACKS[i],autoplay);
 }
 $("playBtn").addEventListener("click",async()=>{
+  window.NoxisSleep?.check(); globalSleepBlocked=false;
   if(!engine.id||(!engine.playing&&engine.getTime()===0)){await engine.load(TRACKS[cur],true);}
   else await engine.toggle();
 });
@@ -748,7 +753,7 @@ $("lyrics").addEventListener("click",e=>{if(e.target.id==="lyrics")$("lyrics").c
 addEventListener("keydown",e=>{
   if(e.target.tagName==="INPUT")return;
   if($("lyrics").classList.contains("open")&&e.key==="Escape"){$("lyrics").classList.remove("open");return;}
-  if(e.code==="Space"){e.preventDefault();if(!engine.id)engine.load(TRACKS[cur],true);else engine.toggle();}
+  if(e.code==="Space"){e.preventDefault();window.NoxisSleep?.check();globalSleepBlocked=false;if(!engine.id)engine.load(TRACKS[cur],true);else engine.toggle();}
   else if(e.code==="ArrowRight"&&e.altKey)advance(1);
   else if(e.code==="ArrowLeft"&&e.altKey)advance(-1);
 });
@@ -760,12 +765,14 @@ $("closeBtn").addEventListener("click",()=>{
   $("closeBtn").setAttribute("aria-label",im?"Show interface":"Immersive view");
 });
 /* time poller */
-setInterval(()=>{if(engine.playing)ui.time(engine.getTime(),engine.dur);if(engine.id&&window.lyricsTick)window.lyricsTick(engine.getTime());},180);
+setInterval(()=>{if(engine.playing)window.NoxisSleep?.check();if(engine.playing)ui.time(engine.getTime(),engine.dur);if(engine.id&&window.lyricsTick)window.lyricsTick(engine.getTime());},180);
 /* init */
 ui.select();ui.vol();setLyricsTrack(TRACKS[cur]);
 </script>
 
 <script>/* built-in original songs (base64) */
 window.NOXIS_AUDIO={};</script>
+<script src="../../assets/noxis-sleep-global.js?v=1"></script>
+<script>window.NoxisSleep?.onExpire(()=>{globalSleepBlocked=true;engine.pause();if(engine.el)engine.el.pause();engine.stopProc();});</script>
 </body>
 </html>

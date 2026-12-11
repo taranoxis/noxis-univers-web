@@ -59,6 +59,7 @@
       main { padding-bottom:env(safe-area-inset-bottom); }
     }
 </style>
+  <script defer src="../assets/noxis-sleep-global.js?v=1"></script>
   <script defer src="player.js?v=cover"></script>
 </head>
 <body>
@@ -97,5 +98,6 @@
       </section>
     </div>
   </main>
+<script>document.addEventListener("DOMContentLoaded", function () { if (window.NoxisSleep) window.NoxisSleep.watchMedia(document.getElementById("video"), document.getElementById("music")); });</script>
 </body>
 </html>
