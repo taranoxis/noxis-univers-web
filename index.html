@@ -2489,7 +2489,23 @@ button.hotspot,
   ✦ &nbsp; Visits to the Universe: <span></span>
 </footer>
 <style>
-#noxisHomeVisits { padding: .8rem 1rem calc(.8rem + env(safe-area-inset-bottom)); text-align:center; color:var(--gold); background:var(--bg); font-size:.8rem; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+#noxisHomeVisits {
+  position:fixed;
+  z-index:24;
+  left:max(12px,env(safe-area-inset-left));
+  bottom:max(12px,env(safe-area-inset-bottom));
+  padding:.42rem .65rem;
+  color:#f0d48e;
+  background:#06121e;
+  border:1px solid #9a7744;
+  border-radius:999px;
+  font-size:clamp(.65rem,1.3vw,.8rem);
+  line-height:1.2;
+  letter-spacing:.025em;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 2px 8px #0008;
+  pointer-events:none;
+}
 </style>
 <script src="assets/noxis-home-visits.js?v=1" defer></script>
 
