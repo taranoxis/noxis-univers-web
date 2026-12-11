@@ -5,6 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noxis Univers — Tara Noxis</title>
+<link rel="preload" as="image" href="assets/noxis-home-hero.webp" type="image/webp" fetchpriority="high">
+<script>document.documentElement.classList.add('noxis-hero-pending');</script>
+<style>
+#scene{background:#010307 url("data:image/webp;base64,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") center top / 100% 100% no-repeat}
+.noxis-hero-pending #scene .scene-bg,.noxis-hero-failed #scene .scene-bg{opacity:0}
+.noxis-hero-pending #scene .guestbook-entry{visibility:hidden}
+</style>
 
 <style>
 :root{
@@ -2356,9 +2363,23 @@ button.hotspot,
   <div class="scene" id="scene">
 
     <img
-      class="scene-bg"
-      src="assets/Kosmisches Noxis Univers App-Erlebnis.png"
+      class="scene-bg" id="noxisHeroArtwork"
+      src="assets/noxis-home-hero.webp"
+      width="1672" height="941" fetchpriority="high"
       alt="Noxis Univers 3D Interface">
+    <script>
+    (() => {
+      const image = document.getElementById('noxisHeroArtwork');
+      const root = document.documentElement;
+      function finish() {
+        root.classList.toggle('noxis-hero-failed', !image.naturalWidth);
+        root.classList.remove('noxis-hero-pending');
+      }
+      image.addEventListener('load', finish, { once: true });
+      image.addEventListener('error', finish, { once: true });
+      if (image.complete) finish();
+    })();
+    </script>
 
 
     <!-- QUESTIONS TO THE UNIVERSE - LEFT GALAXY -->
