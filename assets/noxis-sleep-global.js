@@ -7,6 +7,64 @@
   let rest = null;
   let restoreFocus = null;
   let sawActive = false;
+  const chimeKey = key + ':chimed';
+  const chimeMaxDelay = 20000;
+  let chimeAudio = null;
+  let chimedHere = 0;
+  let pendingChime = 0;
+
+  // Audio is unlocked by a real visitor action, not by opening the page.
+  function unlockChime() {
+    try {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return;
+      if (!chimeAudio || chimeAudio.state === 'closed') chimeAudio = new Context();
+      if (chimeAudio.state !== 'running') chimeAudio.resume().catch(() => {});
+    } catch (_) { /* the visual pause still works without sound */ }
+  }
+
+  function ringOnce(endedAt) {
+    if (!sawActive || chimeAudio?.state !== 'running' ||
+        Date.now() - endedAt > chimeMaxDelay ||
+        chimedHere === endedAt || pendingChime === endedAt) return;
+    const ring = () => {
+      if (persisted() !== endedAt || !sawActive || chimeAudio?.state !== 'running' ||
+          Date.now() - endedAt > chimeMaxDelay || chimedHere === endedAt) return;
+      try {
+        if (localStorage.getItem(chimeKey) === String(endedAt)) return;
+        localStorage.setItem(chimeKey, String(endedAt));
+      } catch (_) { /* local-only timer when storage is disabled */ }
+      chimedHere = endedAt;
+      try {
+        const ctx = chimeAudio;
+        const now = ctx.currentTime + 0.025;
+        const notes = [[784, 0, 0.3, 0.060], [1046.5, 0.16, 0.46, 0.046]];
+        for (const [pitch, delay, length, volume] of notes) {
+          for (const [ratio, level] of [[1, 1], [2.4, 0.10]]) {
+            const start = now + delay;
+            const tone = ctx.createOscillator();
+            const gain = ctx.createGain();
+            tone.type = 'sine';
+            tone.frequency.value = pitch * ratio;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(volume * level, start + 0.014);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+            tone.connect(gain); gain.connect(ctx.destination);
+            tone.onended = () => { tone.disconnect(); gain.disconnect(); };
+            tone.start(start); tone.stop(start + length + 0.01);
+          }
+        }
+      } catch (_) { /* an audio error must not interrupt the pause */ }
+    };
+    if (navigator.locks?.request) {
+      pendingChime = endedAt;
+      navigator.locks.request(chimeKey, ring)
+        .catch(ring)
+        .finally(() => { if (pendingChime === endedAt) pendingChime = 0; });
+    } else {
+      ring();
+    }
+  }
   function showRest() {
     if ((!sawActive && Date.now() - deadline > 300000) || !document.body || typeof HTMLDialogElement === 'undefined') return;
     if (!rest) {
@@ -68,6 +126,7 @@
       listener.fired = deadline;
       try { listener.fn(); } catch (_) { /* one player must not stop the others from pausing */ }
     }
+    ringOnce(deadline);
     return true;
   }
   function write(value) {
@@ -83,6 +142,7 @@
     now() { check(); return { deadline, remaining: Math.max(0, deadline - Date.now()) }; },
     start(minutes) {
       if (!Number.isInteger(minutes) || minutes < 1 || minutes > 720) return false;
+      unlockChime();
       write(Date.now() + minutes * 60000);
       return true;
     },
@@ -99,6 +159,14 @@
       return () => { stop(); media.forEach(el => { if (el) el.removeEventListener('timeupdate', check); }); };
     }
   });
+  // Following a link to another NOXIS page preserves the timer; a tap or
+  // keystroke there can unlock its chime too. One tab claims each deadline.
+  const armOnUse = () => {
+    if (deadline > Date.now() && chimeAudio?.state !== 'running') unlockChime();
+  };
+  window.addEventListener('pointerup', armOnUse, { capture: true, passive: true });
+  window.addEventListener('touchend', armOnUse, { capture: true, passive: true });
+  window.addEventListener('keydown', armOnUse, { capture: true });
   document.addEventListener('visibilitychange', check);
   window.addEventListener('pageshow', check);
   window.addEventListener('focus', check);
