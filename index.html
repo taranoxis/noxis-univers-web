@@ -2342,6 +2342,7 @@ button.hotspot,
 </style>
 <link rel="stylesheet" href="ai-friends/chat.css">
 <style>.scene .wild-wels-west-hotspot{left:81%;top:73%;width:9%;height:17%;border-radius:48% 48% 12% 12%;z-index:25}.scene .wild-wels-west-hotspot:focus-visible{outline:2px solid #F0C76D;outline-offset:3px}@media(max-aspect-ratio:4/5){.scene .wild-wels-west-hotspot{position:fixed;left:auto;right:12px;top:auto;bottom:12px;width:auto;height:auto;padding:10px 12px;border:1px solid #73D9DE;border-radius:20px;background:#071522!important;color:#F4FBFC}.scene .wild-wels-west-hotspot:after{content:"WILD WELS WEST";font-size:11px}}</style>
+<link rel="stylesheet" href="assets/noxis-guestbook.css?v=2">
 </head>
 
 <body>
@@ -2425,10 +2426,11 @@ button.hotspot,
       aria-label="Explore Features">
     </button>
 
-    <button
-      class="hotspot learn"
+    <button type="button"
+      class="hotspot learn guestbook-entry"
       id="learnButton"
-      aria-label="Learn More">
+      aria-haspopup="dialog" aria-controls="book">
+      <span aria-hidden="true">✦</span>Guestbook
     </button>
 
     
@@ -2883,8 +2885,7 @@ const exploreButton =
 const featuresButton =
   document.getElementById("featuresButton");
 
-const learnButton =
-  document.getElementById("learnButton");
+
 
 const moreButton =
   document.getElementById("moreButton");
@@ -2948,10 +2949,7 @@ function toggleInfo(){
 
 }
 
-learnButton.addEventListener(
-  "click",
-  toggleInfo
-);
+
 
 moreButton.addEventListener(
   "click",
@@ -4984,6 +4982,32 @@ if (returnPortal) {
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
 <link rel="stylesheet" href="assets/noxis-mobile.css?v=1">
-<script src="assets/noxis-mobile.js?v=1"></script>
+<script src="assets/noxis-mobile-guestbook.js?v=1"></script>
+<dialog id="book" aria-labelledby="book-title">
+  <button type="button" class="close" data-close aria-label="Close Guestbook">×</button>
+  <div class="eyebrow">NOXIS UNIVERS</div><h1 class="heading" id="book-title">Guestbook</h1>
+  <p class="subtle">Leave a note from your corner of the universe.</p>
+  <div class="comment"><strong>Messages from visitors</strong><div id="guestPublic" aria-live="polite"></div></div>
+  <form id="messageForm">
+    <label for="alias">Name or nickname</label><input id="alias" maxlength="40" autocomplete="nickname" required>
+    <label for="note">Your message</label><textarea id="note" minlength="3" maxlength="600" required></textarea>
+    <div class="actions"><button type="submit" class="primary">Leave a message</button><button type="button" class="secondary" id="showAccount" aria-expanded="false" aria-controls="account">Create an account</button></div>
+    <p class="subtle">No account needed. Messages appear only after review. If approved, your nickname and message will be public. Please don't include personal information.</p>
+    <div class="status" id="msgStatus" role="status"></div>
+  </form>
+  <section id="account" class="demo" aria-labelledby="account-title" hidden>
+    <h2 id="account-title">Create an account</h2>
+    <p class="subtle">A NOXIS account lets you see the status of your messages. Firebase handles sign-in and email verification. Your email stays out of the public Guestbook.</p>
+    <form id="guestAuth">
+      <label for="guestEmail">Email</label><input id="guestEmail" type="email" autocomplete="email" maxlength="254" required>
+      <label for="guestPassword">Password</label><div class="guest-password-row"><input id="guestPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><button type="button" class="secondary" id="guestPasswordToggle" aria-controls="guestPassword" aria-label="Show password">Show</button></div>
+      <div class="actions"><button type="submit" class="primary" id="guestAuthSubmit">Create account</button><button type="button" class="secondary" id="guestAuthSwitch">Already registered? Sign in</button><button type="button" class="secondary" id="guestReset">Reset password</button></div>
+    </form>
+    <div id="guestProfile" hidden><div id="guestOwn"></div><button type="button" class="secondary" id="guestSignout">Sign out</button></div>
+    <div id="guestModerator" hidden><h3>Moderation</h3><div id="guestQueue"></div></div>
+    <div id="acctStatus" role="status" class="status"></div>
+  </section>
+</dialog>
+<script type="module" src="assets/noxis-guestbook.mjs?v=2"></script>
 </body>
 </html>
