@@ -2357,8 +2357,10 @@ button.hotspot,
 .scene .noxis-sleep-card:focus-visible,#noxisSleepDialog :focus-visible{outline:2px solid #73d9de;outline-offset:3px}
 #noxisSleepDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(34rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:20px;padding:clamp(20px,5vw,36px);background:#081420f5;color:#f4fbfc;box-shadow:0 12px 70px #000b;font:400 1rem/1.5 Georgia,serif;color-scheme:dark}
 #noxisSleepDialog::backdrop{background:#010509ba}
-#noxisSleepDialog .sleep-face{position:relative;max-width:min(100%,52vh);margin:0 auto .6rem;border-radius:11px;overflow:hidden;background:#08121f;aspect-ratio:3/2}
-#noxisSleepDialog .sleep-cover{width:100%;height:100%;object-fit:contain;display:block}
+#noxisSleepDialog .sleep-face{position:relative;width:min(100%,55dvh,26rem);margin:0 auto .6rem;border-radius:11px;overflow:hidden;background:#080e1a;aspect-ratio:1}
+#noxisSleepDialog .sleep-art{width:100%;height:100%;display:block}
+#noxisSleepDialog .sleep-live-art,#noxisSleepDialog.is-running .sleep-idle-art{display:none}
+#noxisSleepDialog.is-running .sleep-live-art{display:inline}
 #noxisSleepDialog .sleep-close{z-index:1}
 #noxisSleepDialog h2{color:#f0d48e;margin:.2rem 2rem .2rem 0;font-size:clamp(1.45rem,6vw,2.1rem)}
 #noxisSleepDialog p{margin:.4rem 0 .85rem;color:#c5d3dd}
@@ -2372,12 +2374,8 @@ button.hotspot,
 #noxisSleepDialog .sleep-actions button{cursor:pointer}
 #noxisSleepDialog .sleep-actions button:disabled{opacity:.5;cursor:default}
 #noxisSleepStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#noxisSleepDialog .sleep-hands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#noxisSleepDialog .sleep-hand-minute{fill:#e9f4f8;filter:drop-shadow(0 0 2px #68b7db)}
-#noxisSleepDialog .sleep-hand-second{stroke:#f0c77b;stroke-width:1.55;stroke-linecap:round;filter:drop-shadow(0 0 1.4px #d89248)}
-#noxisSleepDialog .sleep-hand-center{fill:#f4d598;stroke:#0a1322;stroke-width:1}
-#noxisSleepDialog .sleep-digital{text-align:center;margin:0 0 .85rem}
-#noxisSleepDialog .sleep-count{white-space:nowrap;color:#f4d598;font:500 clamp(1.7rem,6.6vw,2.75rem)/1.05 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.08em;text-shadow:0 0 12px #9b61382e}
+#noxisSleepDialog .sleep-digital{position:absolute;inset:auto 0 7.85%;display:grid;place-items:center;pointer-events:none}
+#noxisSleepDialog .sleep-count{white-space:nowrap;color:#f5eef9;font:500 clamp(1.05rem,4.4vw,2rem)/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.14em;text-indent:.14em;text-shadow:0 2px 3px #010209,0 0 8px #c5b3e288}
 #noxisSleepDialog a{color:#efd589;text-underline-offset:.2em}
 @media(max-width:500px){#noxisSleepDialog .sleep-controls{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -5042,18 +5040,28 @@ if (returnPortal) {
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
   <div class="sleep-face">
-    <img class="sleep-cover" src="assets/noxis-sleep-cover.webp?v=planets" alt="" width="900" height="600" loading="lazy" decoding="async">
-    <svg class="sleep-hands" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
-      <g id="noxisSleepMinuteHand" transform="rotate(180 150 100)">
-        <path class="sleep-hand-minute" d="M150 40 L153.25 98 Q153.5 104 150 104 Q146.5 104 146.75 98 Z"/>
+    <svg class="sleep-art" viewBox="0 0 1254 1254" aria-hidden="true" focusable="false">
+      <defs>
+        <image id="noxisSleepSource" data-clock-src="assets/noxis-sigil-original.webp" width="1254" height="1254"/>
+        <clipPath id="noxisSleepHourCut"><path d="M183 339 Q306 389 412 405 L447 446 551 532 554 545 Q448 508 391 499 L356 498 315 442 269 397Z"/></clipPath>
+        <clipPath id="noxisSleepMinuteCut"><path d="M695 518 Q790 433 868 401 Q930 390 1159 282 Q982 377 914 427 Q870 458 796 482 L697 532Z"/></clipPath>
+        <clipPath id="noxisSleepSecondCut"><path d="M622 674 L630 674 630 740 640 772 630 798 630 874 635 883 630 889 627 964 623 889 618 883 623 874 623 798 614 772 623 740Z"/></clipPath>
+        <clipPath id="noxisSleepDigitsCut"><rect x="520" y="1098" width="216" height="59" rx="8"/></clipPath>
+        <image id="noxisSleepClean" data-clock-src="assets/noxis-sigil-clean.webp" width="1254" height="1254"/>
+      </defs>
+      <g class="sleep-idle-art">
+        <use href="#noxisSleepSource"/>
+        <use href="#noxisSleepClean" clip-path="url(#noxisSleepDigitsCut)"/>
       </g>
-      <g id="noxisSleepSecondHand" transform="rotate(0 150 100)">
-        <path class="sleep-hand-second" d="M150 27 V111"/>
+      <g class="sleep-live-art">
+        <use href="#noxisSleepClean"/>
+        <g id="noxisSleepHourHand"><use href="#noxisSleepSource" clip-path="url(#noxisSleepHourCut)"/></g>
+        <g id="noxisSleepMinuteHand"><use href="#noxisSleepSource" clip-path="url(#noxisSleepMinuteCut)"/></g>
+        <g id="noxisSleepSecondHand"><use href="#noxisSleepSource" clip-path="url(#noxisSleepSecondCut)"/></g>
       </g>
-      <circle class="sleep-hand-center" cx="150" cy="100" r="3"/>
     </svg>
+    <div class="sleep-digital"><span class="sleep-count" id="noxisSleepRemaining" role="timer" aria-label="Time remaining">30:00</span></div>
   </div>
-  <div class="sleep-digital"><span class="sleep-count" id="noxisSleepRemaining" role="timer" aria-label="Time remaining">30:00</span></div>
   <h2 id="noxisSleepTitle">☾ Sleep Timer</h2>
   <p>Set a time for reading, listening or just browsing. When it ends, NOXIS pauses. You can continue where you left off.</p>
   <form id="noxisSleepForm" class="sleep-controls">
@@ -5068,7 +5076,7 @@ if (returnPortal) {
   <div id="noxisSleepStatus" role="status"></div>
 </dialog>
 <script src="assets/noxis-sleep-global.js?v=2"></script>
-<script type="module" src="assets/noxis-home-sleep.mjs?v=6"></script>
+<script type="module" src="assets/noxis-home-sleep.mjs?v=7"></script>
 <dialog id="book" aria-labelledby="book-title">
   <button type="button" class="close" data-close aria-label="Close Guestbook">×</button>
   <div class="eyebrow">NOXIS UNIVERS</div><h1 class="heading" id="book-title">Guestbook</h1>
@@ -5100,3 +5108,4 @@ if (returnPortal) {
 <script src="assets/noxis-consent.js" defer></script>
 </body>
 </html>
+
