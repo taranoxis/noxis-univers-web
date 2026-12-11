@@ -44,7 +44,15 @@ async function refreshAccount(){
     }
   });
 }
+const passwordField=$('guestPassword'), passwordToggle=$('guestPasswordToggle');
+function setPasswordVisible(visible){
+  passwordField.type=visible?'text':'password';
+  passwordToggle.textContent=visible?'Hide':'Show';
+  passwordToggle.setAttribute('aria-label',visible?'Hide password':'Show password');
+}
+passwordToggle.addEventListener('click',()=>setPasswordVisible(passwordField.type==='password'));
 function authMode(signIn){
+  setPasswordVisible(false);
   signInMode=signIn;
   $('account-title').textContent=signIn?'Sign in':'Create an account';
   $('guestAuthSubmit').textContent=signIn?'Sign in':'Create account';
@@ -60,10 +68,10 @@ async function openBook(){
 }
 $('learnButton').addEventListener('click',openBook);
 book.querySelector('[data-close]').addEventListener('click',()=>book.close());
-book.addEventListener('close',()=>{opened=false;trigger?.focus();});
+book.addEventListener('close',()=>{opened=false;setPasswordVisible(false);passwordField.value='';trigger?.focus();});
 show.addEventListener('click',async()=>{
   account.hidden=!account.hidden;show.setAttribute('aria-expanded',String(!account.hidden));
-  if (account.hidden) return;
+  if (account.hidden){setPasswordVisible(false);return;}
   $('account-title').tabIndex=-1;$('account-title').focus();
   try{await ensureBackend();await refreshAccount();}catch{label('Account information could not load.');}
 });
@@ -74,7 +82,7 @@ $('guestReset').addEventListener('click',async()=>{const email=$('guestEmail');i
   catch {label('Could not request a reset right now.');}
 });
 authForm.addEventListener('submit',async e=>{e.preventDefault();const controls=$('guestAuthSubmit');if(controls.disabled)return;controls.disabled=true;
-  const email=$('guestEmail').value.trim(),password=$('guestPassword').value;$('guestPassword').value='';
+  const email=$('guestEmail').value.trim(),password=passwordField.value;setPasswordVisible(false);passwordField.value='';
   try{
     await ensureBackend();
     if(signInMode){await backend.signIn(email,password);label('Signed in.');}

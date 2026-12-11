@@ -35,3 +35,7 @@
 #book article p{margin:.25rem 0;white-space:pre-wrap}
 #book #guestAuth,#book #guestProfile{padding-top:.75rem}
 @media(max-width:600px){#book{padding:1rem;max-height:calc(100dvh - 1rem)}#book .heading{font-size:1.75rem}}
+
+#book .guest-password-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:end}
+#book .guest-password-row input{min-width:0}
+#book #guestPasswordToggle{min-width:4rem;padding-inline:.6rem;white-space:nowrap;touch-action:manipulation}
