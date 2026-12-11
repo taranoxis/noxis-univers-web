@@ -1,0 +1,9 @@
+#noxis-rest-screen{position:fixed;inset:0;margin:0;padding:24px;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;box-sizing:border-box;border:0;background:#03070e;color:#f8eed8;text-align:center;isolation:isolate;overflow:auto;color-scheme:dark;font:400 1rem/1.5 Georgia,serif}
+#noxis-rest-screen[open]{display:grid;place-items:center}
+#noxis-rest-screen::backdrop{background:#03070e}
+#noxis-rest-screen .noxis-rest-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.63;z-index:-1;pointer-events:none}
+#noxis-rest-screen section{max-width:min(100%,34rem);padding:clamp(1rem,5vw,2.1rem);background:#071019ed;border-radius:20px;box-shadow:0 10px 38px #000b}
+#noxis-rest-screen h2{margin:0;color:#f4d598;font:400 clamp(2rem,7vw,3.8rem)/1.08 Georgia,serif}
+#noxis-rest-screen p{margin:.65rem 0 1.15rem;color:#d0dbe4}
+#noxis-rest-screen button{min-height:46px;padding:.55rem 1rem;border:1px solid #dcb978;border-radius:999px;background:#102131;color:#ffe6b4;font:inherit;cursor:pointer}
+#noxis-rest-screen button:focus-visible{outline:2px solid #83d9db;outline-offset:3px}

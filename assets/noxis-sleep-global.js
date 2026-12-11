@@ -2,6 +2,41 @@
   'use strict';
   if (window.NoxisSleep) return;
   const key = 'noxis-univers:web-sleep-deadline-v1';
+  const cover = new URL('noxis-sleep-cover.webp', document.currentScript.src).href;
+  const restCss = new URL('noxis-sleep-rest.css', document.currentScript.src).href;
+  let rest = null;
+  let restoreFocus = null;
+  let sawActive = false;
+  function showRest() {
+    if ((!sawActive && Date.now() - deadline > 300000) || !document.body || typeof HTMLDialogElement === 'undefined') return;
+    if (!rest) {
+      rest = document.createElement('dialog');
+      rest.id = 'noxis-rest-screen';
+      rest.setAttribute('aria-labelledby', 'noxis-rest-title');
+      rest.setAttribute('aria-describedby', 'noxis-rest-note');
+      const art = document.createElement('img'); art.alt = ''; art.src = cover;
+      art.className = 'noxis-rest-art';
+      const card = document.createElement('section');
+      const title = document.createElement('h2'); title.id = 'noxis-rest-title'; title.textContent = 'Time to pause.';
+      const note = document.createElement('p'); note.id = 'noxis-rest-note'; note.textContent = 'Your timer has ended. Your place is still here.';
+      const resume = document.createElement('button'); resume.type = 'button'; resume.textContent = 'Continue browsing';
+      resume.addEventListener('click', () => window.NoxisSleep.cancel());
+      rest.addEventListener('cancel', (event) => {
+        event.preventDefault(); window.NoxisSleep.cancel();
+      });
+      rest.addEventListener('close', () => {
+        if (restoreFocus && restoreFocus.isConnected && typeof restoreFocus.focus === 'function') restoreFocus.focus({ preventScroll: true });
+        restoreFocus = null;
+      });
+      card.append(title, note, resume);
+      rest.append(art, card); document.body.append(rest);
+    }
+    if (!rest.open) {
+      restoreFocus = document.activeElement;
+      rest.showModal();
+    }
+  }
+  function hideRest() { if (rest && rest.open) rest.close(); }
   const listeners = new Set();
   const maxMs = 720 * 60000;
   let deadline = 0, wake = 0, scheduled = 0;
@@ -15,6 +50,8 @@
     deadline = persisted();
     const remaining = deadline - Date.now();
     if (remaining > 0) {
+      sawActive = true;
+      hideRest();
       if (scheduled !== deadline || !wake) {
         if (wake) clearTimeout(wake);
         scheduled = deadline;
@@ -25,7 +62,7 @@
     if (wake) clearTimeout(wake);
     wake = 0;
     scheduled = 0;
-    if (!deadline) return false;
+    if (!deadline) { hideRest(); return false; }
     for (const listener of listeners) {
       if (listener.fired === deadline) continue;
       listener.fired = deadline;
@@ -66,5 +103,12 @@
   window.addEventListener('pageshow', check);
   window.addEventListener('focus', check);
   window.addEventListener('storage', e => { if (e.key === key || e.key === null) check(); });
+  const installRest = () => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = restCss; document.head.append(css);
+    window.NoxisSleep.onExpire(showRest);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installRest, { once: true });
+  else installRest();
   check();
 })();

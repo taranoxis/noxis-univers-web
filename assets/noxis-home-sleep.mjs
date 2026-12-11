@@ -10,12 +10,10 @@ let refresh = null;
 function render() {
   const state = timer.now();
   cancel.disabled = !state.deadline;
-  if (!state.remaining) {
-    remaining.textContent = state.deadline ? 'Timer ended.' : 'Timer off.';
-    return;
-  }
-  const seconds = Math.ceil(state.remaining / 1000);
-  remaining.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' remaining';
+  const preselection = Math.max(0, Math.min(720, minutes.valueAsNumber || 0));
+  const seconds = state.deadline ? Math.ceil(state.remaining / 1000) : Math.floor(preselection) * 60;
+  const formatted = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+  if (remaining.textContent !== formatted) remaining.textContent = formatted;
 }
 card.addEventListener('click', () => {
   if (dialog.open) return;
@@ -37,6 +35,7 @@ cancel.addEventListener('click', () => {
   render();
 });
 timer.onExpire(() => { status.textContent = 'NOXIS Sleep Timer ended.'; });
+minutes.addEventListener('input', render);
 window.addEventListener('storage', () => { if (dialog.open) render(); });
 
 if (new URLSearchParams(location.search).get('open') === 'sleep-timer') card.click();

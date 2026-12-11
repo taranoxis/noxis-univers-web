@@ -2357,6 +2357,9 @@ button.hotspot,
 .scene .noxis-sleep-card:focus-visible,#noxisSleepDialog :focus-visible{outline:2px solid #73d9de;outline-offset:3px}
 #noxisSleepDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(34rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:20px;padding:clamp(20px,5vw,36px);background:#081420f5;color:#f4fbfc;box-shadow:0 12px 70px #000b;font:400 1rem/1.5 Georgia,serif;color-scheme:dark}
 #noxisSleepDialog::backdrop{background:#010509ba}
+#noxisSleepDialog .sleep-face{position:relative;max-width:min(100%,52vh);margin:0 auto .6rem;border-radius:11px;overflow:hidden;background:#08121f;aspect-ratio:3/2}
+#noxisSleepDialog .sleep-cover{width:100%;height:100%;object-fit:contain;display:block}
+#noxisSleepDialog .sleep-close{z-index:1}
 #noxisSleepDialog h2{color:#f0d48e;margin:.2rem 2rem .2rem 0;font-size:clamp(1.45rem,6vw,2.1rem)}
 #noxisSleepDialog p{margin:.4rem 0 .85rem;color:#c5d3dd}
 #noxisSleepDialog .sleep-close{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:#f1d796;font-size:1.55rem;cursor:pointer}
@@ -2369,7 +2372,7 @@ button.hotspot,
 #noxisSleepDialog .sleep-actions button{cursor:pointer}
 #noxisSleepDialog .sleep-actions button:disabled{opacity:.5;cursor:default}
 #noxisSleepStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#noxisSleepDialog .sleep-count{color:#85dce0;font-variant-numeric:tabular-nums;min-height:1.55em;margin:.6rem 0}
+#noxisSleepDialog .sleep-count{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);white-space:nowrap;color:#f4d598;font:600 clamp(1.3rem,5.6vw,2.1rem)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px #020508,0 0 2px #020508}
 #noxisSleepDialog a{color:#efd589;text-underline-offset:.2em}
 @media(max-width:500px){#noxisSleepDialog .sleep-controls{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -5033,8 +5036,12 @@ if (returnPortal) {
 <script src="assets/noxis-mobile-guestbook.js?v=3"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
+  <div class="sleep-face">
+    <img class="sleep-cover" src="assets/noxis-sleep-cover.webp" alt="" width="900" height="600" loading="lazy" decoding="async">
+    <span class="sleep-count" id="noxisSleepRemaining" role="timer" aria-label="Time remaining">30:00</span>
+  </div>
   <h2 id="noxisSleepTitle">☾ Sleep Timer</h2>
-  <p>One timer for NOXIS playback. Start it here, then listen or watch in any of the NOXIS players below.</p>
+  <p>Set a time for reading, listening or just browsing. When it ends, NOXIS pauses. You can continue where you left off.</p>
   <form id="noxisSleepForm" class="sleep-controls">
     <label>Minutes
       <input id="noxisSleepMinutes" type="number" inputmode="numeric" min="1" max="720" step="1" value="30" required>
@@ -5044,18 +5051,10 @@ if (returnPortal) {
       <button type="button" id="noxisSleepCancel" disabled>Turn off</button>
     </div>
   </form>
-  <p class="sleep-count" id="noxisSleepRemaining" aria-live="off">Timer off.</p>
   <div id="noxisSleepStatus" role="status"></div>
-  <nav aria-label="NOXIS players" class="sleep-links">
-    <a href="wild-wels-west/">Wild Wels West</a>
-    <a href="projects/questions-to-the-universe/noxis-constellation-web.html">Questions to the Universe</a>
-    <a href="noxis-tv/">NOXIS TV</a>
-    <a href="music-video/">Music &amp; Video Studio</a>
-    <a href="playlists/">Playlists</a>
-  </nav>
 </dialog>
-<script src="assets/noxis-sleep-global.js?v=1"></script>
-<script type="module" src="assets/noxis-home-sleep.mjs?v=3"></script>
+<script src="assets/noxis-sleep-global.js?v=2"></script>
+<script type="module" src="assets/noxis-home-sleep.mjs?v=4"></script>
 <dialog id="book" aria-labelledby="book-title">
   <button type="button" class="close" data-close aria-label="Close Guestbook">×</button>
   <div class="eyebrow">NOXIS UNIVERS</div><h1 class="heading" id="book-title">Guestbook</h1>
