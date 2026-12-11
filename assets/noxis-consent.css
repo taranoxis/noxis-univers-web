@@ -1,0 +1,26 @@
+/* Overrides for the original NOXIS visual identity. */
+:root.cc--darkmode {
+  --cc-bg:#0b0d18;
+  --cc-primary-color:#f0e8ff;
+  --cc-secondary-color:#c4bad5;
+  --cc-btn-primary-bg:#c6b3e5;
+  --cc-btn-primary-color:#10101b;
+  --cc-btn-primary-hover-bg:#e2d9f4;
+  --cc-btn-primary-hover-color:#10101b;
+  --cc-btn-secondary-bg:#191c2c;
+  --cc-btn-secondary-color:#e9e0f8;
+  --cc-btn-secondary-hover-bg:#29263e;
+  --cc-btn-secondary-hover-color:#fff;
+  --cc-cookie-category-block-bg:#161827;
+  --cc-cookie-category-block-border:#27253b;
+  --cc-cookie-category-block-hover-bg:#242339;
+  --cc-separator-border-color:#302d44;
+  --cc-modal-border-radius:.85rem;
+}
+#noxisPrivacySettings {
+  position:fixed; bottom:max(12px,env(safe-area-inset-bottom)); right:max(12px,env(safe-area-inset-right));
+  z-index:25; background:#090b16df; border:1px solid #ae9bc773; color:#d9ccec;
+  font: .72rem system-ui,sans-serif; padding:.45rem .68rem; border-radius:999px; cursor:pointer;
+}
+#noxisPrivacySettings:focus-visible {outline:2px solid #eee2ff; outline-offset:3px;}
+#noxisPrivacySettings[hidden] {display:none!important;}

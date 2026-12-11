@@ -2373,6 +2373,8 @@ button.hotspot,
 #noxisSleepDialog a{color:#efd589;text-underline-offset:.2em}
 @media(max-width:500px){#noxisSleepDialog .sleep-controls{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="assets/vendor/cookieconsent-3.3.0/cookieconsent.css">
+<link rel="stylesheet" href="assets/noxis-consent.css">
 </head>
 
 <body>
@@ -2555,7 +2557,7 @@ button.hotspot,
   pointer-events:none;
 }
 </style>
-<script src="assets/noxis-home-visits.js?v=1" defer></script>
+<script src="assets/noxis-home-visits.js?v=2" defer></script>
 
 
 <!-- =====================================
@@ -5080,5 +5082,8 @@ if (returnPortal) {
   </section>
 </dialog>
 <script type="module" src="assets/noxis-guestbook.mjs?v=2"></script>
+<button type="button" id="noxisPrivacySettings" hidden>Privacy settings</button>
+<script src="assets/vendor/cookieconsent-3.3.0/cookieconsent.umd.js" defer></script>
+<script src="assets/noxis-consent.js" defer></script>
 </body>
 </html>
