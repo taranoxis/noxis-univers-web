@@ -2219,6 +2219,29 @@ button.discover-project:hover,button.discover-project:focus-visible{
   .discover-project-list[data-view="library"]{grid-template-columns:1fr !important}
 }
 
+
+/* Frameless library only; keep the other Discover panels unchanged. */
+#discoverScreen .discover-content:has(#discoverDetail:not([hidden]) .discover-project-list[data-view^="library"]),
+#discoverScreen #discoverDetail:not([hidden]):has(.discover-project-list[data-view^="library"]),
+#discoverScreen .discover-project-list[data-view="library"] > button.discover-project{
+  border:0 !important;
+  box-shadow:none !important;
+}
+#discoverScreen #discoverDetail:not([hidden]):has(.discover-project-list[data-view^="library"]){
+  background:transparent !important;
+}
+#discoverScreen .discover-project-list[data-view="library"] > button.discover-project{
+  background:transparent !important;
+  outline:none;
+}
+#discoverScreen .discover-project-list[data-view="library"] > button.discover-project:hover{
+  background:radial-gradient(ellipse at center,#153a4a70,transparent 71%) !important;
+}
+#discoverScreen .discover-project-list[data-view="library"] > button.discover-project:focus-visible{
+  outline:2px solid #f0c76d;
+  outline-offset:3px;
+}
+
 /* Hide general introduction inside a selected section */
 .discover-content:has(.discover-detail:not([hidden])) > h2,
 .discover-content:has(.discover-detail:not([hidden])) > p{
