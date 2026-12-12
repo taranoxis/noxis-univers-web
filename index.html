@@ -3514,8 +3514,8 @@ document.addEventListener(
         <small>Intelligent entities and systems</small>
       </button>
       <button class="discover-card" data-section="library">
-        <span>✧</span><strong>BIBLIOTECA NOXIS</strong>
-        <small>Cărți în română · Bücher auf Deutsch</small>
+        <span>✧</span><strong>NOXIS LIBRARY</strong>
+        <small>Books in Romanian and German</small>
       </button>
       <button class="discover-card" data-section="research">
         <span>∞</span><strong>IDEAS & RESEARCH</strong>
@@ -3641,25 +3641,23 @@ document.addEventListener(
       ]
     },
     library: {
-      title: "BIBLIOTECA NOXIS",
-      intro: "Alege limba în care vrei să citești. · Wähle deine Lesesprache.",
+      title: "NOXIS LIBRARY",
+      intro: "Choose your reading language.",
       projects: [
-        ["✦", "Cărți în română", "Biblioteca în limba română.", "RO", "library-ro"],
-        ["✧", "Bücher auf Deutsch", "Die deutschsprachige Bibliothek.", "DE", "library-de"]
+        ["✦", "Romanian Books", "Books in Romanian.", "RO", "library-ro"],
+        ["✧", "German Books", "Books in German.", "DE", "library-de"]
       ]
     },
     "library-ro": {
       parent: "library",
-      lang: "ro",
-      title: "Cărți în română",
-      intro: "Cărțile în limba română vor apărea aici.",
+      title: "Romanian Books",
+      intro: "Romanian-language books will appear here.",
       projects: []
     },
     "library-de": {
       parent: "library",
-      lang: "de",
-      title: "Bücher auf Deutsch",
-      intro: "Die deutschsprachigen Bücher erscheinen hier.",
+      title: "German Books",
+      intro: "German-language books will appear here.",
       projects: []
     },
     future: {
@@ -3697,9 +3695,8 @@ document.addEventListener(
       activeSection = section;
       title.textContent = data.title;
       description.textContent = data.intro;
-      title.lang = description.lang = data.lang || (section === "library" ? "ro" : "en");
-      back.textContent = data.lang === "de" ? "← ZURÜCK" :
-        (data.lang === "ro" || section === "library" ? "← ÎNAPOI" : "← BACK");
+      title.lang = description.lang = "en";
+      back.textContent = "← BACK";
       detailList.dataset.view = section;
       detailList.replaceChildren();
       detailList.hidden = data.projects.length === 0;
@@ -3710,7 +3707,7 @@ document.addEventListener(
         project.className = "discover-project";
         if (nextSection) {
           project.type = "button";
-          project.lang = sections[nextSection].lang || "en";
+          project.lang = "en";
           project.addEventListener("click", () => showSection(nextSection));
           if (nextSection === restoreChild) focusTarget = project;
         }
