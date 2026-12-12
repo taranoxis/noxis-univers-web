@@ -2482,6 +2482,13 @@ button.discover-project:hover,button.discover-project:focus-visible{
   box-shadow:none !important;
 }
 </style>
+<style>
+.discover-project-list[data-view="library-de"]{grid-template-columns: minmax(0, 1fr)}
+a.discover-project.discover-book{display:grid;grid-template-columns:clamp(72px,23%,116px) minmax(0,1fr);align-items:center;gap:clamp(12px,4vw,25px);max-width:560px;text-decoration:none;text-align:left;background:transparent;border:0;box-shadow:none;padding:12px 0}
+a.discover-project.discover-book:hover h4{text-decoration:underline;text-underline-offset:.2em}
+a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline-offset:5px}
+.discover-book-cover{display:block;width:100%;height:auto}
+</style>
 </head>
 
 <body>
@@ -3715,8 +3722,8 @@ document.addEventListener(
     "library-de": {
       parent: "library",
       title: "German Books",
-      intro: "German-language books will appear here.",
-      projects: []
+      intro: "Read a sample from the German-language collection.",
+      projects: [["✧", "Genesis im Schleudergang", "Illustrated science-fiction comedy by Tara Noxis.", "READ AN EXCERPT", null, "books/genesis-im-schleudergang/"]]
     },
     future: {
       parent: "ai",
@@ -3760,14 +3767,27 @@ document.addEventListener(
       detailList.hidden = data.projects.length === 0;
       let focusTarget = title;
 
-      data.projects.forEach(([symbol, name, summary, status, nextSection]) => {
-        const project = document.createElement(nextSection ? "button" : "article");
+      data.projects.forEach(([symbol, name, summary, status, nextSection, url]) => {
+        const project = document.createElement(nextSection ? "button" : url ? "a" : "article");
         project.className = "discover-project";
         if (nextSection) {
           project.type = "button";
           project.lang = "en";
           project.addEventListener("click", () => showSection(nextSection));
           if (nextSection === restoreChild) focusTarget = project;
+        }
+
+        if (url) {
+          project.href = url;
+          project.classList.add("discover-book");
+          const cover = document.createElement("img");
+          cover.className = "discover-book-cover";
+          cover.src = url + "cover.webp";
+          cover.alt = "";
+          cover.width = 430;
+          cover.height = 645;
+          cover.loading = "lazy";
+          project.append(cover);
         }
 
         const emblem = document.createElement("span");
@@ -3793,7 +3813,13 @@ document.addEventListener(
           }
           project.prepend(emblem);
         } else {
-          project.append(emblem, heading, info, tag);
+          if (url) {
+            const copy = document.createElement("div");
+            copy.append(heading, info, tag);
+            project.append(copy);
+          } else {
+            project.append(emblem, heading, info, tag);
+          }
         }
 
         const aiLabDestinations = {
@@ -3916,6 +3942,16 @@ document.addEventListener(
       detail.hidden = true;
       cards.hidden = false;
     });
+
+  function openGermanBooks() {
+    if (location.hash !== "#german-books") return;
+    document.getElementById("universe")?.classList.add("open");
+    document.getElementById("discoverHotspot")?.click();
+    sectionTrigger = cards.querySelector('[data-section="library"]');
+    showSection("library-de");
+  }
+  window.addEventListener("load", openGermanBooks);
+  window.addEventListener("hashchange", openGermanBooks);
 })();
 </script>
 
