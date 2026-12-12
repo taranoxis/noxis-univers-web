@@ -25,3 +25,131 @@ input,select{width:100%;min-width:0;padding:.4rem .55rem}button{padding:.34rem .
 .player strong{overflow-wrap:anywhere}
 #library .songs{min-width:0}
 @media(max-width:420px){.songs li:has(.library-actions){align-items:flex-start;flex-direction:column}.library-actions{max-width:none}}
+
+/* NOXIS FRAMELESS */
+
+.player, .pane {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.songs li {
+    border: 0;
+    transition: color .25s, background .25s;
+}
+
+.songs li:hover {
+    background: rgba(237,207,137,.035);
+}
+
+.songs li:hover strong {
+    color: var(--gold);
+}
+
+button, input, select {
+    border: 0;
+    border-radius: 0;
+    background: rgba(131,217,219,.045);
+}
+
+button:not(:disabled):hover {
+    color: var(--gold);
+    background: rgba(237,207,137,.08);
+}
+
+.layout {
+    gap: clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2 {
+    letter-spacing: .035em;
+}
+
+/* NOXIS ALBUM LIBRARY */
+
+#library > .album-group {
+    display: block;
+    padding: .35rem 0;
+    border: 0;
+    background: transparent;
+}
+
+.album-details {
+    width: 100%;
+    border: 0;
+    background: transparent;
+}
+
+.album-details summary {
+    cursor: pointer;
+    padding: .85rem .25rem;
+    color: var(--gold);
+    list-style: none;
+    position: relative;
+}
+
+.album-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.album-details summary::after {
+    content: '+';
+    position: absolute;
+    right: .3rem;
+    top: .8rem;
+    font-size: 1.25rem;
+    color: var(--gold);
+}
+
+.album-details[open] summary::after {
+    content: '−';
+}
+
+.album-name {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding-right: 1.8rem;
+}
+
+.album-details summary small {
+    color: var(--muted);
+    font-size: .75rem;
+    margin-top: .25rem;
+}
+
+.album-details summary:hover {
+    color: #fff0c8;
+}
+
+.album-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin: .15rem 0 .4rem;
+}
+
+.album-tools button {
+    color: var(--gold);
+    background: transparent;
+    font-size: .8rem;
+}
+
+.album-tracks {
+    padding-left: .85rem;
+    margin: 0 0 1rem;
+}
+
+.album-tracks li {
+    padding: .35rem .15rem;
+    font-size: .9rem;
+}
+
+.album-tracks button {
+    background: transparent;
+    border: 0;
+    color: var(--gold);
+}

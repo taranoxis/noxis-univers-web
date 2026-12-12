@@ -187,9 +187,7 @@
         <div class="neq-resetline"><button type="button" class="neq-reset">Reset</button><small>Saved in this browser</small></div>
       </div>
       <p class="neq-note">For music in NOXIS Players. This doesn’t change your device’s sound settings.</p>
-      <nav class="neq-links" aria-label="Listen in NOXIS"><a data-link="playlists/">Playlists</a>
-        <a data-link="wild-wels-west/">Wild Wels West</a>
-        <a data-link="projects/questions-to-the-universe/noxis-constellation-web.html">Questions to the Universe</a></nav>`;
+      `;
     d.querySelectorAll('[data-link]').forEach(a => {
       const href = new URL(a.dataset.link, root);
       if (href.pathname === location.pathname || href.pathname + 'index.html' === location.pathname) a.remove();

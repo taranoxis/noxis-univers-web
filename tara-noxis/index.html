@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tara Noxis — The Voice Behind the Universe</title>
+<link rel="icon" href="../assets/favicon.png">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100dvh;
+ background:#02040d;
+ color:#f2d9a0;
+ font-family:Georgia,serif;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.cosmos{
+ position:fixed;
+ inset:0;
+ background:url('assets/cover.png') center/cover;
+ filter:blur(35px) brightness(.22);
+ z-index:-1;
+}
+.cover{
+ display:block;
+ width:min(92vw,72dvh,780px);
+ height:auto;
+ border-radius:4px;
+ box-shadow:0 0 70px #4859a333;
+}
+.player{
+ width:min(92vw,580px);
+ padding:16px 0;
+ text-align:center;
+}
+audio{
+ width:100%;
+ height:42px;
+ color-scheme:dark;
+}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:24px;
+ flex-wrap:wrap;
+ padding:12px;
+}
+a,button{
+ color:#f2d9a0;
+ font:inherit;
+ text-decoration:none;
+ background:transparent;
+ border:0;
+ cursor:pointer;
+ padding:8px;
+}
+a:hover,button:hover{
+ text-shadow:0 0 12px #ffd478;
+}
+dialog{
+ width:min(90vw,600px);
+ max-height:85dvh;
+ overflow:auto;
+ background:transparent;
+ color:#f2d9a0;
+ border:0;
+ border-radius:0;
+ padding:24px;
+ text-align:center;
+}
+dialog::backdrop{
+ background:rgba(2,4,13,.92);
+}
+pre{
+ white-space:pre-wrap;
+ font:1rem/1.8 Georgia,serif;
+}
+</style>
+</head>
+<body>
+<div class="cosmos"></div>
+
+<img class="cover" src="assets/cover.png"
+ alt="Tara Noxis — The Voice Behind the Universe">
+
+<div class="player">
+<audio controls controlsList="nodownload"
+ preload="metadata"
+ src="assets/audio.mp3"></audio>
+
+<nav>
+<a href="../index.html">← Back to Universe</a>
+<button id="showLyrics">Lyrics</button>
+</nav>
+</div>
+
+<dialog id="lyrics">
+<button id="closeLyrics">✕ Close</button>
+<h2>TARA NOXIS</h2>
+<pre id="lyricsText"></pre>
+</dialog>
+
+<script>
+const dialog = document.getElementById('lyrics');
+document.getElementById('showLyrics').onclick = async () => {
+ const target = document.getElementById('lyricsText');
+ try {
+  const response = await fetch('assets/lyrics.txt');
+  if (!response.ok) throw new Error();
+  target.textContent = await response.text();
+ } catch {
+  target.textContent = 'Lyrics coming soon.';
+ }
+ dialog.showModal();
+};
+document.getElementById('closeLyrics').onclick =
+ () => dialog.close();
+</script>
+</body>
+</html>

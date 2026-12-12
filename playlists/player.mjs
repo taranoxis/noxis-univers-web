@@ -138,6 +138,79 @@ const songs = [
     "title": "What If Nothing Never Existed?",
     "album": "Questions to the Universe",
     "src": "../projects/questions-to-the-universe/audio/what-if-nothing.m4a"
+  },
+
+  {
+    "id": "am:track-01",
+    "title": "Dim Light, Empty Glass",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/01/audio.mp3"
+  },
+  {
+    "id": "am:track-02",
+    "title": "Leave",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/02/audio.mp3"
+  },
+  {
+    "id": "am:track-03",
+    "title": "Chains of the Soul",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/03/audio.mp3"
+  },
+  {
+    "id": "am:track-04",
+    "title": "After Midnight",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/04/audio.mp3"
+  },
+  {
+    "id": "am:track-05",
+    "title": "Black Days, White Nights",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/05/audio.mp3"
+  },
+  {
+    "id": "am:track-06",
+    "title": "Stone of the Tides",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/06/audio.mp3"
+  },
+  {
+    "id": "am:track-07",
+    "title": "By the Shore of My Thought",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/07/audio.mp3"
+  },
+  {
+    "id": "am:track-08",
+    "title": "Identity Unlearned",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/08/audio.mp3"
+  },
+  {
+    "id": "am:track-09",
+    "title": "Where the Violins Cry",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/09/audio.mp3"
+  },
+  {
+    "id": "am:track-10",
+    "title": "MUTE",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/10/audio.mp3"
+  },
+  {
+    "id": "am:track-11",
+    "title": "A FLOWER WITHOUT A NAME",
+    "album": "After Midnight",
+    "src": "../blues-bar/assets/music/11/audio.mp3"
+  },
+  {
+    "id": "tn:tara-noxis",
+    "title": "Tara Noxis",
+    "album": "The Voice Behind the Universe",
+    "src": "../tara-noxis/assets/audio.mp3"
   }
 ];
 const catalog = new Map(songs.map(song => [song.id, song]));
@@ -200,33 +273,154 @@ function renderLists() {
   $('lists').value = state.active;
   $('removeList').disabled = state.lists.length < 2;
 }
+
+const expandedAlbums = new Set();
+
 function renderLibrary() {
   const album = $('album').value;
   const query = $('search').value.trim().toLocaleLowerCase();
-  const found = [...catalog.values()].filter(song => (!album || song.album === album) &&
-    (!query || song.title.toLocaleLowerCase().includes(query)));
+
+  const found = [...catalog.values()].filter(song =>
+    (!album || song.album === album) &&
+    (!query ||
+      song.title.toLocaleLowerCase().includes(query) ||
+      song.album.toLocaleLowerCase().includes(query))
+  );
+
   const included = new Set(selected().songs);
+  const groups = new Map();
+
+  for (const song of found) {
+    if (!groups.has(song.album)) groups.set(song.album, []);
+    groups.get(song.album).push(song);
+  }
+
   $('total').textContent = '(' + found.length + ')';
-  $('library').replaceChildren(...(found.length ? found.map(song => {
-    const item = make('li');
-    const done = included.has(song.id);
-    const actions = make('div'); actions.className = 'actions library-actions';
-    const play = button('▶ Play', 'Play from library: ' + song.title, () => playSong(song.id, {mode:'single'}));
-    const add = button(done ? 'Added' : '+ Add', 'Add ' + song.title, () => {
-      selected().songs.push(song.id);
-      add.disabled = true; add.textContent = 'Added';
-      notify('Added ' + song.title + ' to ' + selected().name + '.');
-      save(); renderQueue(); play.focus();
-    }, done);
-    actions.append(play, add);
-    if (song.local) {
-      const forget = button('×', 'Remove local file: ' + song.title, () => forgetFile(song.id));
-      forget.className = 'forget-file'; actions.append(forget);
+  const library = $('library');
+  library.replaceChildren();
+
+  if (!found.length) {
+    library.append(empty('No songs match.'));
+    return;
+  }
+
+  for (const [name, tracks] of groups) {
+    const group = make('li');
+    group.className = 'album-group';
+
+    const details = make('details');
+    details.className = 'album-details';
+    details.open = Boolean(query || album || expandedAlbums.has(name));
+
+    details.addEventListener('toggle', () => {
+      if (!query && !album) {
+        if (details.open) expandedAlbums.add(name);
+        else expandedAlbums.delete(name);
+      }
+    });
+
+    const summary = make('summary');
+    const heading = make('span', name);
+    heading.className = 'album-name';
+
+    const count = make('small',
+      tracks.length + (tracks.length === 1 ? ' track' : ' tracks')
+    );
+
+    summary.append(heading, count);
+    details.append(summary);
+
+    const tools = make('div');
+    tools.className = 'album-tools';
+
+    const allTracks = [...catalog.values()].filter(
+      song => song.album === name
+    );
+
+    const complete = allTracks.every(
+      song => included.has(song.id)
+    );
+
+    const addAlbum = button(
+      complete ? 'Album added' : '+ Add album',
+      'Add entire album: ' + name,
+      () => {
+        const ids = selected().songs;
+        let added = 0;
+
+        for (const song of allTracks) {
+          if (!ids.includes(song.id)) {
+            ids.push(song.id);
+            added++;
+          }
+        }
+
+        expandedAlbums.add(name);
+        save();
+        renderQueue();
+        renderLibrary();
+        notify(added + ' tracks added from ' + name + '.');
+      },
+      complete
+    );
+
+    tools.append(addAlbum);
+    details.append(tools);
+
+    const list = make('ul');
+    list.className = 'songs album-tracks';
+
+    for (const song of tracks) {
+      const item = make('li');
+      const actions = make('div');
+      actions.className = 'actions library-actions';
+
+      const play = button(
+        '▶',
+        'Play ' + song.title,
+        () => playSong(song.id, {mode:'single'})
+      );
+
+      const done = included.has(song.id);
+
+      const add = button(
+        done ? 'Added' : '+',
+        'Add ' + song.title,
+        () => {
+          if (!selected().songs.includes(song.id)) {
+            selected().songs.push(song.id);
+          }
+          expandedAlbums.add(name);
+          save();
+          renderQueue();
+          renderLibrary();
+          notify('Added ' + song.title + '.');
+        },
+        done
+      );
+
+      actions.append(play, add);
+
+      if (song.local) {
+        const forget = button(
+          '×',
+          'Remove local file: ' + song.title,
+          () => forgetFile(song.id)
+        );
+        forget.className = 'forget-file';
+        actions.append(forget);
+      }
+
+      item.append(make('span', song.title), actions);
+      list.append(item);
     }
-    item.append(title(song), actions);
-    return item;
-  }) : [empty('No songs match.')]));
+
+    details.append(list);
+    group.append(details);
+    library.append(group);
+  }
 }
+
 function renderPlayer() {
   const ids = activeQueue();
   const n = ids.indexOf(current);
