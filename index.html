@@ -2195,6 +2195,30 @@ button.hotspot,
   padding:18px !important;
 }
 
+/* Library has two languages; leave no unused desktop column. */
+.discover-project-list[data-view="library"]{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+}
+.discover-project-list[hidden]{display:none !important}
+button.discover-project{
+  width:100%;
+  color:#e7d4a0;
+  font:inherit;
+  cursor:pointer;
+}
+button.discover-project:hover,button.discover-project:focus-visible{
+  outline:2px solid #f0c76d;
+  outline-offset:3px;
+  background:linear-gradient(145deg,#173344,#07121d);
+}
+.discover-project-heading,.discover-project-info,.discover-project-tag{display:block}
+.discover-project-heading{margin:8px 0 12px;color:#f0c76d;font:700 19px Georgia,serif;letter-spacing:1px}
+.discover-project-info{color:#d5e0e6;margin-bottom:20px;line-height:1.55}
+.discover-project-tag{color:#e5c27b;font-size:11px;letter-spacing:2px}
+@media(max-width:600px){
+  .discover-project-list[data-view="library"]{grid-template-columns:1fr !important}
+}
+
 /* Hide general introduction inside a selected section */
 .discover-content:has(.discover-detail:not([hidden])) > h2,
 .discover-content:has(.discover-detail:not([hidden])) > p{
@@ -3466,9 +3490,9 @@ document.addEventListener(
         <span>◇</span><strong>AI LAB</strong>
         <small>Intelligent entities and systems</small>
       </button>
-      <button class="discover-card" data-section="future">
-        <span>✧</span><strong>FUTURE PROJECTS</strong>
-        <small>What comes next</small>
+      <button class="discover-card" data-section="library">
+        <span>✧</span><strong>BIBLIOTECA NOXIS</strong>
+        <small>Cărți în română · Bücher auf Deutsch</small>
       </button>
       <button class="discover-card" data-section="research">
         <span>∞</span><strong>IDEAS & RESEARCH</strong>
@@ -3479,7 +3503,7 @@ document.addEventListener(
     
 <div class="discover-detail" id="discoverDetail" hidden>
       <button id="discoverBack" class="discover-back">← BACK</button>
-      <h3 id="discoverDetailTitle"></h3>
+      <h3 id="discoverDetailTitle" tabindex="-1"></h3>
       <p id="discoverDetailText"></p>
     </div>
   </div>
@@ -3589,10 +3613,34 @@ document.addEventListener(
       projects: [
         ["◇", "NOXIS TABLE", "A collaborative environment for specialized AI agents and creative workflows.", "IN DEVELOPMENT"],
         ["✦", "NOXIS ENTITIES", "Nyxin, Nyxar, Nyxer, AR_IN, AR_ON and AREN — distinct roles within the Noxis universe.", "CREATIVE SYSTEM"],
-        ["∞", "INTELLIGENT COLLABORATION", "Exploring how human direction and AI assistance can work together.", "RESEARCH & DEVELOPMENT"]
+        ["∞", "INTELLIGENT COLLABORATION", "Exploring how human direction and AI assistance can work together.", "RESEARCH & DEVELOPMENT"],
+        ["✧", "FUTURE PROJECTS", "Nyxer Trader, NOXISUNIVERS Desktop and NOXISUNIVERS Mobile.", "NOXIS PROJECTS", "future"]
       ]
     },
+    library: {
+      title: "BIBLIOTECA NOXIS",
+      intro: "Alege limba în care vrei să citești. · Wähle deine Lesesprache.",
+      projects: [
+        ["✦", "Cărți în română", "Biblioteca în limba română.", "RO", "library-ro"],
+        ["✧", "Bücher auf Deutsch", "Die deutschsprachige Bibliothek.", "DE", "library-de"]
+      ]
+    },
+    "library-ro": {
+      parent: "library",
+      lang: "ro",
+      title: "Cărți în română",
+      intro: "Cărțile în limba română vor apărea aici.",
+      projects: []
+    },
+    "library-de": {
+      parent: "library",
+      lang: "de",
+      title: "Bücher auf Deutsch",
+      intro: "Die deutschsprachigen Bücher erscheinen hier.",
+      projects: []
+    },
     future: {
+      parent: "ai",
       title: "FUTURE PROJECTS",
       intro: "The universe does not end at its current boundaries.",
       projects: [
@@ -3617,17 +3665,32 @@ document.addEventListener(
   detailList.className = "discover-project-list";
   description.after(detailList);
 
-  cards.querySelectorAll(".discover-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const data = sections[card.dataset.section];
-      if (!data) return;
+  let activeSection = null;
+  let sectionTrigger = null;
+
+  function showSection(section, restoreChild = null) {
+      if (!Object.hasOwn(sections, section)) return;
+      const data = sections[section];
+      activeSection = section;
       title.textContent = data.title;
       description.textContent = data.intro;
+      title.lang = description.lang = data.lang || (section === "library" ? "ro" : "en");
+      back.textContent = data.lang === "de" ? "← ZURÜCK" :
+        (data.lang === "ro" || section === "library" ? "← ÎNAPOI" : "← BACK");
+      detailList.dataset.view = section;
       detailList.replaceChildren();
+      detailList.hidden = data.projects.length === 0;
+      let focusTarget = title;
 
-      data.projects.forEach(([symbol, name, summary, status]) => {
-        const project = document.createElement("article");
+      data.projects.forEach(([symbol, name, summary, status, nextSection]) => {
+        const project = document.createElement(nextSection ? "button" : "article");
         project.className = "discover-project";
+        if (nextSection) {
+          project.type = "button";
+          project.lang = sections[nextSection].lang || "en";
+          project.addEventListener("click", () => showSection(nextSection));
+          if (nextSection === restoreChild) focusTarget = project;
+        }
 
         const emblem = document.createElement("span");
         emblem.className = "discover-project-symbol";
@@ -3642,7 +3705,18 @@ document.addEventListener(
         const tag = document.createElement("small");
         tag.textContent = status;
 
-        project.append(emblem, heading, info, tag);
+        if (nextSection) {
+          emblem.setAttribute("aria-hidden", "true");
+          for (const [label, className] of [[heading, "discover-project-heading"], [info, "discover-project-info"], [tag, "discover-project-tag"]]) {
+            const span = document.createElement("span");
+            span.className = className;
+            span.textContent = label.textContent;
+            project.append(span);
+          }
+          project.prepend(emblem);
+        } else {
+          project.append(emblem, heading, info, tag);
+        }
 
         const aiLabDestinations = {
           "NOXISUNIVERS MOBILE": "projects/noxisunivers-mobile/",
@@ -3737,12 +3811,26 @@ document.addEventListener(
       });
       cards.hidden = true;
       detail.hidden = false;
+      focusTarget.focus();
+  }
+
+  cards.querySelectorAll(".discover-card").forEach(card => {
+    card.addEventListener("click", () => {
+      sectionTrigger = card;
+      showSection(card.dataset.section);
     });
   });
 
   back.addEventListener("click", () => {
+    const parent = sections[activeSection]?.parent;
+    if (parent) {
+      showSection(parent, activeSection);
+      return;
+    }
+    activeSection = null;
     detail.hidden = true;
     cards.hidden = false;
+    sectionTrigger?.focus();
   });
 
   document.getElementById("discoverHotspot")
