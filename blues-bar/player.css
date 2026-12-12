@@ -1,0 +1,279 @@
+.music-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(680px, 94vw);
+    max-height: 85dvh;
+    overflow: auto;
+    padding: 22px;
+    background: linear-gradient(145deg, #302016, #100b08);
+    border: 2px solid #a87c43;
+    border-radius: 24px;
+    box-shadow: 0 0 45px #000c;
+    color: #e8c895;
+    font-family: Georgia, serif;
+    z-index: 20;
+}
+
+.music-panel[hidden] {
+    display: none;
+}
+
+.music-panel h1 {
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin: 0 0 6px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #c3a17b;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.music-content {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 18px;
+}
+
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #100b08;
+    border: 1px solid #a87c43;
+    border-radius: 8px;
+}
+
+.song-list {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.song-list button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #1b302e;
+    color: #b7e5df;
+    border: 1px solid #456661;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.song-list button:hover,
+.song-list button.active {
+    background: #81582e;
+    color: #fff0c9;
+    border-color: #dfb16c;
+}
+
+.now-playing {
+    text-align: center;
+    min-height: 40px;
+    padding: 12px 0;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    background: linear-gradient(#936b3c, #47301d);
+    color: #ffe2af;
+    border: 1px solid #bd955d;
+    border-radius: 20px;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+audio {
+    width: 100%;
+    margin: 12px 0;
+}
+
+@media(max-width: 550px) {
+    .music-content {
+        grid-template-columns: 1fr;
+    }
+    .album-cover {
+        max-width: 180px;
+        display: block;
+        margin: auto;
+    }
+    .song-list {
+        max-height: 230px;
+    }
+}
+
+/* NOXIS — Frameless Edition */
+
+.music-panel {
+    border: none;
+    border-radius: 0;
+    background: rgba(15, 9, 6, .82);
+    box-shadow: none;
+    backdrop-filter: blur(5px);
+}
+
+.album-cover {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.song-list button {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #d8c3a3;
+    padding: 11px 8px;
+    transition: .3s;
+}
+
+.song-list button:hover,
+.song-list button.active {
+    background: transparent;
+    color: #ffd18a;
+    text-shadow: 0 0 12px #dca34e;
+}
+
+.song-list {
+    scrollbar-width: thin;
+    scrollbar-color: #705035 transparent;
+}
+
+.controls button {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #d8c3a3;
+    box-shadow: none;
+}
+
+.controls button:hover {
+    color: #ffd18a;
+    text-shadow: 0 0 12px #dca34e;
+}
+
+audio {
+    color-scheme: dark;
+    opacity: .8;
+}
+
+
+/* NOXIS — Jukebox Compact */
+
+.music-panel {
+    width: min(570px, 94vw);
+    padding: 18px;
+}
+
+.music-content {
+    grid-template-columns: 42% 1fr;
+    gap: 12px;
+}
+
+.music-panel h1 {
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.song-list button {
+    font-size: 13px;
+    padding: 10px 5px;
+}
+
+.controls {
+    gap: 4px;
+}
+
+.controls button {
+    padding: 8px 12px;
+}
+
+@media(max-width: 550px) {
+    .music-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* NOXIS — Electronic Display */
+
+.jukebox-display {
+    position: absolute;
+    left: 44.2%;
+    top: 24%;
+    width: 12.2%;
+    height: 5.8%;
+    background: linear-gradient(#100b05, #251708);
+    color: #ffce80;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .6s;
+    font-family: monospace;
+}
+
+body.zoom .jukebox-display {
+    opacity: 1;
+}
+
+.display-title {
+    width: 94%;
+    text-align: center;
+    font-size: clamp(5px, .75vw, 11px);
+    text-shadow: 0 0 6px #ffae42;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.equalizer {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 2px;
+    height: 30%;
+    width: 85%;
+    margin-top: 3px;
+}
+
+.equalizer span {
+    flex: 1;
+    height: 15%;
+    background: #eeb45d;
+    box-shadow: 0 0 4px #ffb347;
+    animation: bluesBeat .7s infinite alternate;
+    animation-play-state: paused;
+}
+
+.jukebox-display.playing .equalizer span {
+    animation-play-state: running;
+}
+
+@keyframes bluesBeat {
+    from { height: 15%; }
+    to { height: 100%; }
+}
+
+
+#closePlayer {
+    display: none;
+}
+

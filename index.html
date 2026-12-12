@@ -2429,6 +2429,42 @@ button.discover-project:hover,button.discover-project:focus-visible{
 </style>
 <link rel="stylesheet" href="assets/vendor/cookieconsent-3.3.0/cookieconsent.css">
 <link rel="stylesheet" href="assets/noxis-consent.css">
+
+<style>
+.scene .blues-bar-hotspot {
+    left: 23%;
+    top: 36%;
+    width: 4.5%;
+    height: 13%;
+    border-radius: 45%;
+    z-index: 26;
+    transition: box-shadow .5s;
+}
+.scene .blues-bar-hotspot:hover,
+.scene .blues-bar-hotspot:focus-visible {
+    box-shadow: 0 0 28px #e6a84b99,
+                inset 0 0 18px #e6a84b44;
+}
+@media (max-aspect-ratio: 4/5) {
+    .scene .blues-bar-hotspot {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        top: auto;
+        width: auto;
+        height: auto;
+        padding: 10px 12px;
+        border: 1px solid #987044;
+        border-radius: 20px;
+        background: #170e09 !important;
+        color: #e7c68e;
+    }
+    .scene .blues-bar-hotspot::after {
+        content: "BLUES BAR";
+        font-size: 11px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -2541,7 +2577,12 @@ button.discover-project:hover,button.discover-project:focus-visible{
     <a class="hotspot home-books-hotspot" href="books/" aria-label="Books"></a>
     <a class="hotspot home-ai-hotspot" href="ai-tools/" aria-label="AI Tools: AI Release Assistant"></a>
     <a class="hotspot home-tv-card" href="noxis-tv/" aria-label="NOXIS TV — Play music with a video or cover"></a>
-    <a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST" title="WILD WELS WEST"></a>
+    
+<a class="hotspot blues-bar-hotspot"
+   href="blues-bar/"
+   aria-label="NOXIS BLUES BAR"
+   title="NOXIS BLUES BAR"></a>
+<a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST" title="WILD WELS WEST"></a>
 
     <button
       class="bigger-hotspot"
