@@ -92,10 +92,35 @@ body.zoom .back {
 <link rel="stylesheet" href="player.css">
 
 <style>
-.back-universe {
+.portal-nav {
     position: fixed;
     bottom: 24px;
     left: 24px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+.portal-nav a { pointer-events: auto; }
+.portal-buy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    color: #ffe3aa;
+    text-shadow: 0 1px 5px #000, 0 0 4px #000;
+    font: 14px Georgia, serif;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.portal-buy:hover { text-decoration: underline; }
+.portal-buy:focus-visible { outline: 2px solid #e7c68e; outline-offset: 2px; }
+@media (max-width: 360px) {
+    .portal-nav { gap: 4px; }
+    .back-universe { font-size: 14px; }
+}
+.back-universe {
     padding: 10px 24px;
     background: #170e09cc;
     color: #e7c68e;
@@ -112,7 +137,8 @@ body.zoom .back {
 }
 
 body.zoom .back-universe {
-    display: none;
+    visibility: hidden;
+    pointer-events: none;
 }
 </style>
 </head>
@@ -139,8 +165,11 @@ body.zoom .back-universe {
 <script src="songs.js"></script>
 <script src="player.js"></script>
 
+<nav class="portal-nav" aria-label="Universe navigation">
 <a class="back-universe" href="../index.html">
     Back to Universe
 </a>
+<a class="portal-buy" href="https://payhip.com/b/cB379" target="_blank" rel="noopener noreferrer">Buy EP on Payhip</a>
+</nav>
 </body>
 </html>
