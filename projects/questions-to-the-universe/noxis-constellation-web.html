@@ -173,8 +173,11 @@ h1{font-family:Cinzel,serif;margin-top:6px;font-size:clamp(1.02rem,5vw,2.9rem);f
 #lyricsClose:hover{background:rgba(255,255,255,.1)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
+.portal-nav{position:fixed;top:14px;left:14px;z-index:45;display:flex;align-items:center;gap:6px}
+.portal-buy{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:#ffd98a;font:13px Georgia,serif;text-decoration:none;text-shadow:0 1px 5px #000;white-space:nowrap}
+.portal-buy:hover{text-decoration:underline}
+.portal-buy:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
 #homeBack{
-  position:fixed;top:14px;left:14px;z-index:45;
   display:inline-flex;align-items:center;justify-content:center;
   min-height:38px;padding:0 14px;border-radius:999px;
   border:1px solid rgba(230,185,95,.4);
@@ -191,7 +194,8 @@ h1{font-family:Cinzel,serif;margin-top:6px;font-size:clamp(1.02rem,5vw,2.9rem);f
 <style>#player .noxis-eq-trigger{min-width:36px;padding:0 .45rem;font-size:.73rem;line-height:1;height:36px;min-height:36px}</style>
 </head>
 <body>
-<a id="homeBack" href="../../index.html" aria-label="Back to main page">← Back</a>
+<nav class="portal-nav" aria-label="Universe navigation"><a id="homeBack" href="../../index.html" aria-label="Back to main page">← Back</a>
+<a class="portal-buy" href="https://payhip.com/b/oYZVG" target="_blank" rel="noopener noreferrer">Buy EP on Payhip</a></nav>
 <div class="page" id="page">
   <div class="nebulae"></div>
 
