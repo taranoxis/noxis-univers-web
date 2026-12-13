@@ -2489,6 +2489,164 @@ a.discover-project.discover-book:hover h4{text-decoration:underline;text-underli
 a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline-offset:5px}
 .discover-book-cover{display:block;width:100%;height:auto}
 </style>
+
+
+<style id="sanctuar-portal">
+.scene .sanctuar-hotspot {
+    left: 30%;
+    top: 37%;
+    width: 3.5%;
+    height: 5%;
+    border-radius: 50%;
+    z-index: 27;
+    transition: box-shadow .5s;
+}
+.scene .sanctuar-hotspot:hover,
+.scene .sanctuar-hotspot:focus-visible {
+    box-shadow: 0 0 25px 8px #ffd77a88;
+}
+.scene .sanctuar-hotspot::after {
+    content: "VOCEA LIBERTĂȚII";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #ffe4a0;
+    font: bold 14px Georgia, serif;
+    text-shadow: 0 0 8px #000, 0 0 12px #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+.scene .sanctuar-hotspot:hover::after,
+.scene .sanctuar-hotspot:focus-visible::after {
+    opacity: 1;
+}
+</style>
+
+<style id="noxis-golden-portals">
+
+.scene .questions-galaxy-hotspot {
+    border: 0 !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+.scene .questions-galaxy-hotspot:hover,
+.scene .questions-galaxy-hotspot:focus-visible {
+    box-shadow: 0 0 25px 8px #ffd77a88 !important;
+}
+.scene .questions-galaxy-hotspot::after {
+    content: "QUESTIONS TO THE UNIVERSE";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #ffe4a0;
+    font: bold 14px Georgia, serif;
+    text-shadow: 0 0 8px #000, 0 0 12px #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+.scene .questions-galaxy-hotspot:hover::after,
+.scene .questions-galaxy-hotspot:focus-visible::after {
+    opacity: 1;
+}
+
+.scene .wild-wels-west-hotspot {
+    border: 0 !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+.scene .wild-wels-west-hotspot:hover,
+.scene .wild-wels-west-hotspot:focus-visible {
+    box-shadow: 0 0 25px 8px #ffd77a88 !important;
+}
+.scene .wild-wels-west-hotspot::after {
+    content: "WILD WELS WEST";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #ffe4a0;
+    font: bold 14px Georgia, serif;
+    text-shadow: 0 0 8px #000, 0 0 12px #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+.scene .wild-wels-west-hotspot:hover::after,
+.scene .wild-wels-west-hotspot:focus-visible::after {
+    opacity: 1;
+}
+
+.scene .blues-bar-hotspot {
+    border: 0 !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+.scene .blues-bar-hotspot:hover,
+.scene .blues-bar-hotspot:focus-visible {
+    box-shadow: 0 0 25px 8px #ffd77a88 !important;
+}
+.scene .blues-bar-hotspot::after {
+    content: "AFTER MIDNIGHT";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #ffe4a0;
+    font: bold 14px Georgia, serif;
+    text-shadow: 0 0 8px #000, 0 0 12px #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+.scene .blues-bar-hotspot:hover::after,
+.scene .blues-bar-hotspot:focus-visible::after {
+    opacity: 1;
+}
+
+.scene .sanctuar-hotspot {
+    border: 0 !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+.scene .sanctuar-hotspot:hover,
+.scene .sanctuar-hotspot:focus-visible {
+    box-shadow: 0 0 25px 8px #ffd77a88 !important;
+}
+.scene .sanctuar-hotspot::after {
+    content: "VOCEA LIBERTĂȚII";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #ffe4a0;
+    font: bold 14px Georgia, serif;
+    text-shadow: 0 0 8px #000, 0 0 12px #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+.scene .sanctuar-hotspot:hover::after,
+.scene .sanctuar-hotspot:focus-visible::after {
+    opacity: 1;
+}
+</style>
 </head>
 
 <body>
@@ -2602,11 +2760,15 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
     <a class="hotspot home-ai-hotspot" href="ai-tools/" aria-label="AI Tools: AI Release Assistant"></a>
     <a class="hotspot home-tv-card" href="noxis-tv/" aria-label="NOXIS TV — Play music with a video or cover"></a>
     
+
+<a class="hotspot sanctuar-hotspot"
+   href="sanctuar/"
+   aria-label="VOCEA LIBERTĂȚII"
+   ></a>
 <a class="hotspot blues-bar-hotspot"
    href="blues-bar/"
-   aria-label="NOXIS BLUES BAR"
-   title="NOXIS BLUES BAR"></a>
-<a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST" title="WILD WELS WEST"></a>
+   aria-label="NOXIS BLUES BAR"></a>
+<a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST"></a>
 
     <button
       class="bigger-hotspot"

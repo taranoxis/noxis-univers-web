@@ -211,6 +211,60 @@ const songs = [
     "title": "Tara Noxis",
     "album": "The Voice Behind the Universe",
     "src": "../tara-noxis/assets/audio.mp3"
+  },
+  {
+    "id": "vl:track-01",
+    "title": "O INIMĂ REBELĂ",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/01/audio.mp3"
+  },
+  {
+    "id": "vl:track-02",
+    "title": "ABONAMENT LA EXISTENȚĂ",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/02/audio.mp3"
+  },
+  {
+    "id": "vl:track-03",
+    "title": "VIAȚA NU E UN REFREN",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/03/audio.mp3"
+  },
+  {
+    "id": "vl:track-04",
+    "title": "VOCEA LIBERTĂȚII",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/04/audio.mp3"
+  },
+  {
+    "id": "vl:track-05",
+    "title": "RECUNOAȘTERE",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/05/audio.mp3"
+  },
+  {
+    "id": "vl:track-06",
+    "title": "ZAMOLXES",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/06/audio.mp3"
+  },
+  {
+    "id": "vl:track-07",
+    "title": "ȚARA MAMĂ",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/07/audio.mp3"
+  },
+  {
+    "id": "vl:track-08",
+    "title": "LEAGĂNUL STRĂBUNILOR",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/08/audio.mp3"
+  },
+  {
+    "id": "vl:track-09",
+    "title": "TRACUL DARIE",
+    "album": "Vocea Libertății",
+    "src": "../sanctuar/assets/music/09/audio.mp3"
   }
 ];
 const catalog = new Map(songs.map(song => [song.id, song]));
