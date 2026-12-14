@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#160f17">
+<meta name="description" content="Enter NOXIS Atelier: a visual outfit catalog and styling space.">
+<title>NOXIS Atelier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4ea;background:#160f17;font:16px/1.5 system-ui,sans-serif}
+.hero{min-height:100svh;display:grid;align-content:center;position:relative;isolation:isolate;padding:4.5rem clamp(1.45rem,8vw,9rem) 4rem}
+.hero img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(19,11,20,.96) 0%,rgba(19,11,20,.88) 27%,rgba(19,11,20,.28) 65%,transparent);}
+.copy{max-width:31rem}.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.82rem;color:#f1c59b}
+h1{font:400 clamp(3.1rem,8vw,8.5rem)/.87 Georgia,serif;letter-spacing:-.055em;margin:.22em 0;max-width:6em}h1 em{font-weight:400;color:#f5c29e}
+.copy p{font-size:clamp(1.04rem,2vw,1.3rem);max-width:29ch;color:#f6ddd5;margin:1.55rem 0 1.15rem}
+.open{display:inline-flex;min-height:48px;align-items:center;color:#fff1de;font-weight:650;text-decoration:underline;text-underline-offset:.36em;padding:.35rem 0}
+.open:hover{color:#ffd4a7}.lang{position:absolute;inset:1rem clamp(1.45rem,8vw,9rem) auto;display:flex;gap:.45rem;justify-content:flex-end}
+.lang a{padding:.35rem .45rem;min-height:44px;display:inline-flex;align-items:center;color:#f4e3db;text-decoration:none}
+.lang a[aria-current="true"],.lang a:hover{text-decoration:underline;text-underline-offset:.25em;color:#ffcca5}
+a:focus-visible{outline:2px solid #ffd4a7;outline-offset:4px}
+@media(max-width:680px){.hero{align-content:end;padding-bottom:2.6rem;min-height:100svh}.hero img{object-position:71% top}.hero:after{background:linear-gradient(0deg,#170e18 1%,rgba(23,14,24,.94) 27%,rgba(23,14,24,.37) 62%,rgba(23,14,24,.18));}h1{font-size:clamp(3rem,14vw,5rem);max-width:7em}.copy p{margin:1rem 0 .45rem}.lang{justify-content:flex-start}}
+.return-link{display:block;width:fit-content;margin-top:.85rem;color:#f2ded4;font-size:.88rem;text-underline-offset:.25em}.return-link:hover{color:#ffd4a7}</style>
+</head>
+<body><main class="hero">
+<img src="entrance.webp" alt="" fetchpriority="high">
+<nav class="lang" aria-label="Language"><a lang="en" href="?lang=en" aria-current="true">EN</a><a lang="ro" href="?lang=ro">RO</a><a lang="de" href="?lang=de">DE</a></nav>
+<div class="copy"><span class="eyebrow" id="eyebrow">The House of Noxis</span><h1>NOXIS <em>Atelier</em></h1>
+<p id="lede">Style without rules. Find a look, or build one around a piece you already own.</p>
+<a class="open" id="enter" href="lookbook/">Enter the Atelier</a><a class="return-link" id="returnLink" href="../">Back to NOXIS Univers</a></div>
+</main><script>
+const lang=new URLSearchParams(location.search).get('lang');
+const locales={en:['The House of Noxis','Style without rules. Find a look, or build one around a piece you already own.','Enter the Atelier','lookbook/','Language'],ro:['Casa Noxis','Stil fără reguli. Descoperă o ținută sau pornește de la o piesă din dulapul tău.','Intră în Atelier','lookbook/ro.html','Limba'],de:['Das Haus Noxis','Stil ohne Regeln. Entdecke ein Outfit oder beginne mit einem Teil aus deinem Kleiderschrank.','Atelier betreten','lookbook/de.html','Sprache']};
+const key=Object.hasOwn(locales,lang)?lang:'en',x=locales[key];
+document.documentElement.lang=key;
+document.getElementById('returnLink').textContent={en:'Back to NOXIS Univers',ro:'Înapoi la NOXIS Univers',de:'Zurück zu NOXIS Univers'}[key];
+for(const [i,id] of ['eyebrow','lede','enter'].entries())document.getElementById(id).textContent=x[i];
+document.getElementById('enter').href=x[3];document.querySelector('.lang').setAttribute('aria-label',x[4]);
+for(const a of document.querySelectorAll('.lang a'))a.setAttribute('aria-current',String(a.lang===key));
+</script></body></html>

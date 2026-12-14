@@ -15,7 +15,7 @@ const init=()=>{
  const world=document.querySelector('.world'),shell=document.querySelector('.universe-shell');if(!world||!shell)return;
  world.append(makeNav('NOXIS UNIVERS',[
  ['Questions to the Universe',null,'questionsGalaxyButton'],['WILD WELS WEST','wild-wels-west/'],['After Midnight · Blues Bar','blues-bar/'],['Vocea Libertății','sanctuar/'],
- ['Choose your path',null,'biggerButton'],['GENESIS',null,'universeNavButton'],['NOXIS Atelier','https://noxis-atelier-preview.taranoxis-author.chatgpt.site'],['NOXIS Entities',null,'galleryButton'],['NOXIS TV','noxis-tv/'],['Sleep Timer',null,'noxisSleepCard'],['Equalizer',null,'noxisEqCard'],['Playlists','playlists/'],['AI Friends','ai-friends/'],['Books / Archive','books/'],['Create','create/'],['AI Tools','ai-tools/'],['Discover',null,'discoverHotspot',true],['Guestbook',null,'learnButton'],['Get the App','https://taranoxis.gumroad.com/l/mswit?wanted=true']]));
+ ['Choose your path',null,'biggerButton'],['GENESIS',null,'universeNavButton'],['NOXIS Atelier','atelier/'],['NOXIS Entities',null,'galleryButton'],['NOXIS TV','noxis-tv/'],['Sleep Timer',null,'noxisSleepCard'],['Equalizer',null,'noxisEqCard'],['Playlists','playlists/'],['AI Friends','ai-friends/'],['Books / Archive','books/'],['Create','create/'],['AI Tools','ai-tools/'],['Discover',null,'discoverHotspot',true],['Guestbook',null,'learnButton'],['Get the App','https://taranoxis.gumroad.com/l/mswit?wanted=true']]));
  shell.prepend(makeNav('CHOOSE YOUR PATH',[['Books','books/'],['AI Friends','ai-friends/'],['Create','create/'],['Discover',null,'discoverHotspot'],['Back',null,'universeClose']]));
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

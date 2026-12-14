@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="NOXIS Werkstatt: outfit ideas, a visual catalog and a wardrobe that stays in your browser."><meta name="theme-color" content="#19161c"><title>NOXIS ATELIER · Mein Outfit für heute</title>
+<style>
+:root{color-scheme:dark;--bg:#19161c;--paper:#f0e2ce;--muted:#cbbac5;--accent:#e7ad89;--line:#5c4958}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 87% 1%,#3b2736 0%,transparent 42%),var(--bg);color:#faf0e3;font:16px/1.5 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:22px clamp(16px,5vw,56px) 36px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;gap:12px}.brand,.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--accent)}.brand{font-size:.85rem}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.04}h1{font-size:clamp(2.6rem,6.6vw,5.25rem);max-width:720px;margin:.2em 0}h1 em{color:var(--accent);font-weight:400}.intro{max-width:520px;color:var(--muted);margin:0 0 25px}.hero{padding:27px 0 3px}.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(25px,6vw,70px)}fieldset{border:0;padding:0;margin:0 0 17px;min-width:0}legend{padding:0;margin-bottom:8px;font-size:.93rem;font-weight:650}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{position:relative;display:inline-flex}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span,button{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;color:inherit;background:transparent;font:inherit;line-height:1.25}.choice span{cursor:pointer}.choice input:checked+span{background:#e8bc9e;color:#23171b;border-color:#e8bc9e;font-weight:650}.choice input:focus-visible+span,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}button{cursor:pointer}button:hover{background:#493645}button.primary{color:#211319;background:#e8bc9e;border-color:#e8bc9e;font-weight:700}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.look{min-width:0}.board{display:block;width:100%;height:auto;background:var(--paper);border-radius:7px}.look h2{font-size:clamp(1.65rem,4vw,2.4rem);margin:.38em 0 .25em}.look p,.look ul{margin:.4em 0;color:var(--muted)}ul{padding-left:1.25em}.look li{margin:.22em 0}.palette{display:flex;gap:9px;margin:12px 0}.tone{width:26px;height:26px;border-radius:50%;border:1px solid #fff8}.saved{margin-top:30px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;min-height:44px;padding:9px 0}.saved li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.saved button{border:0;padding:7px 10px}.saved button[data-remove]{color:var(--muted)}.small,footer{font-size:.83rem;color:var(--muted)}footer{margin-top:24px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:730px){.studio{grid-template-columns:1fr;gap:23px}.hero{padding-top:20px}.look{border-top:1px solid var(--line);padding-top:15px}}
+
+.city-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:1000px}
+.city-looks .city-look{display:block;min-width:0}
+.city-looks .city-art{margin-bottom:14px}
+.city-looks .city-art img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;object-position:center bottom}
+@media(max-width:720px){
+  .city-looks{grid-template-columns:1fr;gap:24px;max-width:690px}
+  .city-looks .city-look{display:grid;grid-template-columns:minmax(0,156px) minmax(0,1fr);align-items:start}
+  .city-looks .city-art{margin-bottom:0}
+}
+@media(max-width:410px){.city-looks .city-look{grid-template-columns:minmax(0,110px) minmax(0,1fr)}}
+</style><style>
+:root{--accent:#f4c593;--muted:#e4cddd;--line:#79546d}
+body{background:radial-gradient(ellipse at 92% -4%,#71374d 0,transparent 35%),radial-gradient(ellipse at 3% 57%,#452640 0,transparent 43%),#190f1c}
+main{max-width:1220px;padding-top:25px}header{border-bottom-color:#b57a8765}
+.brand{font-family:Georgia,serif;font-size:1.04rem;letter-spacing:.23em}.edition{color:#efc7a8;letter-spacing:.18em;text-transform:uppercase;font-size:.67rem}
+.hero{padding:30px 0 23px}.hero h1{max-width:none;line-height:.96;font-size:clamp(2.6rem,6.1vw,5.25rem);margin:.21em 0;letter-spacing:-.055em}.intro{margin:0;max-width:590px}
+.studio{grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr);align-items:start;gap:clamp(24px,5vw,65px)}
+.look{order:-1;isolation:isolate}.board{aspect-ratio:480/276;border-radius:4px;box-shadow:0 12px 40px #0f050c8a,0 1px 0 #f5bf9e66;transition:opacity .28s}
+.look h2{color:#fae3c9;margin:6px 0 0}.palette{margin:16px 0 9px;width:max-content}.tone{border:none;outline:1px solid #e8bebd68;outline-offset:3px;width:18px;height:18px;margin:2px}.look ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font-size:.91rem;list-style:none;padding:0;margin:13px 0}.look li::before{content:'✦';color:#d39d86;font-size:.59em;margin-right:8px;vertical-align:middle}.look p{font-size:.87rem;font-style:italic}
+.controls{padding:10px 0 0}.controltitle{margin:.45em 0 .58em;color:#fae3c9;font-size:clamp(1.7rem,3vw,2.4rem)}
+.choice span{border:none;border-radius:4px;padding:8px 10px;background:#ffffff0b}.choice span:hover{background:#ffffff1a}.choice input:checked+span{color:#fff4e8;background:#6c3e56;box-shadow:inset 0 -2px #e4a178}.choice input:focus-visible+span{outline-color:#f5cd9c}.tools button{border-radius:4px}.tools button.primary{background:linear-gradient(130deg,#f6d0a4,#e69d8e)}#save:disabled{opacity:.7}.lookmark{color:#f2c99e;font-size:.69rem;font-weight:650;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:730px){.hero{padding:22px 0 20px}.studio{grid-template-columns:1fr;gap:18px}.look{border-top:none;padding-top:0}.controls{border-top:1px solid #b57a8765;padding-top:17px}.look ul{margin:8px 0}.look p{margin:3px 0}.palette{margin-top:11px}}
+@media(max-width:370px){.look ul{grid-template-columns:1fr}.edition{display:none}}
+</style>
+<style>
+:root{--accent:#e7b6ac;--muted:#d0bac4;--line:#614757}
+body{background:radial-gradient(ellipse at 86% 0%,#422438 0,transparent 42%),#160f18;color:#f7e9e9}
+main{max-width:1160px}.hero{padding:21px 0 18px}.hero h1{font-size:clamp(2.6rem,6.3vw,5.1rem);letter-spacing:-.055em}.brand{font-size:.96rem}
+.studio{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,6vw,78px)}
+.look{grid-area:1/1}.controls{grid-area:1/2;padding-top:2px}.editorial{position:relative;margin:0 auto;width:100%;isolation:isolate}.editorial-photo{aspect-ratio:1;background-image:url('media/5cd8756e1598c0.webp');background-size:200% 200%;background-repeat:no-repeat;background-position:0 0}.editorial:after{content:'';position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,#130b158c);pointer-events:none}
+.photo-caption{position:absolute;left:14px;bottom:10px;z-index:1;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(.53rem,1.3vw,.66rem);font-weight:650;color:#fff4ec}
+.look .photo-note{font-size:.73rem;font-style:normal;color:var(--muted);margin:7px 0 0}.controltitle{margin-top:7px}
+@media(max-width:730px){.studio{display:flex;flex-direction:column;gap:14px}.look,.controls{width:100%}.look{display:contents}.look .editorial{order:-3}.look .photo-note{order:-2;margin-top:-9px}.controls{order:-1;padding-top:0;border-top:0}.look h2,.look .lookmark,.look #tip,.look ul,.palette{margin:0}.palette{margin-top:2px}.look #tip,.look ul{width:100%}.intro{font-size:.94rem}}
+</style>
+<style>
+.closet{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 16px}.closet summary{color:#f3cdc0;font-family:Georgia,serif;font-size:1.13rem}.closet summary span{font-size:.77rem;color:var(--accent);margin-left:.5em}.closet .small{margin:0 0 10px}.closet label{display:block;color:var(--muted);font-size:.82rem;margin:10px 0 5px}.closet input,.closet select{width:100%;padding:10px;min-height:44px;background:#281a29;color:#f9eee8;font:inherit;border:1px solid var(--line);border-radius:4px}.closet input:focus-visible,.closet select:focus-visible{outline:2px solid #e8bc9e}.closet button{border-radius:4px;margin:9px 0}.closet button.quiet{border:none;padding-left:0;color:var(--muted);text-decoration:underline;font-size:.81rem}.closet button:disabled{opacity:.55;cursor:default}.mine{font-style:normal;color:var(--accent);font-size:.75rem;margin-left:.5em}.look li{overflow-wrap:anywhere}
+</style><style>
+[hidden]{display:none!important}.studio{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.controls{padding:clamp(0px,2vw,22px) 0}.controltitle{margin:.5rem 0 1rem}
+.stepmark{color:var(--accent);font-size:.77rem;letter-spacing:.15em;text-transform:uppercase}
+.stepnav,.tools{margin:18px 0 4px;gap:14px;display:flex;flex-wrap:wrap}
+.stepnav button,.controls #editAnswers{border:0;border-bottom:1px solid #c994aa88;border-radius:0;background:transparent;color:#ffe8e5;font:inherit;padding:8px 0;cursor:pointer}
+.stepnav .stepforward{font-weight:650;color:#ffceb0}.stepnav button:focus-visible,#editAnswers:focus-visible,.catalog a:focus-visible,.catalog button:focus-visible{outline:2px solid #ffcfb5;outline-offset:3px}
+.catalog{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);max-width:38rem}.catalog summary{color:#f3cdc0}.catalog label{display:block;color:var(--muted);font-size:.82rem;margin-top:8px}.catalog input{display:block;width:100%;margin:3px 0 7px;padding:8px;color:inherit;background:#291c29;border:1px solid var(--line);font:inherit}.catalog a{color:#ffdcbb;overflow-wrap:anywhere}.catalog ul{padding-left:19px}.catalog li{margin:7px 0}.catalog button{margin-left:8px}
+@media(max-width:730px){.studio{gap:15px}.studio .look{display:block;order:2}.studio .controls{order:1}.studio.is-result .look{order:0}.look .editorial{max-width:560px}.studio:not(.is-result) .look .editorial-photo{aspect-ratio:7/6}.studio:not(.is-result) .look .photo-note{display:none}.look .photo-note{margin-top:8px}}
+</style><style>
+.modebar{display:flex;gap:21px;align-items:center;margin:10px 0 23px}.modebar button{font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px solid transparent;padding:8px 0;cursor:pointer}.modebar button[aria-pressed=true]{color:#ffdcc7;border-bottom-color:#d6a5b9;font-weight:650}.modebar button:focus-visible,#recommend:focus-visible{outline:2px solid #ffcfb5;outline-offset:3px}
+#recommend{background:#713f5c;color:#fff4ea;border:0;border-radius:4px;padding:12px 19px;font:inherit;font-weight:700;cursor:pointer}.style-label{color:#f1c0c6;letter-spacing:.065em;font-size:.81rem;margin-bottom:4px}.look #styleReason{font-size:.98rem;color:#fae3c9;margin:6px 0 12px}.studio.is-result{margin-bottom:20px}@media(max-width:730px){.hero{padding-bottom:8px}.modebar{margin-bottom:12px}.studio.is-result .controls{order:1}.studio.is-result .look{order:2}.studio.is-result #resultCopy{padding-top:6px}}
+</style><style>
+.studio.without-photo{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,62px)}
+.studio.without-photo .controls{grid-area:1/1}
+.studio.without-photo .look{grid-area:1/2}
+.studio.without-photo:not(.is-result){display:block;max-width:560px}
+.studio.without-photo .look #resultCopy{padding-top:16px}
+</style><style>
+.hero.with-stylist{display:grid;grid-template-columns:minmax(0,1fr) clamp(135px,16vw,172px);gap:clamp(16px,4vw,36px);align-items:center;padding-top:24px;padding-bottom:14px}
+.stylist{margin:0;width:100%}.stylist img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 37%}.stylist figcaption{font-size:.77rem;line-height:1.28;margin-top:5px;color:#ffe1cf}.stylist figcaption span{color:var(--muted)}
+@media(max-width:600px){.hero.with-stylist{grid-template-columns:minmax(0,1fr) clamp(86px,26vw,115px);gap:13px;padding-top:15px}.hero.with-stylist h1{font-size:clamp(1.86rem,8vw,3rem)}.hero.with-stylist .intro{font-size:.86rem;line-height:1.4}.stylist figcaption{font-size:.7rem}.stylist figcaption span{display:block}}
+</style><style>
+.example{margin:clamp(28px,6vw,56px) 0 25px;padding-top:16px;border-top:1px solid #79546d65}.example h2{margin:3px 0;font:clamp(1.7rem,4vw,2.7rem)/1.07 Georgia,serif;color:#fae3c9}.example p{margin:6px 0}
+.example-choices{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0}.example-choices button{cursor:pointer;background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);font:inherit;padding:5px 0}.example-choices button[aria-pressed=true]{border-bottom-color:#d6a5b9;color:#ffdcc7;font-weight:650}.example-choices button:focus-visible{outline:2px solid #ffcfb5;outline-offset:3px}
+.example-look{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center;gap:18px 26px;max-width:680px}.example-art{aspect-ratio:3/4;background-position:center;background-repeat:no-repeat;background-color:#211522}.example-art[data-look="0"]{background-image:url('media/c6bc4e327928b7.webp');background-size:contain}.example-art[data-look="1"]{background-image:url('media/9c055b0e6a13ad.webp');background-size:200% 100%}.example-art[data-look="1"]{background-position:left center}.example-art[data-look="2"]{background-image:url('media/f3b1c46f44bf8b.webp');background-size:contain}.example-look h3{margin:0;color:#ffe5d4;font:1.45rem Georgia,serif}.example-look ul{margin:7px 0;padding-left:1.05em}.example-look small{color:var(--muted)}
+@media(max-width:570px){.example-look{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:12px;align-items:start}.example-look h3{font-size:1.13rem}.example-look ul{font-size:.87rem}.example-look small{font-size:.78rem}}@media(max-width:340px){.example-look{grid-template-columns:minmax(0,102px) minmax(0,1fr)}}
+.work-art{aspect-ratio:480/960;background-image:url('media/3a506210b56007.webp');background-size:300% 100%}
+.work-art[data-work="0"]{background-position:left center}.work-art[data-work="1"]{background-position:center}.work-art[data-work="2"]{background-position:right center}
+.work-examples .example-look{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.work-examples .work-open{display:inline-block;margin-top:12px}
+@media(max-width:570px){.work-examples .example-look{grid-template-columns:minmax(0,110px) minmax(0,1fr)}}
+.city-art img{display:block;width:100%;height:auto}.city-look{align-items:center}
+:is(#board,.catalog-shot)[data-style="boem"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-image:url('media/5ecae96af522d7.webp');background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="sport"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-image:url('media/59ae329db3effa.webp');background-size:contain;background-repeat:no-repeat}
+</style><style>
+:is(#board,.catalog-shot):is([data-style="sport-dress"],[data-style="sport-petrol"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="sport-dress"]{background-image:url('media/7a4c1b82db4cd6.webp')}
+:is(#board,.catalog-shot)[data-style="sport-petrol"]{background-image:url('media/782d98bdcaa62c.webp')}
+</style><style>
+:is(#board,.catalog-shot)[data-style="retro"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat;background-image:url('media/eccec7a399e2d9.webp')}
+</style><style>
+:is(#board,.catalog-shot):is([data-style="retro-denim"],[data-style="retro-evening"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="retro-denim"]{background-image:url("media/e056e3d3efd081.webp")}
+:is(#board,.catalog-shot)[data-style="retro-evening"]{background-image:url("media/4c27e1e2bdd112.webp")}
+</style>
+<style>#outfitName,.saved button{overflow-wrap:anywhere}</style>
+<style>
+:is(#board,.catalog-shot):is([data-style="rock-0"],[data-style="rock-1"],[data-style="rock-2"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="rock-0"]{background-image:url("media/7028762a89af2e.webp")}
+:is(#board,.catalog-shot)[data-style="rock-1"]{background-image:url("media/9f8315391cf1a6.webp")}
+:is(#board,.catalog-shot)[data-style="rock-2"]{background-image:url("media/fcedc78dbdbd8a.webp")}
+</style>
+<style>:is(#board,.catalog-shot)[data-style="rock-3"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat;background-image:url("media/686e0baf7a63cd.webp")}</style>
+<style>:is(#board,.catalog-shot)[data-style="rock-4"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat;background-image:url("media/35dc99ccd8eef2.webp")}</style>
+<style>
+:is(#board,.catalog-shot):is([data-style="winter-0"],[data-style="winter-1"],[data-style="winter-2"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="winter-0"]{background-image:url("media/0d1fe7063e5be0.webp")}
+:is(#board,.catalog-shot)[data-style="winter-1"]{background-image:url("media/12e4afba38e51b.webp")}
+:is(#board,.catalog-shot)[data-style="winter-2"]{background-image:url("media/74208f2d240c46.webp")}
+</style>
+<style>
+:is(#board,.catalog-shot):is([data-style="rock-5"],[data-style="rock-6"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="rock-5"]{background-image:url("media/344a6f2461002c.webp")}
+:is(#board,.catalog-shot)[data-style="rock-6"]{background-image:url("media/3d52171a4c1b4e.webp")}
+</style>
+<style>
+#looksGallery{margin:2.6rem 0 3rem;scroll-margin-top:1rem}
+#looksGallery h2{margin:.45rem 0}
+#looksGallery select{max-inline-size:100%;margin:.4rem 0;color:inherit;background:#211b20}
+#gallerySections section{margin:1.75rem 0 2.4rem}
+#gallerySections h3{margin:0 0 .75rem;color:#f2ded2}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:1.1rem .85rem}
+.gallery-card{margin:0;text-align:left;min-width:0;align-content:start}
+.gallery-card .catalog-shot{width:100%;max-width:none!important;margin:0!important}
+.gallery-card .catalog-shot[data-style="classic"]{aspect-ratio:1}
+.gallery-card h4{margin:.45rem 0 .2rem;line-height:1.25;color:#fae3d6}
+.gallery-card p{font-size:.84rem;line-height:1.4;margin:.25rem 0 .45rem}
+.gallery-open{font-size:.82rem;padding:.38em .5em;background:none;border:0;text-decoration:underline;text-underline-offset:.2em;color:#ecd1c3}
+.gallery-note{opacity:.75}
+@media(min-width:740px){.gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+.languagebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 .7rem;font-size:.81rem}
+.languagebar a{display:inline-flex;min-height:44px;align-items:center;padding:0 .55rem;text-decoration:none;color:var(--muted)}
+.languagebar .universe-back{padding-left:0}.languagebar a:hover,.languagebar a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+#looksGallery .gallery-card,#looksGallery .catalog-shot,.example,.example-look,.editorial-photo,.city-art,.city-art img{border:0!important;border-radius:0!important;box-shadow:none!important}
+#looksGallery .gallery-card,.example,.example-look{background:transparent!important}
+.modebar button,.example-choices button,.gallery-open{border:0!important;box-shadow:none!important}.modebar button:focus-visible,.example-choices button:focus-visible,.gallery-open:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:480px){.languagebar a{padding:0 .45rem}.languagebar .universe-back{padding-left:0}}
+</style><style>
+/* Editorial controls: text and underline, not boxed chips. */
+#studio .choice span,#studio .choice span:hover,#studio .choice input:checked+span{
+ background:transparent;border:0;border-radius:0;box-shadow:none;padding:7px 3px;color:var(--paper)
+}
+#studio .choice span:hover,#studio .choice input:checked+span{
+ text-decoration:underline;text-underline-offset:.32em;text-decoration-color:var(--accent)
+}
+#studio .choice input:checked+span{font-weight:700;color:#ffdbc2}
+#studio .choices{column-gap:13px;row-gap:1px}
+#studio .closet{border:0}
+#studio :is(.closet input,.closet select){background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#studio select option{background:#211b20;color:#fae3d6}
+#studio :is(#recommend,.tools button,.closet button),#variantPicker button{
+ font:inherit;background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--paper);min-height:44px;padding:4px 3px;cursor:pointer
+}
+#studio :is(#recommend,.tools button,.closet button):hover,#variantPicker button:hover,#variantPicker button[aria-pressed=true]{
+ text-decoration:underline;text-underline-offset:.32em;text-decoration-color:var(--accent)
+}
+#studio :is(#recommend,.tools button,.closet button):focus-visible,#variantPicker button:focus-visible{
+ outline:2px solid #ffcfb5;outline-offset:2px
+}
+#studio button:disabled{opacity:.55;cursor:default}
+#variantPicker{border:0;padding:0;margin:0 0 .7rem;min-width:0}
+#variantPicker legend{padding:0;font:inherit;font-weight:650}
+#variantChoices{display:flex;flex-wrap:wrap;gap:3px}
+#variantPicker button{min-width:44px}
+#variantPicker button[aria-pressed=true]{color:#ffdbc2;font-weight:700}
+</style><style>
+:is(#board,.catalog-shot):is([data-style="boem-2"],[data-style="boem-3"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="boem-2"]{background-image:url("media/boem-warm-textures.webp")}
+:is(#board,.catalog-shot)[data-style="boem-3"]{background-image:url("media/boem-flowing-teal.webp")}
+</style><style>:is(#board,.catalog-shot):is([data-style="art-motion"],[data-style="art-detail"],[data-style="day-coffee"],[data-style="day-stripes"],[data-style="day-cream"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="art-motion"]{background-image:url("media/art-motion.webp")}
+:is(#board,.catalog-shot)[data-style="art-detail"]{background-image:url("media/art-detail.webp")}
+:is(#board,.catalog-shot)[data-style="day-coffee"]{background-image:url("media/c6bc4e327928b7.webp")}
+:is(#board,.catalog-shot)[data-style="day-stripes"]{background-image:url("media/day-stripes.webp")}
+:is(#board,.catalog-shot)[data-style="day-cream"]{background-image:url("media/day-cream.webp")}</style><style>
+.scroll-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-block:1.55rem 2rem;align-items:center}
+.scroll-links a{display:inline-flex;align-items:center;min-height:44px;color:#ecd1c3;text-decoration-thickness:1px;text-underline-offset:.32em}
+.scroll-links a:hover{color:#ffddbb}
+#gallerySections section,[id="one-piece"],#guide{scroll-margin-top:1.25rem}
+#gallerySections section{margin:2.6rem 0 3.8rem}
+#gallerySections h3,.scroll-example h2,#guide h2{color:#fae3d6}
+#gallerySections h3{font:clamp(1.7rem,3vw,2.4rem) Georgia,serif}
+.gallery-grid,.scroll-example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1rem,3vw,1.8rem)}
+.gallery-card{display:block;background:none;padding:0;border:0}
+.gallery-card .catalog-shot,.scroll-example-grid .example-art{aspect-ratio:3/4}
+.gallery-card .catalog-shot[data-style="classic"]{aspect-ratio:1}.scroll-example-grid .example-art.work-art{aspect-ratio:1/2}
+.gallery-card h4,.scroll-example-grid h3{margin:.65rem 0 .4rem;color:#fae3d6}
+.gallery-card ul,.scroll-example-grid ul{margin:.4rem 0;padding-left:1.1em;color:var(--paper);font-size:.94rem;line-height:1.55}
+.gallery-card .look-note,.scroll-example-grid small{font-size:.88rem;line-height:1.5;color:var(--muted)}
+.scroll-example .scroll-example-grid .example-look{display:block;max-width:none;padding:0}
+.scroll-example-grid .example-art{width:100%;border:0;box-shadow:none;background-color:transparent}
+.scroll-example-grid .example-art[data-look="2"][data-knit="cream"]{background-image:url("media/evening-cream.webp")}
+.scroll-example-grid .example-art[data-look="2"][data-knit="wine"]{background-image:url("media/evening-wine.webp")}
+#guide{margin:3.5rem 0 2.4rem}#guide .modebar{margin:.25rem 0 .75rem}
+.swatches{border:0;padding:0;margin:.65rem 0 .1rem;min-width:0}
+.swatches legend{font-size:.9rem;color:var(--muted);padding:0}
+.swatches button{border:0;background:none;margin:0;padding:0;min-width:48px;min-height:48px;display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}
+.swatches button span{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px #fff3;display:block}
+.swatches button[aria-pressed="true"] span{outline:2px solid #ffd8b9;outline-offset:3px}
+.swatches button:focus-visible,.scroll-links a:focus-visible{outline:2px solid #ffd8b9;outline-offset:2px}
+@media (max-width:620px){.gallery-grid,.scroll-example-grid{grid-template-columns:minmax(0,1fr);gap:2.35rem}.gallery-card,.scroll-example-grid .example-look{width:min(100%,420px);margin-inline:auto}.scroll-example-grid .example-look{margin-inline:auto}#gallerySections section{margin-bottom:3.2rem}}
+</style><style>:is(#board,.catalog-shot)[data-style="elegant-soft"]{background-image:url("media/elegant-soft.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="elegant-contrast"]{background-image:url("media/elegant-contrast.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="relaxed-texture"]{background-image:url("media/relaxed-texture.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="relaxed-sunday"]{background-image:url("media/relaxed-sunday.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="sport-cool"]{background-image:url("media/sport-cool.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="sport-layer"]{background-image:url("media/sport-layer.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}</style></head>
+<body><main>
+<nav class="languagebar" aria-label="Sprache wählen"><a class="universe-back" href="../">Zurück zum Eingang</a><span><a href="./" lang="en" hreflang="en" data-lang="en">EN</a><a href="ro.html" lang="ro" hreflang="ro" data-lang="ro">RO</a><a href="de.html" lang="de" hreflang="de" data-lang="de" aria-current="page">DE</a></span></nav><header><span class="brand">✦ NOXIS ATELIER</span><span class="edition">STILJOURNAL / 02</span></header>
+<section class="hero with-stylist"><div><span class="eyebrow">Stil ohne Regeln</span><h1>Kleide dich nach deiner <em>Stimmung.</em></h1><p class="intro">Ein Stilatelier für Frauen, ohne Regeln zu Alter, Gewicht oder Größe.</p></div><figure class="stylist"><img id="stylistPortrait" src="media/1fea43272427b7.webp" alt="Tara Noxis zeigt das abgebildete Outfit."><figcaption>Tara Noxis <span>· deine Stylistin</span></figcaption></figure></section>
+<nav aria-label="Auf dieser Seite" class="scroll-links"><a href="#style-rock">Rock</a><a href="#style-sport">Sportlich</a><a href="#one-piece">Ein Teil, drei Looks</a><a href="#guide">Stilberatung</a></nav>
+<section id="looksGallery" aria-labelledby="galleryTitle"><span class="eyebrow">NOXIS ATELIER</span><h2 id="galleryTitle">Das Lookbook</h2><p class="small">Scrolle durch die Stile. Zu jedem Look gibt es ein Foto und die passenden Kleidungsstücke.</p><div id="gallerySections"></div></section>
+
+<section class="example scroll-example" id="one-piece" aria-labelledby="exampleTitle">
+<span class="eyebrow">Beispiele aus dem Atelier · 01</span><h2 id="exampleTitle">Ein Teil, drei Outfits</h2>
+<p>Jedes Outfit beginnt mit demselben schwarzen Oberteil mit Druckknöpfen.</p>
+<div id="one-piece-grid" class="scroll-example-grid"></div></section>
+<section class="example scroll-example work-examples" aria-labelledby="workTitle">
+<span class="eyebrow">Beispiele aus dem Atelier · 02</span><h2 id="workTitle">Bei der Arbeit</h2>
+<p>Drei Ideen für Arbeitstage, an denen du viel stehst oder unterwegs bist.</p>
+<div id="work-grid" class="scroll-example-grid"></div>
+<p class="small">Fotos dienen als Stilbeispiel. Vorgeschriebene Arbeitskleidung, Schuhe und Schutzausrüstung haben Vorrang.</p>
+</section>
+<section class="example" id="around-town" aria-labelledby="cityTitle">
+<span class="eyebrow">Beispiele aus dem Atelier · 03</span><h2 id="cityTitle">In der Stadt</h2>
+<p>Drei Stadtoutfits mit Teilen, die du vielleicht schon im Schrank hast.</p>
+<div class="city-looks"><div class="example-look city-look"><div class="city-art"><img alt="Tara auf einer gepflasterten Straße mit olivfarbenem Mantel, schwarzem Kleid und grauen Stiefeletten" loading="lazy" decoding="async" src="media/0cd0962eef1641.webp"></div>
+<div><h3>Langer Mantel, schwarzes Kleid</h3><ul><li>Offen getragener olivfarbener Mantel</li><li>Schwarzes Kleid mit grauer Lage</li><li>Graue Stiefeletten und Anhänger</li></ul>
+<small>Der offene Mantel lässt Kleid und Anhänger sichtbar. Die graue Lage greift die Farbe der Stiefeletten auf.</small></div></div>
+<div class="example-look city-look"><div class="city-art"><img alt="Tara in bordeauxroter Jacke, elfenbeinfarbenem Pullover, dunkler Jeans und cremefarbenen Sneakern" loading="lazy" decoding="async" src="media/around-town-denim.webp"></div><div><h3>Dunkle Jeans, bordeauxrote Jacke</h3><ul><li>Kurze bordeauxrote Jacke über einem elfenbeinfarbenen Feinstrickpullover</li><li>Gerade, dunkelblaue Jeans</li><li>Cremefarbene Sneaker und schwarze Umhängetasche</li></ul><small>Trag die Jacke offen. Die Sneaker greifen den hellen Ton des Pullovers auf.</small></div></div>
+<div class="example-look city-look"><div class="city-art"><img alt="Tara auf nasser Straße in sandfarbenem Trenchcoat, Petrolpullover, anthrazitfarbener Hose und bordeauxroten Stiefeletten" loading="lazy" decoding="async" src="media/around-town-rain.webp"></div><div><h3>Sandfarbener Trenchcoat, Petrolpullover</h3><ul><li>Leichter sandfarbener Trenchcoat</li><li>Petrolblauer Pullover und anthrazitfarbene Hose</li><li>Bordeauxrote Stiefeletten und dunkle Schultertasche</li></ul><small>Der Petrolpullover setzt einen Farbakzent unter dem neutralen Trenchcoat. Flache Stiefeletten sind praktisch auf nassen Straßen.</small></div></div></div></section>
+<section id="guide" aria-labelledby="guide-title"><h2 id="guide-title">Stilberatung</h2><nav class="modebar" aria-label="Modus wählen"><button id="modeToday" type="button" aria-pressed="true">Mein Outfit für heute</button><button id="modeExplore" type="button" aria-pressed="false">Stile entdecken</button></nav><div class="studio" id="studio"><section class="controls" aria-label="Stilberatung"><div class="stepmark" id="stepmark"></div><h2 class="controltitle" id="stepTitle" tabindex="-1">Wohin gehst du?</h2>
+<form id="filters"></form><fieldset id="variantPicker" hidden><legend>Outfit-Varianten</legend><div id="variantChoices"></div></fieldset><details class="closet" id="closet">
+<summary>Aus meinem Kleiderschrank <span>✦</span></summary>
+<p class="small">Optional: Wähle ein Kleidungsstück, das du tragen möchtest. Es bleibt Teil des Outfits.</p>
+<label for="wear">Ausgangsstück</label><select id="wear"><option value="">Kein eigenes Kleidungsstück</option></select>
+<button type="button" class="quiet" id="removeItem" disabled>Aus dem Kleiderschrank entfernen</button>
+<form id="addItem"><label for="itemName">Kleidungsstück hinzufügen</label><input id="itemName" required maxlength="64" placeholder="Z. B. mein Samtblazer"><label for="itemType">Art des Kleidungsstücks</label><select id="itemType"><option value="top">Oberteil / Hemd</option><option value="bottom">Hose / Rock</option><option value="layer">Blazer / Jacke</option><option value="shoes">Schuhe</option><option value="dress">Kleid / Jumpsuit</option><option value="accessory">Accessoire</option></select><button type="submit">＋ Hinzufügen und verwenden</button></form>
+<p class="small" role="status" id="closetStatus"></p></details><div class="stepnav" id="stepNav"><button type="button" id="recommend">Outfit vorschlagen</button></div><div id="resultTools" hidden><div class="tools"><button id="another" type="button" class="primary">Andere Variante ↻</button><button id="save" type="button">♡ Outfit speichern</button></div><p id="feedback" class="small" role="status"></p></div></section>
+<article class="look" id="look" aria-labelledby="outfitName" hidden><div class="editorial" id="editorial" hidden><div id="board" class="editorial-photo" role="img"></div><span class="photo-caption" id="photoCaption">NOXIS ATELIER / TARA NOXIS</span></div><p class="photo-note" id="photoNote">Ein Bildbeispiel. Die Aufnahme ändert sich bei einer Anpassung nicht automatisch.</p><div id="resultCopy" hidden><div class="palette" id="palette" aria-label="Farbpalette"></div><span class="lookmark" id="lookmark"></span><p id="styleLabel" class="style-label"></p><h2 id="outfitName"></h2><p id="styleReason" hidden></p><ul id="pieces"></ul><p id="tip"></p><span class="sr" id="announce" role="status"></span></div></article></div></section>
+<details class="saved" id="saved"><summary id="savedLabel">Meine gespeicherten Outfits (0)</summary><div id="savedList"></div></details><details class="catalog" id="catalog" hidden><summary>Kleidungsstücke entdecken <span>· optional</span></summary>
+<p class="small">Hier kannst du Shop-Links speichern. Das Atelier importiert keine Produkte, zeigt keine Live-Preise und nimmt keine Zahlungen an.</p>
+<form id="productForm"><label for="productName">Name des Kleidungsstücks</label><input id="productName" maxlength="70" required placeholder="Z. B. kurze anthrazitfarbene Jacke"><label for="productUrl">Produktlink</label><input id="productUrl" type="url" required maxlength="2000" placeholder="https://…" inputmode="url"><button type="submit">Link hinzufügen</button></form>
+<p id="productStatus" class="small" role="status"></p><ul id="productList"></ul></details><footer>Kein Konto und keine Körpermaße. Die Fotos dienen als Stilbeispiele. Kleiderschrank, Favoriten und Links bleiben in deinem Browser.</footer></main>
+<script>
+const groups=[
+ ['occasion','Anlass',['Alltag','Büro','Abend','Veranstaltung','Praktische Arbeit']],
+ ['style','Stil',['Elegant','Lässig','Rock','Künstlerisch','Alltag','Urbaner Boho-Stil','Sportlich schick','Moderner Retro-Stil','Winter in der Stadt']],
+ ['comfort','Komfort',['Bewegungsfreiheit','Flache Schuhe','Leichte Lagen']]
+];
+const styles=[
+ {names:['Klare Linien','Dezente Eleganz','Weicher Kontrast'],tops:['Hemd mit offenem Kragen','Wickelbluse','Hemd aus mattem Satin'],layers:['Lässig geschnittener Blazer','Locker geschnittene Weste','Feinstrickjacke'],colors:[['#eee0d5','#4f3d54','#80505d'],['#edc3b0','#303c49','#b88370'],['#bebacb','#55445d','#dfab86']],detail:'Wähle ein auffälliges Detail: Ohrringe, Manschetten oder die Farbe deiner Tasche.'},
+ {names:['Lässig und durchdacht','Weiche Texturen','Sonntag in der Stadt'],tops:['Baumwollshirt','Dünner Pullover','Schlichtes Jersey-Oberteil'],layers:['Jeansjacke','Weiche Strickjacke','Offenes Hemd über dem Oberteil'],colors:[['#efe0c8','#5a7177','#925d4c'],['#dbb79d','#53614e','#9f6844'],['#c2b9a2','#49586d','#6d6960']],detail:'Greife eine Farbe in einem kleinen Accessoire wieder auf.'},
+ {names:['Lässige Attitüde','Samt und Metall','Rock in leisen Tönen'],tops:['Schlichtes schwarzes T-Shirt','Samtoberteil','Mattes bordeauxfarbenes Oberteil'],layers:['Schwarze Reißverschlussjacke','Schwarzer Blazer mit Revers','Offen getragenes Karohemd'],colors:[['#594452','#262b34','#925467'],['#804a63','#202734','#a17b59'],['#ab6a75','#342b33','#523f60']],detail:'Eine Metallschnalle oder ein breiter Ring verändern den Look, ohne ihn zu überladen.'},
+ {names:['Farbe mit Charakter','Atelier in Bewegung','Ein unerwartetes Detail'],tops:['Hemd mit grafischem Print','Terrakottafarbenes Oberteil','Bluse mit weiten Ärmeln'],layers:['Jacke in einer Kontrastfarbe','Strickjacke mit Struktur','Bestickte Weste'],colors:[['#d98a77','#564772','#a68240'],['#b37759','#39696a','#8a455c'],['#c19abe','#5e3d50','#bd8451']],detail:'Kombiniere ein Muster mit einem einfarbigen Teil in einer seiner Farben.'}
+, {names:['Kaffee in der Stadt','Gestreiftes Hemd','Lässig mit klaren Linien'],tops:['Schwarzes Oberteil mit Druckknöpfen','Fein gestreiftes blau-weißes Hemd','Schlichter cremefarbener Pullover'],layers:['Kurze anthrazitfarbene Jacke','Kurze gerade geschnittene Jacke','Lässiger anthrazitfarbener Blazer'],colors:[['#25232a','#222d44','#201e23'],['#9bb2bf','#3e3a44','#201e23'],['#eee0cc','#41404a','#42404a']],detail:'Wähle einen klaren Schnitt und lass ein Detail hervorstechen.'}
+, {names:['Urbaner Boho-Stil','Warme Texturen','Boho im Lagenlook'],colors:[['#e8ddc1','#94482e','#9a5d37'],['#643e39','#b79b80','#47333b'],['#42564d','#38333f','#553a32']],detail:'Lass das Muster wirken; die anderen Teile bleiben einfarbig.'}
+, {names:['Sportlich schick','Sportlich in kühlen Tönen','Sportliche Lagen'],colors:[['#eee4d2','#737752','#e3d6c1'],['#b9ccd4','#343e52','#eeeeeb'],['#f0e2d2','#55514d','#cfc0aa']],detail:'Ein lockerer Schnitt und eine kleine Umhängetasche lassen dir die Hände frei.'}
+, {names:['Moderner Retro-Stil','Denim und Streifen','Abend in Weintönen'],colors:[['#eee4d0','#4c352d','#632c3b'],['#e3dace','#293851','#653b33'],['#a0563b','#222125','#612a3b']]}
+, {names:['Waldgrün und Wolle','Camel und Bordeaux','Pflaumenton für Schneetage']}
+];
+const venues=[
+ {bottom:['Gerade Hose mit bequemem Bund','Gerade Jeans','Leinenhose'],shoes:['Schlichte Stoff-Sneaker','Flache Schuhe','Flache Sandalen']},
+ {bottom:['Bundfaltenhose','Gerade Hose','Stoffhose mit elastischem Bund'],shoes:['Loafer','Derbys','Ballerinas']},
+ {bottom:['Weite schwarze Hose','Fließender Rock','Hose aus weichem Stoff'],shoes:['Stiefeletten mit niedrigem Absatz','Flache Schuhe mit mandelförmiger Spitze','Ballerinas in Metallicoptik']},
+ {bottom:['Fließender Rock in deiner Wunschlänge','Elegante weite Hose','Bundfaltenhose aus feinem Stoff'],shoes:['Schuhe mit stabilem Absatz','Elegante Ballerinas','Flache Riemchensandalen']}
+];
+const frames=[
+ ['0% 0%','Tara Noxis zeigt das abgebildete Outfit.'],
+ ['100% 0%','Tara Noxis zeigt das abgebildete Outfit.'],
+ ['0% 100%','Tara Noxis zeigt das abgebildete Outfit.'],
+ ['100% 100%','Tara Noxis zeigt das abgebildete Outfit.']
+, ['50% 50%','Tara Noxis zeigt das abgebildete Outfit.']
+, ['50% 50%','Tara Noxis zeigt das abgebildete Outfit.']
+, ['50% 50%','Tara Noxis zeigt das abgebildete Outfit.']
+, ['50% 50%','Tara Noxis zeigt das abgebildete Outfit.']
+, ['50% 50%','Tara Noxis zeigt das abgebildete Outfit.']
+];
+const $=id=>document.getElementById(id);
+let mode='today', hasResult=false;
+let state={occasion:0,style:4,comfort:0,variant:0, anchor:null},storage=true, saved=[],wardrobe=[],wardrobeStorage=true;
+const key='noxis-style-favorites-v1';
+const closetKey='noxis-style-wardrobe-v1', kinds=['top','bottom','layer','shoes','dress','accessory'];
+function validItem(x){return x&&kinds.includes(x.type)&&typeof x.name==='string'&&x.name.trim().length>0&&x.name.length<=64}
+try{const raw=JSON.parse(localStorage.getItem(closetKey)||'[]');if(Array.isArray(raw))wardrobe=raw.filter(validItem).slice(0,40)}catch{wardrobeStorage=false}
+function saveWardrobe(){try{localStorage.setItem(closetKey,JSON.stringify(wardrobe));wardrobeStorage=true}catch{wardrobeStorage=false}}
+function syncWardrobe(){
+ const list=$('wear');list.replaceChildren(new Option('Kein eigenes Kleidungsstück',''));
+ wardrobe.forEach((v,i)=>list.add(new Option(v.name,String(i))));
+ const index=state.anchor?wardrobe.findIndex(x=>sameItem(x,state.anchor)):-1;
+ if(state.anchor&&index<0){list.add(new Option(state.anchor.name+' · aus einem gespeicherten Outfit','favorite'));list.value='favorite'}else list.value=index<0?'':String(index);
+ $('removeItem').disabled=index<0;
+}
+function sameItem(a,b){return !!b&&a.type===b.type&&a.name.toLocaleLowerCase('de')===b.name.toLocaleLowerCase('de')}
+
+function variantCount(s){return s.occasion===4?3:s.style===6?5:s.style===2?7:3}
+function valid(x){return x&&groups.every(([k,,opts])=>Number.isInteger(x[k])&&x[k]>=0&&x[k]<opts.length)&&Number.isInteger(x.variant)&&x.variant>=0&&x.variant<variantCount(x)&&(!x.anchor||validItem(x.anchor))}
+try{const d=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(d))saved=d.filter(valid).slice(0,60)}catch{storage=false}
+function identity(s){return JSON.stringify([s.occasion,s.style,s.comfort,s.variant,s.anchor?[s.anchor.type,s.anchor.name]:null])}
+function workFit(s){
+ const looks=[
+  {title:'Werkstatt / Produktion',top:'Schlichtes T-Shirt mit anliegenden Ärmeln',bottom:'Robuste Arbeitshose mit Bewegungsfreiheit am Knie',layer:'Kurze bequeme Lage, falls erlaubt'},
+  {title:'Lager / Logistik',top:'Atmungsaktives Oberteil mit anliegenden Ärmeln',bottom:'Bequeme Arbeitshose zum Gehen und Bücken',layer:'Leichte Lage passend zu Temperatur und Arbeitsregeln'},
+  {title:'Einzelhandel / Service',top:'Pflegeleichtes Poloshirt oder schlichtes Oberteil',bottom:'Gerade Hose mit etwas Stretch',layer:'Kurze Jacke, sofern sie zur Uniform passt'}
+ ];
+ const w=looks[s.variant],items=[['top',w.top],['bottom',w.bottom],['shoes','Vorgeschriebene Arbeitsschuhe'],['layer',w.layer]];
+ const a=s.anchor;
+ const keep=a&&['top','bottom','layer'].includes(a.type);
+ if(keep)items.find(x=>x[0]===a.type)[1]=a.name+' (falls erlaubt)';
+ const tip='Vorgeschriebene Arbeitskleidung und Schutzausrüstung haben Vorrang. Die Vorschläge ersetzen sie nicht.'+(a&&!keep?' Lass das ausgewählte Kleidungsstück bei dieser Variante weg.':'');
+ return{title:w.title,items,colors:[['#627074','#3e434d','#262a30'],['#64745c','#414a58','#292b30'],['#d7c7b8','#3d4651','#29272c']][s.variant],tip};
+}
+function boemFit(s){
+ const i=s.variant,a=styles[5],anchor=s.anchor;
+ const dresses=['Cremefarbenes Midi-Hemdkleid mit grünen Blättern','Terrakottafarbenes Midikleid mit dezentem Muster','Fließendes Kleid in Petrol'];
+ const layers=['Kurze Strickweste in Ziegelbraun','Kurze sandfarbene Strickjacke','Anthrazitfarbene Strickweste'];
+ const footwear=['Flache Ledersandalen in Cognac','Bordeauxfarbene Stiefeletten mit flachem Absatz','Flache braune Stiefeletten'];
+ const choose=(k,x)=>anchor?.type===k?anchor.name:x;
+ const base=anchor?.type==='top'||anchor?.type==='bottom'?
+  [['top',choose('top','Schlichte Bluse aus weichem Stoff')],['bottom',choose('bottom','Fließender Rock mit dezentem Muster')]]:
+  [['dress',choose('dress',dresses[i])]];
+ const items=[...base,['layer',choose('layer',s.comfort===2?'Leichte ungefütterte Weste':layers[i])],['shoes',choose('shoes',s.comfort===1&&i!==0?'Flache dunkelbraune Stiefeletten':footwear[i])]];
+ if(anchor?.type==='accessory')items.push(['accessory',anchor.name]);
+ return {title:a.names[i],items,colors:a.colors[i],tip:a.detail};
+}
+function sportFit(s){
+ const i=s.variant,a=styles[6],anchor=s.anchor;
+ if(i>=3){
+  const dress=i===3;
+  let items=dress
+   ?[['dress','Pflaumenfarbenes Midikleid mit betonter Taille'],['shoes','Cremefarbene Sneaker mit flacher Sohle'],['accessory','Kleine schwarze Tasche']]
+   :[['layer','Offene Sportjacke in Petrol'],['top','Hellgraues Baumwolltanktop'],['bottom','Gerade Jeans in gebrochenem Weiß'],['shoes','Schiefergraue Wildleder-Sneaker'],['accessory','Schlichte Uhr']];
+  if(anchor?.type==='dress'&&!dress)items=items.filter(([k])=>k!=='top'&&k!=='bottom');
+  if(dress&&(anchor?.type==='top'||anchor?.type==='bottom')){
+   items.splice(0,1,['top','Schlichte elfenbeinfarbene Bluse'],['bottom','Pflaumenfarbener Midirock']);
+  }
+  if(anchor){
+   const n=items.findIndex(([k])=>k===anchor.type);
+   if(n<0)items.unshift([anchor.type,anchor.name]);else items[n]=[anchor.type,anchor.name];
+  }
+  return {title:dress?'Cremefarbene Sneaker, pflaumenfarbenes Kleid':'Petrol und heller Denim',items,
+   colors:dress?['#543448','#26232a','#e3d6c1']:['#285459','#eee8dc','#646a72'],
+   tip:dress?'Nur die Sneaker sind sportlich. Das gut geschnittene Kleid und die kleine Tasche ergänzen den Look.':'Trage die Jacke offen, damit Petrol neben dem hellen Denim wirkt.'};
+ }
+ const top=['Elfenbeinfarbenes Baumwollshirt','T-Shirt in gedecktem Blau','Schlichtes cremefarbenes T-Shirt'];
+ const bottom=['Gerade olivfarbene Hose','Locker geschnittene marineblaue Hose','Gerade anthrazitfarbene Hose'];
+ const shoes=['Cremefarbene Sneaker mit flacher Sohle','Weiße Sneaker mit flexibler Sohle','Schlichte beigefarbene Sneaker'];
+ const bag=['Kleine cognacfarbene Umhängetasche','Kleine marineblaue Stofftasche','Kleine sandfarbene Stofftasche'];
+ const choose=(k,x)=>anchor?.type===k?anchor.name:x;
+ const base=anchor?.type==='dress'?[['dress',anchor.name]]:[['top',choose('top',top[i])],['bottom',choose('bottom',bottom[i])]];
+ const items=[...base,['shoes',choose('shoes',shoes[i])],['accessory',choose('accessory',bag[i])]];
+ if(i===2||anchor?.type==='layer')items.push(['layer',choose('layer',s.comfort===2?'Offen getragenes leichtes Leinenhemd':'Sehr leichter Hoodie für kühle Morgen')]);
+ return {title:a.names[i],items,colors:a.colors[i],tip:a.detail};
+}
+function retroFit(s){
+ const i=s.variant,a=styles[7],an=s.anchor;
+ const combos=[
+  [['top','Elfenbeinfarbene Bluse mit bordeauxroten Punkten'],['bottom','Weite espressobraune Hose mit hohem Bund'],['shoes','Bordeauxrote Loafer'],['accessory','Formstabile Tasche in Cognac']],
+  [['top','Fein gestreiftes Shirt in Creme und Braun'],['bottom','Gerade indigoblaue Jeans mit hohem Bund'],['shoes','Dunkelbraune Ballerinas'],['accessory','Schlichter Ledergürtel']],
+  [['top','Kupferfarbene Bluse aus mattem Satin'],['bottom','Weite schwarze Hose mit hohem Bund'],['shoes','Bordeauxrote Schuhe mit niedrigem stabilem Absatz'],['accessory','Kleine goldfarbene Ohrringe']]
+ ];
+ const tips=['Kleine Punkte geben den Retro-Ton an. Weite Hose und Loafer halten den Look modern.','Jeans ohne Risse und feine Streifen machen daraus ein Alltagsoutfit, kein Kostüm.','Lass die kupferfarbene Bluse das Licht einfangen; bordeauxrote Schuhe setzen einen dezenten Akzent.'];
+ let items=combos[i];
+ if(s.comfort===1&&i===2)items=items.map(([k,v])=>[k,k==='shoes'?'Bordeauxrote Ballerinas':v]);
+ if(s.comfort===2||an?.type==='layer')items.push(['layer','Kurze leichte Strickjacke, offen getragen']);
+ if(an?.type==='dress')items=[['dress',an.name],...items.filter(([k])=>k!=='top'&&k!=='bottom')];
+ else if(an)items=items.map(([k,v])=>[k,k===an.type?an.name:v]);
+ return {title:a.names[i],items,colors:a.colors[i],tip:tips[i]};
+}
+const rockLooks=[
+ {title:'Rock für den Tag',items:[['layer','Kurze schwarze Lederjacke'],['top','Pflaumenfarbenes Baumwollshirt'],['bottom','Gerade anthrazitfarbene Jeans'],['shoes','Flache schwarze Chelsea-Boots'],['accessory','Kleine silberfarbene Ohrringe']],colors:['#613d55','#373438','#19181b'],tip:'Trage die Jacke offen; das pflaumenfarbene Shirt lockert das Schwarz auf.',alt:'Tara Noxis zeigt das abgebildete Outfit.'},
+ {title:'Heavy Rock',items:[['layer','Schwarze Jeansweste mit dezenten silbernen Nieten'],['top','Schwarzes Langarmoberteil'],['bottom','Schwarze Cargohose mit Taschen'],['shoes','Schwarze Schnürboots mit dicker Sohle'],['accessory','Breiter silberfarbener Ring']],colors:['#28272a','#3e3a40','#1b191c'],tip:'Die Boots geben dem Outfit Gewicht. Metall bleibt an den Schultern und an einem Ring.',alt:'Tara Noxis zeigt das abgebildete Outfit.'},
+ {title:'Rock für den Abend',items:[['layer','Langer Samtblazer in Pflaume'],['top','Schwarzes Trägertop'],['bottom','Fließender schwarzer Midirock'],['shoes','Schwarze Stiefeletten mit niedrigem Absatz und silberner Schnalle'],['accessory','Ein asymmetrischer silberfarbener Ohrring']],colors:['#55344e','#211d22','#332b34'],tip:'Samt fängt das Licht ein und der Rock bewegt sich mit dir. Viel Metall braucht es nicht.',alt:'Tara Noxis zeigt das abgebildete Outfit.'}
+, {title:'Biker NOXIS',items:[['layer','Kurze schwarze Biker-Lederjacke mit Patina'],['top','Dunkelbordorotes Baumwolloberteil'],['bottom','Gerade schwarze Jeans'],['shoes','Schwarze Bikerstiefel mit silbernen Schnallen'],['signature','Schwarzes Bandana mit dem NOXIS-Siegel'],['signature','Silberfarbene Halskette und Doppelkette an der Jeans']],colors:['#532737','#282729','#1c191a'],tip:'Mattes Leder, Schnallen und Ketten sorgen für den Biker-Look. Das Bandana mit Siegel setzt den NOXIS-Akzent.',alt:'Tara Noxis lângă o motocicletă, cu geacă de piele, cizme moto, lanțuri argintii și bandană cu sigiliul NOXIS.'}
+, {title:'NOXIS · Von der Bühne auf die Straße',items:[['layer','Asymmetrischer schwarzer Biker-Mantel mit bronzefarbener Stickerei und Bordeauxfutter'],['top','Dunkelbordorotes Oberteil'],['bottom','Gerade Hose aus mattem schwarzem Leder'],['shoes','Schwarze Stiefel mit mehreren Schnallen'],['signature','Schwarzes Bandana mit dem NOXIS-Siegel'],['signature','Mehrere Ketten und Schmetterlingsmedaillon'],['signature','Doppelkette an der Hüfte und Lederarmband mit Nieten']],colors:['#532737','#282729','#875e34'],tip:'Der schwingende Mantel erinnert ans Kabarett. Leder mit Patina und mattes Metall holen ihn zurück auf die Straße.',alt:'Tara Noxis zeigt das abgebildete Outfit.'}
+, {title:'Viața nu e un refren',items:[['layer','Schwarze Biker-Lederjacke mit kupferfarbener Patina'],['top','Schwarzes Oberteil mit feinen bronzefarbenen Nähten'],['bottom','Gerade schwarze Lederhose'],['shoes','Schwarze Stiefel mit matten Schnallen'],['signature','Rundes Schmetterlingsmedaillon und silberfarbene Ohrringe'],['signature','Drei übereinander getragene Ledergürtel, einer diagonal']],colors:['#30282a','#252322','#844d2e'],tip:'Die Patina und das Schmetterlingsmedaillon stammen vom Cover. Auf dem schwarzen Oberteil kommt das Metall zur Geltung.',alt:'Tara Noxis lângă o ușă de lemn, în piele neagră cu patină, trei curele și medalion cu fluture.'}
+, {title:'Abonament la existență',items:[['layer','Schwarze Bikerjacke mit hochgeschobenen Ärmeln'],['top','Schwarzes Shirt mit kupferrotem Herz- und Pulsmotiv'],['bottom','Schwarze Lederhose mit mehreren Gürteln'],['shoes','Schwarze Schnürboots'],['signature','Mehrere Halsketten und Lederarmbänder mit Nieten']],colors:['#37282b','#262429','#a75138'],tip:'Das gedruckte Herz ersetzt das Leuchten vom Cover. Ketten und Armbänder bringen die Bühnenenergie ins Outfit.',alt:'Tara Noxis zeigt das abgebildete Outfit.'}
+];
+function rockFit(s){
+ const look=rockLooks[s.variant],a=s.anchor;
+ const index=look.items.findIndex(([k])=>k===a?.type);
+ let items=look.items.map(([k,v],i)=>[k,i===index?a.name:v]);
+ if(s.comfort===1&&s.variant===2&&a?.type!=='shoes')items=items.map(([k,v])=>[k,k==='shoes'?'Flache Stiefeletten mit silberner Schnalle':v]);
+ if(a?.type==='dress')items=[['dress',a.name],...items.filter(([k])=>k!=='top'&&k!=='bottom')];
+ if(a?.type==='accessory'&&index<0)items.push(['accessory',a.name]);
+ return {...look,items};
+}
+const winterLooks=[
+ {title:'Waldgrün und Wolle',items:[['layer','Langer waldgrüner Wollmantel'],['top','Cremefarbener gerippter Rollkragenpullover'],['bottom','Gerade graphitfarbene Wollhose'],['shoes','Schwarze Winterstiefel mit Profilsohle'],['accessory','Bordeauxroter Schal']],colors:['#344637','#e7dac2','#41343e'],tip:'Grün und Creme wirken im kühlen Licht; der bordeauxrote Schal bringt Farbe ans Gesicht.',alt:'Tara Noxis zeigt das abgebildete Outfit.'},
+ {title:'Camel und Bordeaux',items:[['layer','Knielanger camelfarbener Wollmantel'],['top','Feiner bordeauxroter Rollkragenpullover'],['bottom','Gerade indigoblaue Jeans'],['shoes','Flache dunkelbraune Winterstiefel'],['accessory','Braune Lederhandschuhe']],colors:['#bc9269','#61323e','#313447'],tip:'Ein anliegender Pullover passt gut unter den Mantel. Bei größerer Kälte hilft eine dünne Thermolage.',alt:'Tara Noxis zeigt das abgebildete Outfit.'},
+ {title:'Pflaumenton für Schneetage',items:[['layer','Dunkelpflaumenfarbener Steppmantel'],['top','Anthrazitfarbenes Thermo-Oberteil mit Rollkragen'],['bottom','Gefütterte anthrazitfarbene Hose'],['shoes','Gefütterte Schnür-Schneestiefel mit Profilsohle'],['accessory','Anthrazitfarbene Strickmütze']],colors:['#533746','#3e3d42','#202025'],tip:'Wähle für Schnee wasserdichte Stiefel mit Profil. Der Mantel bringt die Farbe.',alt:'Tara Noxis zeigt das abgebildete Outfit.'}
+];
+function winterFit(s){
+ const look=winterLooks[s.variant],a=s.anchor;
+ let items=look.items.map(([k,v])=>[k,a?.type===k?a.name:v]);
+ if(a?.type==='dress')items=[['dress',a.name],...items.filter(([k])=>k!=='top'&&k!=='bottom')];
+ return {...look,items};
+}
+function baseFit(s){if(s.occasion===4)return workFit(s);if(s.style===2)return rockFit(s);if(s.style===5)return boemFit(s);if(s.style===6)return sportFit(s);if(s.style===7)return retroFit(s);if(s.style===8)return winterFit(s);const a=styles[s.style],v=venues[s.occasion],i=s.variant;let bottom=v.bottom[i], shoes=v.shoes[i],top=a.tops[i],layer=a.layers[i];
+ if(s.comfort===0&&s.occasion===1)bottom=['Lockere Bundfaltenhose','Gerade Stretchhose','Stoffhose mit elastischem Bund'][i];
+ if(s.comfort===1)shoes=[['Stoff-Sneaker mit flacher Sohle','Flache Schuhe','Flache Sandalen'],['Flache Loafer','Derbys mit leichter Sohle','Ballerinas'],['Flache Stiefeletten','Flache Schuhe mit mandelförmiger Spitze','Ballerinas in Metallicoptik'],['Elegante flache Schuhe','Elegante Ballerinas','Flache Riemchensandalen']][s.occasion][i];
+ if(s.comfort===2)layer=['Offenes Leinenhemd','Sehr leichte Strickjacke','Leichte ungefütterte Weste'][i];
+ if(s.style===4&&s.occasion===0){bottom=['Gerade indigoblaue Jeans','Anthrazitfarbene Bundfaltenhose','Gerade anthrazitfarbene Hose'][i];shoes=['Flache schwarze Stiefeletten','Schwarze Loafer','Schlichte Sneaker'][i];}
+ const items=[['top',top],['bottom',bottom],['shoes',shoes],['layer','Optional: '+layer.toLocaleLowerCase('de')]];
+ if(s.anchor?.type==='dress')items.splice(0,2,['dress',s.anchor.name]);
+ else if(s.anchor?.type==='accessory')items.push(['accessory',s.anchor.name]);
+ else if(s.anchor){const ix=items.findIndex(v=>v[0]===s.anchor.type);if(ix>=0)items[ix][1]=s.anchor.name}
+ const tip=s.anchor?'Beginne mit deinem eigenen Kleidungsstück. '+a.detail:a.detail;
+ return{title:a.names[i],items,colors:a.colors[i],tip}}
+ 
+function fit(s){
+ const result=baseFit(s);
+ const usesOwnPiece=s.occasion!==4&&s.anchor&&result.items.some(([kind,name])=>kind===s.anchor.type&&name===s.anchor.name);
+ if(!usesOwnPiece)return result;
+ return {...result,title:s.anchor.name+' · Variante '+(s.variant+1),ownTitle:true};
+}
+
+function persist(){try{localStorage.setItem(key,JSON.stringify(saved));storage=true}catch{storage=false}}
+function photoFor(s){
+ const fixed={0:['','elegant-soft','elegant-contrast'],1:['','relaxed-texture','relaxed-sunday'],6:['','sport-cool','sport-layer']}[s.style]?.[s.variant];
+ if(fixed)return {key:fixed,alt:styles[s.style].names[s.variant],position:'center'};
+
+ return {key:s.style===4?['day-coffee','day-stripes','day-cream'][s.variant]:s.style===3&&s.variant>0?['','art-motion','art-detail'][s.variant]:s.style===8?'winter-'+s.variant:s.style===2?'rock-'+s.variant:s.style===7?['retro','retro-denim','retro-evening'][s.variant]:s.style===5?['boem','boem-2','boem-3'][s.variant]:s.style===6?(s.variant===3?'sport-dress':s.variant===4?'sport-petrol':'sport'):'classic',alt:s.style===4?["Tara in schwarzem Top mit Druckknöpfen, kurzer anthrazitfarbener Jacke und indigoblauer Jeans", "Tara in blau-weiß gestreiftem Hemd, anthrazitfarbener Bundfaltenhose und schwarzen Loafern", "Tara in cremefarbenem Pullover, gerader anthrazitfarbener Hose und schlichten Sneakern"][s.variant]:s.style===3&&s.variant>0?["Tara in terrakottafarbener Bluse, strukturierter Strickjacke und gerader Jeans", "Tara in malvenfarbener Bluse mit weiten Ärmeln, bestickter Weste und Leinenhose"][s.variant-1]:s.style===5?["Tara Noxis im cremefarbenen Kleid mit Blättermuster, ziegelbrauner Strickweste und cognacfarbenen Sandalen", "Tara Noxis im gemusterten Terrakottakleid mit kurzer sandfarbener Strickjacke und bordeauxroten Stiefeletten", "Tara Noxis im fließenden petrolfarbenen Kleid mit anthrazitfarbener Strickweste und flachen braunen Stiefeletten"][s.variant]:s.style===8?winterLooks[s.variant].alt:s.style===2?rockLooks[s.variant].alt:s.style===6&&s.variant===3?'Tara Noxis zeigt das abgebildete Outfit.':s.style===6&&s.variant===4?'Tara Noxis zeigt das abgebildete Outfit.':s.style===7&&s.variant===1?'Tara Noxis zeigt das abgebildete Outfit.':s.style===7&&s.variant===2?'Tara Noxis zeigt das abgebildete Outfit.':frames[s.style][1],position:frames[s.style][0]};
+}
+function drawVariants(){
+ const picker=$('variantPicker'), list=$('variantChoices');
+ picker.hidden=!hasResult || mode!=='explore';
+ if(picker.hidden)return;
+ const count=variantCount(state);
+ if(list.children.length!==count){
+   list.replaceChildren(...Array.from({length:count},(_,i)=>{
+     const btn=document.createElement('button');btn.type='button';btn.textContent=String(i+1);
+     btn.setAttribute('aria-label','Variante '+(i+1));
+     btn.onclick=()=>{state.variant=i;$('feedback').textContent='';draw()};
+     return btn;
+   }));
+ }
+ Array.from(list.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===state.variant)));
+}
+function draw(){
+ drawVariants();
+ const it=fit(state);$('outfitName').textContent=it.title;
+ $('pieces').replaceChildren(...it.items.map(([kind,name])=>{const li=document.createElement('li');li.textContent=name;if(state.anchor?.type===kind&&name.startsWith(state.anchor.name)){const tag=document.createElement('span');tag.className='mine';tag.textContent='✦ deins';li.append(tag)}return li}));
+ const suggested=advice(state);
+ $('styleLabel').textContent=state.occasion===4?'STILVORSCHLAG · Praktische Arbeit':mode==='today'?'STILVORSCHLAG · '+(suggested.style===state.style?suggested.label:groups[1][2][state.style]):'GEWÄHLTER STIL · '+groups[1][2][state.style];
+ $('styleReason').hidden=mode!=='today';
+ $('styleReason').textContent=suggested.why;
+ $('tip').textContent=it.tip;$('palette').replaceChildren(...it.colors.map((c,i)=>{const a=document.createElement('span');a.className='tone';a.style.background=c;a.title=['Oberteil','Unterteil','Schuhe'][i];return a}));
+ const frame=frames[state.style];
+ const showPhoto=mode==='explore'&&state.occasion!==4;
+ $('editorial').hidden=!showPhoto;$('photoNote').hidden=!showPhoto;
+ const photo=photoFor(state);$('board').dataset.style=photo.key;$('board').style.backgroundPosition=frame[0];$('board').setAttribute('aria-label',photo.alt);
+ $('photoCaption').textContent='NOXIS ATELIER / TARA NOXIS';
+ $('another').textContent=state.occasion===4?'Anderer Arbeitsplatz ↻':'Andere Variante ↻';
+ $('photoNote').textContent='Stilinspiration. Die vorgeschlagenen Teile stehen darunter.';
+ $('lookmark').textContent='OUTFIT 0'+(state.variant+1)+' / '+groups[1][2][state.style]+' / '+groups[0][2][state.occasion];
+ const exists=saved.some(x=>identity(x)===identity(state));$('save').textContent=exists?'✓ Outfit gespeichert':'♡ Outfit speichern';$('save').disabled=exists;$('announce').textContent='Vorschlag: '+it.title+', '+groups[0][2][state.occasion];
+}
+function drawSaved(){
+ $('savedLabel').textContent='Meine gespeicherten Outfits ('+saved.length+')'; const wrap=$('savedList');wrap.replaceChildren();
+ if(!saved.length){wrap.textContent='Noch keine gespeicherten Outfits.';return}
+ const list=document.createElement('ul');for(const s of saved){const li=document.createElement('li'),open=document.createElement('button'),remove=document.createElement('button');
+ open.type=remove.type='button';const result=fit(s);open.textContent=result.title+' · '+(!result.ownTitle&&s.anchor?.name?s.anchor.name:groups[0][2][s.occasion]);open.onclick=()=>{state={...s};for(const [k] of groups)$('filters').elements[k].value=String(state[k]);syncWardrobe();mode='explore';hasResult=true;renderMode();$('outfitName').scrollIntoView({block:'center'});};
+ remove.dataset.remove='';remove.textContent='Entfernen';remove.setAttribute('aria-label','Entfernen '+open.textContent);remove.onclick=()=>{saved=saved.filter(x=>identity(x)!==identity(s));persist();drawSaved();draw()};li.append(open,remove);list.append(li)}wrap.append(list);
+}
+for(const [key,label,opts] of [groups[1],groups[0],groups[2]]){const fs=document.createElement('fieldset'),lg=document.createElement('legend'),row=document.createElement('div');lg.textContent=label;row.className='choices';opts.forEach((value,i)=>{const l=document.createElement('label'),inp=document.createElement('input'),s=document.createElement('span');l.className='choice';inp.type='radio';inp.name=key;inp.value=i;inp.checked=i===state[key];s.textContent=value;l.append(inp,s);row.append(l)});fs.dataset.question=key;fs.append(lg,row);$('filters').append(fs)}
+$('filters').querySelector('[data-question="style"]').after($('variantPicker'));
+$('filters').addEventListener('change',e=>{state[e.target.name]=Number(e.target.value);state.variant=0;$('feedback').textContent='';refreshOutfit()});
+$('another').onclick=()=>{state.variant=(state.variant+1)%variantCount(state);$('feedback').textContent='';draw()};
+$('save').onclick=()=>{if(saved.length>=60){$('feedback').textContent='Du hast 60 Outfits gespeichert. Entferne eines, um ein weiteres zu speichern.';return}saved.unshift({...state});persist();drawSaved();draw();$('feedback').textContent=storage?'Unter Meine gespeicherten Outfits gespeichert.':'Nur für diese Sitzung gespeichert; dein Browser erlaubt keine dauerhafte Speicherung.'};
+$('wear').onchange=()=>{
+ const v=$('wear').value;
+ if(v==='favorite')return;
+ state.anchor=v===''?null:wardrobe[Number(v)]||null;state.variant=0;syncWardrobe();refreshOutfit();
+ $('closetStatus').textContent=state.anchor?'Das Outfit beginnt mit '+state.anchor.name+'.':'Dieses Outfit verwendet kein eigenes Kleidungsstück.';
+};
+$('addItem').onsubmit=event=>{
+ event.preventDefault();
+ const name=$('itemName').value.trim(), type=$('itemType').value;
+ if(!validItem({name,type})){ $('closetStatus').textContent='Gib einen Namen ein.';return }
+ let item=wardrobe.find(x=>sameItem(x,{name,type}));
+ if(!item){if(wardrobe.length>=40){$('closetStatus').textContent='Dein Kleiderschrank enthält 40 Teile. Entferne eines, um ein weiteres hinzuzufügen.';return}item={name,type};wardrobe.push(item);saveWardrobe()}
+ state.anchor=item;state.variant=0;$('itemName').value='';syncWardrobe();refreshOutfit();
+ $('closetStatus').textContent=wardrobeStorage?'Zum Kleiderschrank und Outfit hinzugefügt.':'Das Kleidungsstück ist für diese Sitzung verfügbar.';
+};
+$('removeItem').onclick=()=>{
+ const i=wardrobe.findIndex(v=>sameItem(v,state.anchor));if(i<0)return;
+ wardrobe.splice(i,1);state.anchor=null;state.variant=0;saveWardrobe();syncWardrobe();refreshOutfit();
+ $('closetStatus').textContent='Aus dem Kleiderschrank entfernt. Gespeicherte Outfits bleiben erhalten.';
+};
+function advice(s){
+ if(s.occasion===4)return {style:4,label:'Praktisch für die Arbeit',why:'Bei einer aktiven Schicht zählt Bewegungsfreiheit. Wähle die Variante, die zu deinem Arbeitsplatz passt.'};
+
+ const name=(s.anchor?.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const rock=/capse|tinte|piele|bocanci/.test(name);
+ const graphic=/imprimeu|broderie|teracota|asimetric/.test(name);
+ const defaults=[
+  {style:4,label:'Gepflegt und lässig',why:'Für tagsüber wirken eine kurze Jacke und gerade Jeans gepflegt, ohne förmlich zu sein.'},
+  {style:0,label:'Schick fürs Büro',why:'Klare Linien und leicht strukturierte Teile wirken im Büro gepflegt, ohne steif zu sein.'},
+  {style:2,label:'Dezenter Rock',why:'Für den Abend bringen dunkle Texturen und ein Metalldetail Kontrast, ohne viele Accessoires.'},
+  {style:0,label:'Schick für einen Anlass',why:'Für einen Anlass bleiben die Schnitte klar und eine Textur darf auffallen.'}
+ ];
+ if(s.occasion===0&&rock){
+  if(s.anchor?.type==='top')return {style:4,label:'Lässig mit Rock-Akzent',why:'Gerade Jeans und Stiefeletten halten das Outfit alltagstauglich. Die offene Jacke zeigt die Details am Oberteil.'};
+  return {style:4,label:'Lässig mit Rock-Akzent',why:'Dein Stück setzt den Rock-Akzent. Der Rest bleibt schlicht, mit dunklem Denim und klaren Linien.'};
+ }
+ if(graphic&&s.occasion!==1)return {style:3,label:'Künstlerisch mit einem Akzent',why:'Dein Stück bringt bereits Textur oder Farbe mit. Baue darauf auf und halte den Rest schlicht.'};
+ if(s.anchor?.type==='dress')return {...defaults[s.occasion],why:defaults[s.occasion].why+' Dein Kleid bleibt, dazu kommen Schuhe und bei Bedarf eine weitere Lage.'};
+ return defaults[s.occasion];
+}
+function refreshOutfit(){
+ if(mode==='today'&&hasResult){state.style=advice(state).style;$('filters').elements.style.value=String(state.style);}
+ draw();
+}
+function renderMode(){
+ const direct=mode==='today';
+ $('modeToday').setAttribute('aria-pressed',String(direct));
+ $('modeExplore').setAttribute('aria-pressed',String(!direct));
+ $('stepmark').textContent=direct?'DAS ATELIER EMPFIEHLT':'WÄHLEN UND VERGLEICHEN';
+ $('stepTitle').textContent=direct?'Wohin gehst du?':'Welchen Stil möchtest du ausprobieren?';
+ $('filters').querySelectorAll('fieldset').forEach(e=>e.hidden=direct&&e.dataset.question!=='occasion');
+ $('stepNav').hidden=!direct;
+ for(const id of ['resultTools','resultCopy','catalog'])$(id).hidden=!hasResult;
+ $('studio').classList.toggle('is-result',hasResult);
+ $('studio').classList.toggle('without-photo',direct);
+ $('look').hidden=!hasResult;
+ draw();
+}
+$('modeToday').onclick=()=>{mode='today';hasResult=false;state.variant=0;renderMode()};
+$('modeExplore').onclick=()=>{mode='explore';hasResult=true;state.variant=0;renderMode()};
+$('recommend').onclick=()=>{hasResult=true;state.variant=0;refreshOutfit();renderMode();const h=$('outfitName');h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});};
+$('filters').onsubmit=e=>e.preventDefault();
+const productKey='noxis-style-product-links-v1';
+let links=[];
+function secureLink(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}}
+try{const savedLinks=JSON.parse(localStorage.getItem(productKey)||'[]');if(Array.isArray(savedLinks))links=savedLinks.filter(x=>x&&typeof x.name==='string'&&x.name.length<=70&&typeof x.url==='string'&&secureLink(x.url)).slice(0,40)}catch{}
+function saveLinks(){try{localStorage.setItem(productKey,JSON.stringify(links));return true}catch{return false}}
+function drawLinks(){
+ const list=$('productList');list.replaceChildren();
+ links.forEach((v,i)=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('button');
+ a.textContent=v.name+' ↗';a.href=secureLink(v.url);a.target='_blank';a.rel='noopener noreferrer';
+ b.textContent='Entfernen';b.type='button';b.setAttribute('aria-label','Entfernen '+v.name);
+ b.onclick=()=>{links.splice(i,1);const written=saveLinks();drawLinks();$('productStatus').textContent=written?'Link entfernt.':'Link für diese Sitzung entfernt.'};
+ li.append(a,b);list.append(li)});
+}
+$('productForm').onsubmit=e=>{
+ e.preventDefault();const url=secureLink($('productUrl').value.trim()),name=$('productName').value.trim();
+ if(!name||!url){$('productStatus').textContent='Gib einen Namen und einen Produktlink ein, der mit https:// beginnt.';return;}
+ if(links.some(x=>x.url===url)){$('productStatus').textContent='Dieser Link steht bereits in der Liste.';return;}
+ if(links.length>=40){$('productStatus').textContent='Du hast 40 Links. Entferne einen, um einen weiteren hinzuzufügen.';return;}
+ links.push({name,url});const written=saveLinks();drawLinks();e.currentTarget.reset();
+ $('productStatus').textContent=written?'Link im Browser gespeichert.':'Link nur für diese Sitzung gespeichert.';
+};
+const examples=[
+ {title:'Lässig mit Rock-Akzent',occ:'Zum Kaffee',pieces:['Kurze anthrazitfarbene Jacke','Gerade indigoblaue Jeans','Flache schwarze Stiefeletten'],why:'Die offene Jacke zeigt die Druckknöpfe; die Jeans hält den Look lässig.'},
+ {title:'Gepflegt, nicht steif',occ:'Im Büro',pieces:['Offener anthrazitfarbener Blazer','Graue Bundfaltenhose','Flache schwarze Loafer'],why:'Bundfalten und Blazer geben dem Outfit eine klare Linie, ohne das Oberteil zu verdecken.'},
+ {title:'Abends in Oliv und Schwarz',occ:'Am Abend',pieces:['Offen getragene leichte Strickjacke in Oliv','Langer schwarzer Rock mit Druckknopftaschen','Flache schwarze Stiefeletten'],why:'Die offene Strickjacke zeigt das Oberteil. Die Druckknöpfe an den Taschen greifen sein Detail auf.'}
+];
+const workExamples=[
+ {name:'Werkstatt / Produktion',pieces:['Schiefergraues T-Shirt mit anliegenden Ärmeln','Anthrazitfarbene Arbeitshose','Schuhe gemäß Werkstattvorgaben'],why:'Das Oberteil bleibt nah am Körper, die Hose lässt Bewegungsfreiheit an den Knien.'},
+ {name:'Lager / Logistik',pieces:['Leichtes olivfarbenes Oberteil','Gerade Arbeitshose','Schuhe gemäß Lagervorgaben'],why:'Wähle leichte Lagen und einen Schnitt, in dem du dich leicht bücken kannst.'},
+ {name:'Einzelhandel / Service',pieces:['Feinstrickoberteil in dunkler Pflaume','Gerade anthrazitfarbene Hose','Flache Schuhe, falls erlaubt'],why:'Pflaume bringt Farbe; der gerade Schnitt bleibt bei einer Schicht im Stehen bequem.'}
+];
+
+const words={"nav": "Auf dieser Seite", "cat": "Das Lookbook", "intro": "Scrolle durch die Stile. Zu jedem Look gibt es ein Foto und die passenden Kleidungsstücke.", "rock": "Rock", "sport": "Sportlich", "one": "Ein Teil, drei Looks", "guide": "Stilberatung", "palette": "Farbe der Strickjacke ändern", "names": ["Oliv", "Creme", "Bordeaux"], "layers": ["Leichte olivgrüne Strickjacke, offen getragen", "Leichte cremefarbene Strickjacke, offen getragen", "Leichte bordeauxrote Strickjacke, offen getragen"], "titles": ["Abendlook in Oliv und Schwarz", "Abendlook in Creme und Schwarz", "Abendlook in Bordeaux und Schwarz"], "at": "Das Outfit in"};
+const styleAnchors=['elegant','relaxed','rock','artistic','everyday','urban-bohemian','sport','modern-retro','winter'];
+const listItems=items=>{const ul=document.createElement('ul');for(const name of items){const li=document.createElement('li');li.textContent=name;ul.append(li)}return ul};
+function drawScrollCatalog(){
+ const host=$('gallerySections');
+ for(const [style,label] of groups[1][2].entries()){
+  const section=document.createElement('section'),h=document.createElement('h3'),grid=document.createElement('div');
+  section.id='style-'+styleAnchors[style];h.textContent=label;grid.className='gallery-grid';section.append(h,grid);
+  for(let variant=0;variant<variantCount({style,occasion:0});variant++){
+   const look={occasion:0,style,variant,comfort:0,anchor:null},result=fit(look),photo=photoFor(look);
+   const card=document.createElement('article');card.className='gallery-card';
+   const shot=document.createElement('div');shot.className='editorial-photo catalog-shot';shot.dataset.style=photo.key;shot.style.backgroundPosition=photo.position;
+   shot.setAttribute('role','img');shot.setAttribute('aria-label',result.title+': '+result.items.slice(0,3).map(([,name])=>name).join(', ')+'.');
+   const title=document.createElement('h4'),tip=document.createElement('p');
+   title.textContent=result.title;tip.className='look-note';tip.textContent=result.tip;
+   card.append(shot,title,listItems(result.items.map(([,name])=>name)),tip);grid.append(card);
+  }
+  host.append(section);
+ }
+}
+function drawScrollExamples(){
+ const target=$('one-piece-grid');
+ for(const [i,item] of examples.entries()){
+  const card=document.createElement('article');card.className='example-look';
+  const art=document.createElement('div');art.className='example-art';art.dataset.look=String(i);art.setAttribute('role','img');
+  const h=document.createElement('h3'),note=document.createElement('small');note.textContent=item.why;
+  const details=document.createElement('div');details.append(h,note);
+  card.append(art);let swatches;
+  const colors=['olive','cream','wine'],chips=['#7b8050','#eadcc1','#672f47'];
+  function choose(n){
+   const pieces=i===2?[words.layers[n],...item.pieces.slice(1)]:item.pieces;
+   h.textContent=i===2?words.titles[n]:item.occ+' · '+item.title;
+   art.setAttribute('aria-label',(i===2?words.at+' '+words.names[n]:item.occ)+': '+pieces.join(', ')+'.');
+   details.querySelector('ul')?.remove();note.before(listItems(pieces));
+   if(i===2){art.dataset.knit=colors[n];swatches?.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)))}
+  }
+  if(i===2){
+   swatches=document.createElement('fieldset');swatches.className='swatches';
+   const legend=document.createElement('legend');legend.textContent=words.palette;swatches.append(legend);
+   for(const [n,label] of words.names.entries()){
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);b.title=label;
+    const chip=document.createElement('span');chip.style.backgroundColor=chips[n];chip.setAttribute('aria-hidden','true');b.append(chip);
+    const preload=()=>{if(n>0){const img=new Image();img.src='media/evening-'+colors[n]+'.webp'}};
+    b.addEventListener('pointerenter',preload,{once:true});b.addEventListener('focus',preload,{once:true});b.onclick=()=>choose(n);swatches.append(b);
+   }
+   card.append(swatches);
+  }
+  card.append(details);choose(0);target.append(card);
+ }
+ for(const [i,item] of workExamples.entries()){
+  const card=document.createElement('article');card.className='example-look';
+  const art=document.createElement('div');art.className='example-art work-art';art.dataset.work=String(i);art.setAttribute('role','img');art.setAttribute('aria-label',item.name+': '+item.pieces.join(', ')+'.');
+  const h=document.createElement('h3'),details=document.createElement('div'),why=document.createElement('small');h.textContent=item.name;why.textContent=item.why;
+  details.append(h,listItems(item.pieces),why);card.append(art,details);$('work-grid').append(card);
+ }
+}
+drawScrollCatalog();drawScrollExamples();
+const entryOptions=new URLSearchParams(location.search);
+if(entryOptions.get('view')==='explore'){
+ mode='explore';hasResult=true;
+ const entryStyle={elegant:0,bohemian:5}[entryOptions.get('style')];
+ if(Number.isInteger(entryStyle)){state.style=entryStyle;$('filters').elements.style.value=String(entryStyle)}
+}
+syncWardrobe();drawSaved();drawLinks();renderMode();
+if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())}
+</script></body></html>

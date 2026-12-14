@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="NOXIS Atelier: outfit ideas, a visual catalog and a wardrobe that stays in your browser."><meta name="theme-color" content="#19161c"><title>NOXIS ATELIER · Îmbracă-mă azi</title>
+<style>
+:root{color-scheme:dark;--bg:#19161c;--paper:#f0e2ce;--muted:#cbbac5;--accent:#e7ad89;--line:#5c4958}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 87% 1%,#3b2736 0%,transparent 42%),var(--bg);color:#faf0e3;font:16px/1.5 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:22px clamp(16px,5vw,56px) 36px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;gap:12px}.brand,.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--accent)}.brand{font-size:.85rem}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.04}h1{font-size:clamp(2.6rem,6.6vw,5.25rem);max-width:720px;margin:.2em 0}h1 em{color:var(--accent);font-weight:400}.intro{max-width:520px;color:var(--muted);margin:0 0 25px}.hero{padding:27px 0 3px}.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(25px,6vw,70px)}fieldset{border:0;padding:0;margin:0 0 17px;min-width:0}legend{padding:0;margin-bottom:8px;font-size:.93rem;font-weight:650}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{position:relative;display:inline-flex}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span,button{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;color:inherit;background:transparent;font:inherit;line-height:1.25}.choice span{cursor:pointer}.choice input:checked+span{background:#e8bc9e;color:#23171b;border-color:#e8bc9e;font-weight:650}.choice input:focus-visible+span,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}button{cursor:pointer}button:hover{background:#493645}button.primary{color:#211319;background:#e8bc9e;border-color:#e8bc9e;font-weight:700}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.look{min-width:0}.board{display:block;width:100%;height:auto;background:var(--paper);border-radius:7px}.look h2{font-size:clamp(1.65rem,4vw,2.4rem);margin:.38em 0 .25em}.look p,.look ul{margin:.4em 0;color:var(--muted)}ul{padding-left:1.25em}.look li{margin:.22em 0}.palette{display:flex;gap:9px;margin:12px 0}.tone{width:26px;height:26px;border-radius:50%;border:1px solid #fff8}.saved{margin-top:30px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;min-height:44px;padding:9px 0}.saved li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.saved button{border:0;padding:7px 10px}.saved button[data-remove]{color:var(--muted)}.small,footer{font-size:.83rem;color:var(--muted)}footer{margin-top:24px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:730px){.studio{grid-template-columns:1fr;gap:23px}.hero{padding-top:20px}.look{border-top:1px solid var(--line);padding-top:15px}}
+
+.city-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:1000px}
+.city-looks .city-look{display:block;min-width:0}
+.city-looks .city-art{margin-bottom:14px}
+.city-looks .city-art img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;object-position:center bottom}
+@media(max-width:720px){
+  .city-looks{grid-template-columns:1fr;gap:24px;max-width:690px}
+  .city-looks .city-look{display:grid;grid-template-columns:minmax(0,156px) minmax(0,1fr);align-items:start}
+  .city-looks .city-art{margin-bottom:0}
+}
+@media(max-width:410px){.city-looks .city-look{grid-template-columns:minmax(0,110px) minmax(0,1fr)}}
+</style><style>
+:root{--accent:#f4c593;--muted:#e4cddd;--line:#79546d}
+body{background:radial-gradient(ellipse at 92% -4%,#71374d 0,transparent 35%),radial-gradient(ellipse at 3% 57%,#452640 0,transparent 43%),#190f1c}
+main{max-width:1220px;padding-top:25px}header{border-bottom-color:#b57a8765}
+.brand{font-family:Georgia,serif;font-size:1.04rem;letter-spacing:.23em}.edition{color:#efc7a8;letter-spacing:.18em;text-transform:uppercase;font-size:.67rem}
+.hero{padding:30px 0 23px}.hero h1{max-width:none;line-height:.96;font-size:clamp(2.6rem,6.1vw,5.25rem);margin:.21em 0;letter-spacing:-.055em}.intro{margin:0;max-width:590px}
+.studio{grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr);align-items:start;gap:clamp(24px,5vw,65px)}
+.look{order:-1;isolation:isolate}.board{aspect-ratio:480/276;border-radius:4px;box-shadow:0 12px 40px #0f050c8a,0 1px 0 #f5bf9e66;transition:opacity .28s}
+.look h2{color:#fae3c9;margin:6px 0 0}.palette{margin:16px 0 9px;width:max-content}.tone{border:none;outline:1px solid #e8bebd68;outline-offset:3px;width:18px;height:18px;margin:2px}.look ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font-size:.91rem;list-style:none;padding:0;margin:13px 0}.look li::before{content:'✦';color:#d39d86;font-size:.59em;margin-right:8px;vertical-align:middle}.look p{font-size:.87rem;font-style:italic}
+.controls{padding:10px 0 0}.controltitle{margin:.45em 0 .58em;color:#fae3c9;font-size:clamp(1.7rem,3vw,2.4rem)}
+.choice span{border:none;border-radius:4px;padding:8px 10px;background:#ffffff0b}.choice span:hover{background:#ffffff1a}.choice input:checked+span{color:#fff4e8;background:#6c3e56;box-shadow:inset 0 -2px #e4a178}.choice input:focus-visible+span{outline-color:#f5cd9c}.tools button{border-radius:4px}.tools button.primary{background:linear-gradient(130deg,#f6d0a4,#e69d8e)}#save:disabled{opacity:.7}.lookmark{color:#f2c99e;font-size:.69rem;font-weight:650;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:730px){.hero{padding:22px 0 20px}.studio{grid-template-columns:1fr;gap:18px}.look{border-top:none;padding-top:0}.controls{border-top:1px solid #b57a8765;padding-top:17px}.look ul{margin:8px 0}.look p{margin:3px 0}.palette{margin-top:11px}}
+@media(max-width:370px){.look ul{grid-template-columns:1fr}.edition{display:none}}
+</style>
+<style>
+:root{--accent:#e7b6ac;--muted:#d0bac4;--line:#614757}
+body{background:radial-gradient(ellipse at 86% 0%,#422438 0,transparent 42%),#160f18;color:#f7e9e9}
+main{max-width:1160px}.hero{padding:21px 0 18px}.hero h1{font-size:clamp(2.6rem,6.3vw,5.1rem);letter-spacing:-.055em}.brand{font-size:.96rem}
+.studio{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,6vw,78px)}
+.look{grid-area:1/1}.controls{grid-area:1/2;padding-top:2px}.editorial{position:relative;margin:0 auto;width:100%;isolation:isolate}.editorial-photo{aspect-ratio:1;background-image:url('media/5cd8756e1598c0.webp');background-size:200% 200%;background-repeat:no-repeat;background-position:0 0}.editorial:after{content:'';position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,#130b158c);pointer-events:none}
+.photo-caption{position:absolute;left:14px;bottom:10px;z-index:1;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(.53rem,1.3vw,.66rem);font-weight:650;color:#fff4ec}
+.look .photo-note{font-size:.73rem;font-style:normal;color:var(--muted);margin:7px 0 0}.controltitle{margin-top:7px}
+@media(max-width:730px){.studio{display:flex;flex-direction:column;gap:14px}.look,.controls{width:100%}.look{display:contents}.look .editorial{order:-3}.look .photo-note{order:-2;margin-top:-9px}.controls{order:-1;padding-top:0;border-top:0}.look h2,.look .lookmark,.look #tip,.look ul,.palette{margin:0}.palette{margin-top:2px}.look #tip,.look ul{width:100%}.intro{font-size:.94rem}}
+</style>
+<style>
+.closet{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 16px}.closet summary{color:#f3cdc0;font-family:Georgia,serif;font-size:1.13rem}.closet summary span{font-size:.77rem;color:var(--accent);margin-left:.5em}.closet .small{margin:0 0 10px}.closet label{display:block;color:var(--muted);font-size:.82rem;margin:10px 0 5px}.closet input,.closet select{width:100%;padding:10px;min-height:44px;background:#281a29;color:#f9eee8;font:inherit;border:1px solid var(--line);border-radius:4px}.closet input:focus-visible,.closet select:focus-visible{outline:2px solid #e8bc9e}.closet button{border-radius:4px;margin:9px 0}.closet button.quiet{border:none;padding-left:0;color:var(--muted);text-decoration:underline;font-size:.81rem}.closet button:disabled{opacity:.55;cursor:default}.mine{font-style:normal;color:var(--accent);font-size:.75rem;margin-left:.5em}.look li{overflow-wrap:anywhere}
+</style><style>
+[hidden]{display:none!important}.studio{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.controls{padding:clamp(0px,2vw,22px) 0}.controltitle{margin:.5rem 0 1rem}
+.stepmark{color:var(--accent);font-size:.77rem;letter-spacing:.15em;text-transform:uppercase}
+.stepnav,.tools{margin:18px 0 4px;gap:14px;display:flex;flex-wrap:wrap}
+.stepnav button,.controls #editAnswers{border:0;border-bottom:1px solid #c994aa88;border-radius:0;background:transparent;color:#ffe8e5;font:inherit;padding:8px 0;cursor:pointer}
+.stepnav .stepforward{font-weight:650;color:#ffceb0}.stepnav button:focus-visible,#editAnswers:focus-visible,.catalog a:focus-visible,.catalog button:focus-visible{outline:2px solid #ffcfb5;outline-offset:3px}
+.catalog{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);max-width:38rem}.catalog summary{color:#f3cdc0}.catalog label{display:block;color:var(--muted);font-size:.82rem;margin-top:8px}.catalog input{display:block;width:100%;margin:3px 0 7px;padding:8px;color:inherit;background:#291c29;border:1px solid var(--line);font:inherit}.catalog a{color:#ffdcbb;overflow-wrap:anywhere}.catalog ul{padding-left:19px}.catalog li{margin:7px 0}.catalog button{margin-left:8px}
+@media(max-width:730px){.studio{gap:15px}.studio .look{display:block;order:2}.studio .controls{order:1}.studio.is-result .look{order:0}.look .editorial{max-width:560px}.studio:not(.is-result) .look .editorial-photo{aspect-ratio:7/6}.studio:not(.is-result) .look .photo-note{display:none}.look .photo-note{margin-top:8px}}
+</style><style>
+.modebar{display:flex;gap:21px;align-items:center;margin:10px 0 23px}.modebar button{font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px solid transparent;padding:8px 0;cursor:pointer}.modebar button[aria-pressed=true]{color:#ffdcc7;border-bottom-color:#d6a5b9;font-weight:650}.modebar button:focus-visible,#recommend:focus-visible{outline:2px solid #ffcfb5;outline-offset:3px}
+#recommend{background:#713f5c;color:#fff4ea;border:0;border-radius:4px;padding:12px 19px;font:inherit;font-weight:700;cursor:pointer}.style-label{color:#f1c0c6;letter-spacing:.065em;font-size:.81rem;margin-bottom:4px}.look #styleReason{font-size:.98rem;color:#fae3c9;margin:6px 0 12px}.studio.is-result{margin-bottom:20px}@media(max-width:730px){.hero{padding-bottom:8px}.modebar{margin-bottom:12px}.studio.is-result .controls{order:1}.studio.is-result .look{order:2}.studio.is-result #resultCopy{padding-top:6px}}
+</style><style>
+.studio.without-photo{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,62px)}
+.studio.without-photo .controls{grid-area:1/1}
+.studio.without-photo .look{grid-area:1/2}
+.studio.without-photo:not(.is-result){display:block;max-width:560px}
+.studio.without-photo .look #resultCopy{padding-top:16px}
+</style><style>
+.hero.with-stylist{display:grid;grid-template-columns:minmax(0,1fr) clamp(135px,16vw,172px);gap:clamp(16px,4vw,36px);align-items:center;padding-top:24px;padding-bottom:14px}
+.stylist{margin:0;width:100%}.stylist img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 37%}.stylist figcaption{font-size:.77rem;line-height:1.28;margin-top:5px;color:#ffe1cf}.stylist figcaption span{color:var(--muted)}
+@media(max-width:600px){.hero.with-stylist{grid-template-columns:minmax(0,1fr) clamp(86px,26vw,115px);gap:13px;padding-top:15px}.hero.with-stylist h1{font-size:clamp(1.86rem,8vw,3rem)}.hero.with-stylist .intro{font-size:.86rem;line-height:1.4}.stylist figcaption{font-size:.7rem}.stylist figcaption span{display:block}}
+</style><style>
+.example{margin:clamp(28px,6vw,56px) 0 25px;padding-top:16px;border-top:1px solid #79546d65}.example h2{margin:3px 0;font:clamp(1.7rem,4vw,2.7rem)/1.07 Georgia,serif;color:#fae3c9}.example p{margin:6px 0}
+.example-choices{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0}.example-choices button{cursor:pointer;background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);font:inherit;padding:5px 0}.example-choices button[aria-pressed=true]{border-bottom-color:#d6a5b9;color:#ffdcc7;font-weight:650}.example-choices button:focus-visible{outline:2px solid #ffcfb5;outline-offset:3px}
+.example-look{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center;gap:18px 26px;max-width:680px}.example-art{aspect-ratio:3/4;background-position:center;background-repeat:no-repeat;background-color:#211522}.example-art[data-look="0"]{background-image:url('media/c6bc4e327928b7.webp');background-size:contain}.example-art[data-look="1"]{background-image:url('media/9c055b0e6a13ad.webp');background-size:200% 100%}.example-art[data-look="1"]{background-position:left center}.example-art[data-look="2"]{background-image:url('media/f3b1c46f44bf8b.webp');background-size:contain}.example-look h3{margin:0;color:#ffe5d4;font:1.45rem Georgia,serif}.example-look ul{margin:7px 0;padding-left:1.05em}.example-look small{color:var(--muted)}
+@media(max-width:570px){.example-look{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:12px;align-items:start}.example-look h3{font-size:1.13rem}.example-look ul{font-size:.87rem}.example-look small{font-size:.78rem}}@media(max-width:340px){.example-look{grid-template-columns:minmax(0,102px) minmax(0,1fr)}}
+.work-art{aspect-ratio:480/960;background-image:url('media/3a506210b56007.webp');background-size:300% 100%}
+.work-art[data-work="0"]{background-position:left center}.work-art[data-work="1"]{background-position:center}.work-art[data-work="2"]{background-position:right center}
+.work-examples .example-look{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.work-examples .work-open{display:inline-block;margin-top:12px}
+@media(max-width:570px){.work-examples .example-look{grid-template-columns:minmax(0,110px) minmax(0,1fr)}}
+.city-art img{display:block;width:100%;height:auto}.city-look{align-items:center}
+:is(#board,.catalog-shot)[data-style="boem"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-image:url('media/5ecae96af522d7.webp');background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="sport"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-image:url('media/59ae329db3effa.webp');background-size:contain;background-repeat:no-repeat}
+</style><style>
+:is(#board,.catalog-shot):is([data-style="sport-dress"],[data-style="sport-petrol"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="sport-dress"]{background-image:url('media/7a4c1b82db4cd6.webp')}
+:is(#board,.catalog-shot)[data-style="sport-petrol"]{background-image:url('media/782d98bdcaa62c.webp')}
+</style><style>
+:is(#board,.catalog-shot)[data-style="retro"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat;background-image:url('media/eccec7a399e2d9.webp')}
+</style><style>
+:is(#board,.catalog-shot):is([data-style="retro-denim"],[data-style="retro-evening"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="retro-denim"]{background-image:url("media/e056e3d3efd081.webp")}
+:is(#board,.catalog-shot)[data-style="retro-evening"]{background-image:url("media/4c27e1e2bdd112.webp")}
+</style>
+<style>#outfitName,.saved button{overflow-wrap:anywhere}</style>
+<style>
+:is(#board,.catalog-shot):is([data-style="rock-0"],[data-style="rock-1"],[data-style="rock-2"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="rock-0"]{background-image:url("media/7028762a89af2e.webp")}
+:is(#board,.catalog-shot)[data-style="rock-1"]{background-image:url("media/9f8315391cf1a6.webp")}
+:is(#board,.catalog-shot)[data-style="rock-2"]{background-image:url("media/fcedc78dbdbd8a.webp")}
+</style>
+<style>:is(#board,.catalog-shot)[data-style="rock-3"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat;background-image:url("media/686e0baf7a63cd.webp")}</style>
+<style>:is(#board,.catalog-shot)[data-style="rock-4"]{aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat;background-image:url("media/35dc99ccd8eef2.webp")}</style>
+<style>
+:is(#board,.catalog-shot):is([data-style="winter-0"],[data-style="winter-1"],[data-style="winter-2"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="winter-0"]{background-image:url("media/0d1fe7063e5be0.webp")}
+:is(#board,.catalog-shot)[data-style="winter-1"]{background-image:url("media/12e4afba38e51b.webp")}
+:is(#board,.catalog-shot)[data-style="winter-2"]{background-image:url("media/74208f2d240c46.webp")}
+</style>
+<style>
+:is(#board,.catalog-shot):is([data-style="rock-5"],[data-style="rock-6"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="rock-5"]{background-image:url("media/344a6f2461002c.webp")}
+:is(#board,.catalog-shot)[data-style="rock-6"]{background-image:url("media/3d52171a4c1b4e.webp")}
+</style>
+<style>
+#looksGallery{margin:2.6rem 0 3rem;scroll-margin-top:1rem}
+#looksGallery h2{margin:.45rem 0}
+#looksGallery select{max-inline-size:100%;margin:.4rem 0;color:inherit;background:#211b20}
+#gallerySections section{margin:1.75rem 0 2.4rem}
+#gallerySections h3{margin:0 0 .75rem;color:#f2ded2}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:1.1rem .85rem}
+.gallery-card{margin:0;text-align:left;min-width:0;align-content:start}
+.gallery-card .catalog-shot{width:100%;max-width:none!important;margin:0!important}
+.gallery-card .catalog-shot[data-style="classic"]{aspect-ratio:1}
+.gallery-card h4{margin:.45rem 0 .2rem;line-height:1.25;color:#fae3d6}
+.gallery-card p{font-size:.84rem;line-height:1.4;margin:.25rem 0 .45rem}
+.gallery-open{font-size:.82rem;padding:.38em .5em;background:none;border:0;text-decoration:underline;text-underline-offset:.2em;color:#ecd1c3}
+.gallery-note{opacity:.75}
+@media(min-width:740px){.gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+.languagebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 .7rem;font-size:.81rem}
+.languagebar a{display:inline-flex;min-height:44px;align-items:center;padding:0 .55rem;text-decoration:none;color:var(--muted)}
+.languagebar .universe-back{padding-left:0}.languagebar a:hover,.languagebar a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+#looksGallery .gallery-card,#looksGallery .catalog-shot,.example,.example-look,.editorial-photo,.city-art,.city-art img{border:0!important;border-radius:0!important;box-shadow:none!important}
+#looksGallery .gallery-card,.example,.example-look{background:transparent!important}
+.modebar button,.example-choices button,.gallery-open{border:0!important;box-shadow:none!important}.modebar button:focus-visible,.example-choices button:focus-visible,.gallery-open:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:480px){.languagebar a{padding:0 .45rem}.languagebar .universe-back{padding-left:0}}
+</style><style>
+/* Editorial controls: text and underline, not boxed chips. */
+#studio .choice span,#studio .choice span:hover,#studio .choice input:checked+span{
+ background:transparent;border:0;border-radius:0;box-shadow:none;padding:7px 3px;color:var(--paper)
+}
+#studio .choice span:hover,#studio .choice input:checked+span{
+ text-decoration:underline;text-underline-offset:.32em;text-decoration-color:var(--accent)
+}
+#studio .choice input:checked+span{font-weight:700;color:#ffdbc2}
+#studio .choices{column-gap:13px;row-gap:1px}
+#studio .closet{border:0}
+#studio :is(.closet input,.closet select){background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#studio select option{background:#211b20;color:#fae3d6}
+#studio :is(#recommend,.tools button,.closet button),#variantPicker button{
+ font:inherit;background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--paper);min-height:44px;padding:4px 3px;cursor:pointer
+}
+#studio :is(#recommend,.tools button,.closet button):hover,#variantPicker button:hover,#variantPicker button[aria-pressed=true]{
+ text-decoration:underline;text-underline-offset:.32em;text-decoration-color:var(--accent)
+}
+#studio :is(#recommend,.tools button,.closet button):focus-visible,#variantPicker button:focus-visible{
+ outline:2px solid #ffcfb5;outline-offset:2px
+}
+#studio button:disabled{opacity:.55;cursor:default}
+#variantPicker{border:0;padding:0;margin:0 0 .7rem;min-width:0}
+#variantPicker legend{padding:0;font:inherit;font-weight:650}
+#variantChoices{display:flex;flex-wrap:wrap;gap:3px}
+#variantPicker button{min-width:44px}
+#variantPicker button[aria-pressed=true]{color:#ffdbc2;font-weight:700}
+</style><style>
+:is(#board,.catalog-shot):is([data-style="boem-2"],[data-style="boem-3"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="boem-2"]{background-image:url("media/boem-warm-textures.webp")}
+:is(#board,.catalog-shot)[data-style="boem-3"]{background-image:url("media/boem-flowing-teal.webp")}
+</style><style>:is(#board,.catalog-shot):is([data-style="art-motion"],[data-style="art-detail"],[data-style="day-coffee"],[data-style="day-stripes"],[data-style="day-cream"]){aspect-ratio:3/4;max-width:330px;margin-inline:auto;background-position:center!important;background-size:contain;background-repeat:no-repeat}
+:is(#board,.catalog-shot)[data-style="art-motion"]{background-image:url("media/art-motion.webp")}
+:is(#board,.catalog-shot)[data-style="art-detail"]{background-image:url("media/art-detail.webp")}
+:is(#board,.catalog-shot)[data-style="day-coffee"]{background-image:url("media/c6bc4e327928b7.webp")}
+:is(#board,.catalog-shot)[data-style="day-stripes"]{background-image:url("media/day-stripes.webp")}
+:is(#board,.catalog-shot)[data-style="day-cream"]{background-image:url("media/day-cream.webp")}</style><style>
+.scroll-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-block:1.55rem 2rem;align-items:center}
+.scroll-links a{display:inline-flex;align-items:center;min-height:44px;color:#ecd1c3;text-decoration-thickness:1px;text-underline-offset:.32em}
+.scroll-links a:hover{color:#ffddbb}
+#gallerySections section,[id="one-piece"],#guide{scroll-margin-top:1.25rem}
+#gallerySections section{margin:2.6rem 0 3.8rem}
+#gallerySections h3,.scroll-example h2,#guide h2{color:#fae3d6}
+#gallerySections h3{font:clamp(1.7rem,3vw,2.4rem) Georgia,serif}
+.gallery-grid,.scroll-example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1rem,3vw,1.8rem)}
+.gallery-card{display:block;background:none;padding:0;border:0}
+.gallery-card .catalog-shot,.scroll-example-grid .example-art{aspect-ratio:3/4}
+.gallery-card .catalog-shot[data-style="classic"]{aspect-ratio:1}.scroll-example-grid .example-art.work-art{aspect-ratio:1/2}
+.gallery-card h4,.scroll-example-grid h3{margin:.65rem 0 .4rem;color:#fae3d6}
+.gallery-card ul,.scroll-example-grid ul{margin:.4rem 0;padding-left:1.1em;color:var(--paper);font-size:.94rem;line-height:1.55}
+.gallery-card .look-note,.scroll-example-grid small{font-size:.88rem;line-height:1.5;color:var(--muted)}
+.scroll-example .scroll-example-grid .example-look{display:block;max-width:none;padding:0}
+.scroll-example-grid .example-art{width:100%;border:0;box-shadow:none;background-color:transparent}
+.scroll-example-grid .example-art[data-look="2"][data-knit="cream"]{background-image:url("media/evening-cream.webp")}
+.scroll-example-grid .example-art[data-look="2"][data-knit="wine"]{background-image:url("media/evening-wine.webp")}
+#guide{margin:3.5rem 0 2.4rem}#guide .modebar{margin:.25rem 0 .75rem}
+.swatches{border:0;padding:0;margin:.65rem 0 .1rem;min-width:0}
+.swatches legend{font-size:.9rem;color:var(--muted);padding:0}
+.swatches button{border:0;background:none;margin:0;padding:0;min-width:48px;min-height:48px;display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}
+.swatches button span{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px #fff3;display:block}
+.swatches button[aria-pressed="true"] span{outline:2px solid #ffd8b9;outline-offset:3px}
+.swatches button:focus-visible,.scroll-links a:focus-visible{outline:2px solid #ffd8b9;outline-offset:2px}
+@media (max-width:620px){.gallery-grid,.scroll-example-grid{grid-template-columns:minmax(0,1fr);gap:2.35rem}.gallery-card,.scroll-example-grid .example-look{width:min(100%,420px);margin-inline:auto}.scroll-example-grid .example-look{margin-inline:auto}#gallerySections section{margin-bottom:3.2rem}}
+</style><style>:is(#board,.catalog-shot)[data-style="elegant-soft"]{background-image:url("media/elegant-soft.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="elegant-contrast"]{background-image:url("media/elegant-contrast.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="relaxed-texture"]{background-image:url("media/relaxed-texture.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="relaxed-sunday"]{background-image:url("media/relaxed-sunday.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="sport-cool"]{background-image:url("media/sport-cool.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}:is(#board,.catalog-shot)[data-style="sport-layer"]{background-image:url("media/sport-layer.webp");background-position:center!important;background-size:contain;background-repeat:no-repeat;aspect-ratio:3/4}</style></head>
+<body><main>
+<nav class="languagebar" aria-label="Alege limba"><a class="universe-back" href="../">Înapoi la intrare</a><span><a href="./" lang="en" hreflang="en" data-lang="en">EN</a><a href="ro.html" lang="ro" hreflang="ro" data-lang="ro" aria-current="page">RO</a><a href="de.html" lang="de" hreflang="de" data-lang="de">DE</a></span></nav><header><span class="brand">✦ NOXIS ATELIER</span><span class="edition">JURNAL DE STIL / 02</span></header>
+<section class="hero with-stylist"><div><span class="eyebrow">Estetică fără reguli</span><h1>Îmbracă-ți <em>starea.</em></h1><p class="intro">Un atelier de stil pentru femei, fără reguli despre vârstă, greutate sau înălțime.</p></div><figure class="stylist"><img id="stylistPortrait" src="media/1fea43272427b7.webp" alt="Tara Noxis în atelier, cu două mostre de material în mână"><figcaption>Tara Noxis <span>· stilista ta</span></figcaption></figure></section>
+<nav aria-label="Pe această pagină" class="scroll-links"><a href="#style-rock">Rock</a><a href="#style-sport">Sport cu stil</a><a href="#one-piece">O piesă, trei ținute</a><a href="#guide">Ghid de stil</a></nav>
+<section id="looksGallery" aria-labelledby="galleryTitle"><span class="eyebrow">NOXIS ATELIER</span><h2 id="galleryTitle">Catalogul de ținute</h2><p class="small">Răsfoiește stilurile. Fiecare ținută are fotografie și lista pieselor care o compun.</p><div id="gallerySections"></div></section>
+
+<section class="example scroll-example" id="one-piece" aria-labelledby="exampleTitle">
+<span class="eyebrow">Exemple din atelier · 01</span><h2 id="exampleTitle">O piesă, trei ținute</h2>
+<p>De fiecare dată pornim de la același top negru cu capse.</p>
+<div id="one-piece-grid" class="scroll-example-grid"></div></section>
+<section class="example scroll-example work-examples" aria-labelledby="workTitle">
+<span class="eyebrow">Exemple din atelier · 02</span><h2 id="workTitle">La muncă</h2>
+<p>Trei idei pentru zilele în care lucrezi în picioare sau te miști mult.</p>
+<div id="work-grid" class="scroll-example-grid"></div>
+<p class="small">Pozele ilustrează stilul. Uniforma, încălțămintea și echipamentul de protecție cerute la muncă au prioritate.</p>
+</section>
+<section class="example" id="around-town" aria-labelledby="cityTitle">
+<span class="eyebrow">Exemple din atelier · 03</span><h2 id="cityTitle">Prin oraș</h2>
+<p>Trei ținute de stradă, din piese pe care le poți avea deja în dulap.</p>
+<div class="city-looks"><div class="example-look city-look"><div class="city-art"><img alt="Tara, pe o străduță pavată, în palton măsliniu, rochie neagră și botine gri" loading="lazy" decoding="async" src="media/0cd0962eef1641.webp"></div>
+<div><h3>Palton lung, rochie neagră</h3><ul><li>Palton măsliniu purtat deschis</li><li>Rochie neagră cu un strat gri</li><li>Botine gri și pandantiv</li></ul>
+<small>Paltonul deschis lasă rochia și pandantivul la vedere. Stratul gri leagă ținuta de botine, fără să le asortezi cu paltonul.</small></div></div>
+<div class="example-look city-look"><div class="city-art"><img alt="Tara în jachetă bordo, pulover ivoire, blugi închiși și pantofi sport crem" loading="lazy" decoding="async" src="media/around-town-denim.webp"></div><div><h3>Blugi închiși, jachetă bordo</h3><ul><li>Jachetă scurtă bordo peste un pulover subțire ivoire</li><li>Blugi drepți, indigo închis</li><li>Pantofi sport crem și geantă neagră purtată în diagonală</li></ul><small>Lasă jacheta deschisă. Pantofii crem preiau nuanța puloverului fără să pară prea asortați.</small></div></div>
+<div class="example-look city-look"><div class="city-art"><img alt="Tara pe o stradă udă, în trenci nisipiu, pulover petrol, pantaloni antracit și botine bordo" loading="lazy" decoding="async" src="media/around-town-rain.webp"></div><div><h3>Trenci nisipiu, pulover petrol</h3><ul><li>Trenci ușor, nisipiu</li><li>Pulover albastru-petrol și pantaloni antracit</li><li>Botine bordo și geantă de umăr închisă la culoare</li></ul><small>Puloverul petrol dă culoare sub trenciul neutru. Botinele joase sunt practice pe străzile ude.</small></div></div></div></section>
+<section id="guide" aria-labelledby="guide-title"><h2 id="guide-title">Ghid de stil</h2><nav class="modebar" aria-label="Mod de lucru"><button id="modeToday" type="button" aria-pressed="true">Îmbracă-mă azi</button><button id="modeExplore" type="button" aria-pressed="false">Explorează stilurile</button></nav><div class="studio" id="studio"><section class="controls" aria-label="Ghid de stil"><div class="stepmark" id="stepmark"></div><h2 class="controltitle" id="stepTitle" tabindex="-1">Unde mergi?</h2>
+<form id="filters"></form><fieldset id="variantPicker" hidden><legend>Variante de ținută</legend><div id="variantChoices"></div></fieldset><details class="closet" id="closet">
+<summary>Din dulapul meu <span>✦</span></summary>
+<p class="small">Opțional: alege o piesă pe care vrei s-o porți. O păstrăm în combinație.</p>
+<label for="wear">Piesa de la care pornim</label><select id="wear"><option value="">Fără piesă proprie</option></select>
+<button type="button" class="quiet" id="removeItem" disabled>Scoate piesa din dulap</button>
+<form id="addItem"><label for="itemName">Adaugă o piesă</label><input id="itemName" required maxlength="64" placeholder="De ex. sacoul meu de catifea"><label for="itemType">Tipul piesei</label><select id="itemType"><option value="top">Top / cămașă</option><option value="bottom">Pantaloni / fustă</option><option value="layer">Sacou / jachetă</option><option value="shoes">Încălțăminte</option><option value="dress">Rochie / salopetă</option><option value="accessory">Accesoriu</option></select><button type="submit">＋ Adaugă și folosește</button></form>
+<p class="small" role="status" id="closetStatus"></p></details><div class="stepnav" id="stepNav"><button type="button" id="recommend">Propune-mi o ținută</button></div><div id="resultTools" hidden><div class="tools"><button id="another" type="button" class="primary">Altă variantă ↻</button><button id="save" type="button">♡ Salvează ținuta</button></div><p id="feedback" class="small" role="status"></p></div></section>
+<article class="look" id="look" aria-labelledby="outfitName" hidden><div class="editorial" id="editorial" hidden><div id="board" class="editorial-photo" role="img"></div><span class="photo-caption" id="photoCaption">NOXIS ATELIER / TARA NOXIS</span></div><p class="photo-note" id="photoNote">Probă vizuală pentru stilul ales. Piesele din sugestii nu schimbă automat imaginea.</p><div id="resultCopy" hidden><div class="palette" id="palette" aria-label="Paleta de culori"></div><span class="lookmark" id="lookmark"></span><p id="styleLabel" class="style-label"></p><h2 id="outfitName"></h2><p id="styleReason" hidden></p><ul id="pieces"></ul><p id="tip"></p><span class="sr" id="announce" role="status"></span></div></article></div></section>
+<details class="saved" id="saved"><summary id="savedLabel">Ținutele mele (0)</summary><div id="savedList"></div></details><details class="catalog" id="catalog" hidden><summary>Piese de explorat <span>· opțional</span></summary>
+<p class="small">Salvează aici linkuri de la magazine, dacă vrei. Nu există import automat, prețuri live sau plată în Atelier.</p>
+<form id="productForm"><label for="productName">Numele piesei</label><input id="productName" maxlength="70" required placeholder="De ex. jachetă scurtă antracit"><label for="productUrl">Linkul produsului</label><input id="productUrl" type="url" required maxlength="2000" placeholder="https://…" inputmode="url"><button type="submit">Adaugă linkul</button></form>
+<p id="productStatus" class="small" role="status"></p><ul id="productList"></ul></details><footer>Fără cont sau date despre corp. Fotografiile de stil sunt ilustrative. Dulapul, favoritele și linkurile rămân în browserul tău.</footer></main>
+<script>
+const groups=[
+ ['occasion','Ocazie',['Zi cu zi','Birou','Seară','Eveniment','Muncă practică']],
+ ['style','Stare',['Elegant','Relaxat','Rock','Artistic','De zi cu zi','Boem de oraș','Sport cu stil','Retro modern','Iarnă în oraș']],
+ ['comfort','Confort',['Libertate de mișcare','Încălțăminte joasă','Straturi ușoare']]
+];
+const styles=[
+ {names:['Linii curate','Eleganță discretă','Contrast moale'],tops:['Cămașă cu guler deschis','Bluză petrecută','Cămașă din satin mat'],layers:['Blazer lejer','Vesta croită lejer','Cardigan fin'],colors:[['#eee0d5','#4f3d54','#80505d'],['#edc3b0','#303c49','#b88370'],['#bebacb','#55445d','#dfab86']],detail:'Alege un singur detaliu care iese în evidență: cerceii, manșetele sau culoarea genții.'},
+ {names:['Lejer, cu intenție','Texturi moi','Duminică în oraș'],tops:['Tricou din bumbac','Pulover subțire','Top simplu din jerseu'],layers:['Jachetă din denim','Cardigan moale','Cămașă deschisă peste top'],colors:[['#efe0c8','#5a7177','#925d4c'],['#dbb79d','#53614e','#9f6844'],['#c2b9a2','#49586d','#6d6960']],detail:'Repetă o culoare într-un accesoriu mic dacă vrei să legi piesele între ele.'},
+ {names:['Atitudine fără efort','Catifea și metal','Rock în surdină'],tops:['Tricou negru simplu','Top de catifea','Top bordo mat'],layers:['Jachetă neagră cu fermoar','Blazer negru cu rever','Cămașă în carouri purtată deschisă'],colors:[['#594452','#262b34','#925467'],['#804a63','#202734','#a17b59'],['#ab6a75','#342b33','#523f60']],detail:'O cataramă metalică sau un inel lat schimbă tonul fără să încarce ținuta.'},
+ {names:['Culoare cu personalitate','Atelier în mișcare','Un detaliu neașteptat'],tops:['Cămașă cu imprimeu grafic','Top teracotă','Bluză cu mâneci ample'],layers:['Jachetă în culoare contrastantă','Cardigan texturat','Vestă cu broderie'],colors:[['#d98a77','#564772','#a68240'],['#b37759','#39696a','#8a455c'],['#c19abe','#5e3d50','#bd8451']],detail:'Dacă porți un imprimeu, încearcă o piesă uni în una dintre culorile lui.'}
+, {names:['Cafea în oraș','Cămașă cu dungi','Lejer, cu linii curate'],tops:['Top negru cu capse','Cămașă alb-albastră cu dungi fine','Pulover simplu crem'],layers:['Jachetă scurtă antracit','Jachetă scurtă dreaptă','Blazer lejer antracit'],colors:[['#25232a','#222d44','#201e23'],['#9bb2bf','#3e3a44','#201e23'],['#eee0cc','#41404a','#42404a']],detail:'Alege un croi clar și lasă un singur detaliu să iasă în evidență.'}
+, {names:['Boem de oraș','Texturi calde','Boem în straturi'],colors:[['#e8ddc1','#94482e','#9a5d37'],['#643e39','#b79b80','#47333b'],['#42564d','#38333f','#553a32']],detail:'Lasă imprimeul să fie accentul și păstrează restul în culori uni.'}
+, {names:['Sport cu stil','Sport în tonuri reci','Sport în straturi'],colors:[['#eee4d2','#737752','#e3d6c1'],['#b9ccd4','#343e52','#eeeeeb'],['#f0e2d2','#55514d','#cfc0aa']],detail:'Păstrează un croi lejer și o geantă mică în diagonală, ca să ai mâinile libere.'}
+, {names:['Retro modern','Denim și dungi','Seară în tonuri de vin'],colors:[['#eee4d0','#4c352d','#632c3b'],['#e3dace','#293851','#653b33'],['#a0563b','#222125','#612a3b']]}
+, {names:['Verde-pădure și lână','Camel și bordo','Prună pentru zăpadă']}
+];
+const venues=[
+ {bottom:['Pantaloni drepți cu talie comodă','Blugi drepți','Pantaloni din in'],shoes:['Tenis simpli','Pantofi joși','Sandale joase']},
+ {bottom:['Pantaloni cu pense','Pantaloni drepți','Pantaloni cu talie elastică, din stofă'],shoes:['Mocasini','Pantofi derby','Balerini']},
+ {bottom:['Pantaloni largi negri','Fustă fluidă','Pantaloni din stofă moale'],shoes:['Botine cu toc jos','Pantofi joși cu vârf migdalat','Balerini metalizați']},
+ {bottom:['Fustă fluidă de lungimea preferată','Pantaloni eleganți cu croi larg','Pantaloni cu pense din stofă fină'],shoes:['Pantofi cu toc stabil','Balerini eleganți','Sandale joase cu barete']}
+];
+const frames=[
+ ['0% 0%','Tara Noxis în stil elegant: sacou antracit, satin prună și un detaliu argintiu.'],
+ ['100% 0%','Tara Noxis în stil relaxat: tricoturi taupe, denim și piele.'],
+ ['0% 100%','Tara Noxis în stil rock: geacă de piele neagră, tonuri bordo și bocanci.'],
+ ['100% 100%','Tara Noxis în stil artistic: croi asimetric și textile în tonuri de cupru, prună și petrol.']
+, ['50% 50%','Tara Noxis în cafenea: top negru cu capse, jachetă scurtă antracit, blugi drepți și botine joase.']
+, ['50% 50%','Tara Noxis în rochie-cămașă crem cu frunze verzi, vestă maro-cărămizie și sandale joase coniac.']
+, ['50% 50%','Tara Noxis în tricou ivoire, pantaloni drepți verde-oliv, adidași crem și geantă mică în diagonală.']
+, ['50% 50%','Tara Noxis în bluză ivoire cu buline bordo, pantaloni largi maro și mocasini vișinii.']
+, ['50% 50%','Tara Noxis în ținută de iarnă în oraș.']
+];
+const $=id=>document.getElementById(id);
+let mode='today', hasResult=false;
+let state={occasion:0,style:4,comfort:0,variant:0, anchor:null},storage=true, saved=[],wardrobe=[],wardrobeStorage=true;
+const key='noxis-style-favorites-v1';
+const closetKey='noxis-style-wardrobe-v1', kinds=['top','bottom','layer','shoes','dress','accessory'];
+function validItem(x){return x&&kinds.includes(x.type)&&typeof x.name==='string'&&x.name.trim().length>0&&x.name.length<=64}
+try{const raw=JSON.parse(localStorage.getItem(closetKey)||'[]');if(Array.isArray(raw))wardrobe=raw.filter(validItem).slice(0,40)}catch{wardrobeStorage=false}
+function saveWardrobe(){try{localStorage.setItem(closetKey,JSON.stringify(wardrobe));wardrobeStorage=true}catch{wardrobeStorage=false}}
+function syncWardrobe(){
+ const list=$('wear');list.replaceChildren(new Option('Fără piesă proprie',''));
+ wardrobe.forEach((v,i)=>list.add(new Option(v.name,String(i))));
+ const index=state.anchor?wardrobe.findIndex(x=>sameItem(x,state.anchor)):-1;
+ if(state.anchor&&index<0){list.add(new Option(state.anchor.name+' · din favorita salvată','favorite'));list.value='favorite'}else list.value=index<0?'':String(index);
+ $('removeItem').disabled=index<0;
+}
+function sameItem(a,b){return !!b&&a.type===b.type&&a.name.toLocaleLowerCase('ro')===b.name.toLocaleLowerCase('ro')}
+
+function variantCount(s){return s.occasion===4?3:s.style===6?5:s.style===2?7:3}
+function valid(x){return x&&groups.every(([k,,opts])=>Number.isInteger(x[k])&&x[k]>=0&&x[k]<opts.length)&&Number.isInteger(x.variant)&&x.variant>=0&&x.variant<variantCount(x)&&(!x.anchor||validItem(x.anchor))}
+try{const d=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(d))saved=d.filter(valid).slice(0,60)}catch{storage=false}
+function identity(s){return JSON.stringify([s.occasion,s.style,s.comfort,s.variant,s.anchor?[s.anchor.type,s.anchor.name]:null])}
+function workFit(s){
+ const looks=[
+  {title:'Atelier / producție',top:'Tricou simplu, cu mâneci care nu atârnă',bottom:'Pantaloni de lucru rezistenți, cu libertate la genunchi',layer:'Strat scurt și comod, dacă este permis'},
+  {title:'Depozit / logistică',top:'Bluză respirabilă cu mâneci bine așezate',bottom:'Pantaloni de lucru comozi pentru mers și aplecare',layer:'Strat ușor, adaptat temperaturii și regulilor locului'},
+  {title:'Magazin / servicii',top:'Polo sau bluză simplă, ușor de întreținut',bottom:'Pantaloni drepți, dintr-un material cu puțin elastan',layer:'Jachetă scurtă, dacă se potrivește cu uniforma'}
+ ];
+ const w=looks[s.variant],items=[['top',w.top],['bottom',w.bottom],['shoes','Încălțămintea cerută la locul de muncă'],['layer',w.layer]];
+ const a=s.anchor;
+ const keep=a&&['top','bottom','layer'].includes(a.type);
+ if(keep)items.find(x=>x[0]===a.type)[1]=a.name+' (dacă este permisă)';
+ const tip='Uniforma și echipamentul de protecție cerute de angajator au prioritate. Sugestiile nu le înlocuiesc.'+(a&&!keep?' Pentru această variantă, păstrează piesa aleasă în dulap.':'');
+ return{title:w.title,items,colors:[['#627074','#3e434d','#262a30'],['#64745c','#414a58','#292b30'],['#d7c7b8','#3d4651','#29272c']][s.variant],tip};
+}
+function boemFit(s){
+ const i=s.variant,a=styles[5],anchor=s.anchor;
+ const dresses=['Rochie-cămașă midi, crem cu frunze verzi','Rochie midi teracotă, cu imprimeu discret','Rochie verde-petrol, cu croi fluid'];
+ const layers=['Vestă scurtă tricotată, maro-cărămizie','Cardigan scurt nisipiu','Vestă tricotată antracit'];
+ const footwear=['Sandale joase din piele coniac','Botine bordo cu toc jos','Botine maro cu talpă joasă'];
+ const choose=(k,x)=>anchor?.type===k?anchor.name:x;
+ const base=anchor?.type==='top'||anchor?.type==='bottom'?
+  [['top',choose('top','Bluză simplă, din material moale')],['bottom',choose('bottom','Fustă fluidă cu imprimeu discret')]]:
+  [['dress',choose('dress',dresses[i])]];
+ const items=[...base,['layer',choose('layer',s.comfort===2?'Vestă subțire, fără căptușeală':layers[i])],['shoes',choose('shoes',s.comfort===1&&i!==0?'Botine plate, în maro închis':footwear[i])]];
+ if(anchor?.type==='accessory')items.push(['accessory',anchor.name]);
+ return {title:a.names[i],items,colors:a.colors[i],tip:a.detail};
+}
+function sportFit(s){
+ const i=s.variant,a=styles[6],anchor=s.anchor;
+ if(i>=3){
+  const dress=i===3;
+  let items=dress
+   ?[['dress','Rochie midi prună, cu talie conturată'],['shoes','Adidași crem, cu talpă joasă'],['accessory','Geantă mică neagră']]
+   :[['layer','Jachetă sport petrol, purtată deschisă'],['top','Maiou din bumbac gri deschis'],['bottom','Blugi drepți alb os'],['shoes','Adidași gri-ardezie din piele întoarsă'],['accessory','Ceas simplu']];
+  if(anchor?.type==='dress'&&!dress)items=items.filter(([k])=>k!=='top'&&k!=='bottom');
+  if(dress&&(anchor?.type==='top'||anchor?.type==='bottom')){
+   items.splice(0,1,['top','Bluză ivoire simplă'],['bottom','Fustă midi prună']);
+  }
+  if(anchor){
+   const n=items.findIndex(([k])=>k===anchor.type);
+   if(n<0)items.unshift([anchor.type,anchor.name]);else items[n]=[anchor.type,anchor.name];
+  }
+  return {title:dress?'Adidași crem, rochie prună':'Petrol și denim deschis',items,
+   colors:dress?['#543448','#26232a','#e3d6c1']:['#285459','#eee8dc','#646a72'],
+   tip:dress?'Adidașii sunt singurul detaliu sport. Rochia bine croită și geanta mică fac restul.':'Lasă jacheta deschisă: petrolul se vede mai bine lângă denimul deschis.'};
+ }
+ const top=['Tricou ivoire din bumbac','Tricou albastru stins','Tricou crem simplu'];
+ const bottom=['Pantaloni drepți verde-oliv','Pantaloni bleumarin, croi lejer','Pantaloni drepți gri-cărbune'];
+ const shoes=['Adidași crem, cu talpă joasă','Adidași albi cu talpă flexibilă','Adidași bej simpli'];
+ const bag=['Geantă mică maro coniac, în diagonală','Geantă mică din pânză bleumarin','Geantă mică din pânză nisipie'];
+ const choose=(k,x)=>anchor?.type===k?anchor.name:x;
+ const base=anchor?.type==='dress'?[['dress',anchor.name]]:[['top',choose('top',top[i])],['bottom',choose('bottom',bottom[i])]];
+ const items=[...base,['shoes',choose('shoes',shoes[i])],['accessory',choose('accessory',bag[i])]];
+ if(i===2||anchor?.type==='layer')items.push(['layer',choose('layer',s.comfort===2?'Cămașă subțire din in, purtată deschisă':'Hanorac foarte subțire pentru dimineți răcoroase')]);
+ return {title:a.names[i],items,colors:a.colors[i],tip:a.detail};
+}
+function retroFit(s){
+ const i=s.variant,a=styles[7],an=s.anchor;
+ const combos=[
+  [['top','Bluză ivoire cu buline bordo'],['bottom','Pantaloni largi maro-espresso, cu talie înaltă'],['shoes','Mocasini vișinii'],['accessory','Geantă structurată coniac']],
+  [['top','Tricou cu dungi fine crem și maro'],['bottom','Blugi indigo drepți, cu talie înaltă'],['shoes','Balerini maro închis'],['accessory','Curea simplă din piele']],
+  [['top','Bluză arămie din satin mat'],['bottom','Pantaloni negri largi, cu talie înaltă'],['shoes','Pantofi vișinii cu toc mic și stabil'],['accessory','Cercei mici aurii']]
+ ];
+ const tips=['Lasă bulinele mici să dea nota retro. Croiul larg și mocasinii păstrează ținuta actuală.','Blugii fără rupturi și dunga fină fac o ținută de zi, nu un costum de epocă.','Lasă bluza arămie în lumină. Pantofii vișinii aduc nuanța de vin fără să încarce ținuta.'];
+ let items=combos[i];
+ if(s.comfort===1&&i===2)items=items.map(([k,v])=>[k,k==='shoes'?'Balerini vișinii':v]);
+ if(s.comfort===2||an?.type==='layer')items.push(['layer','Cardigan scurt și subțire, purtat deschis']);
+ if(an?.type==='dress')items=[['dress',an.name],...items.filter(([k])=>k!=='top'&&k!=='bottom')];
+ else if(an)items=items.map(([k,v])=>[k,k===an.type?an.name:v]);
+ return {title:a.names[i],items,colors:a.colors[i],tip:tips[i]};
+}
+const rockLooks=[
+ {title:'Rock de zi',items:[['layer','Geacă scurtă de piele neagră'],['top','Tricou prună, din bumbac'],['bottom','Blugi drepți gri-cărbune'],['shoes','Botine Chelsea negre, fără toc'],['accessory','Cercei mici argintii']],colors:['#613d55','#373438','#19181b'],tip:'Lasă geaca deschisă: tricoul prună sparge negrul fără să domine ținuta.',alt:'Tara Noxis în geacă de piele, tricou prună, blugi cărbune și botine Chelsea.'},
+ {title:'Rock greu',items:[['layer','Vestă din denim negru, cu ținte argintii discrete'],['top','Bluză neagră cu mâneci lungi'],['bottom','Pantaloni cargo negri cu buzunare'],['shoes','Bocanci negri cu șiret și talpă groasă'],['accessory','Inel argintiu lat']],colors:['#28272a','#3e3a40','#1b191c'],tip:'Ținuta are deja greutate de la bocanci. Lasă metalul la umeri și la un singur inel.',alt:'Tara Noxis în vestă de denim cu ținte, pantaloni cargo negri și bocanci.'},
+ {title:'Rock de seară',items:[['layer','Sacou lung din catifea prună'],['top','Top negru cu bretele'],['bottom','Fustă midi neagră, fluidă'],['shoes','Botine negre cu toc mic și cataramă argintie'],['accessory','Un cercel asimetric argintiu']],colors:['#55344e','#211d22','#332b34'],tip:'Catifeaua prinde lumina; fusta se mișcă odată cu tine. Nu mai trebuie mult metal.',alt:'Tara Noxis în sacou din catifea prună, fustă neagră fluidă și botine cu catarame.'}
+, {title:'Biker NOXIS',items:[['layer','Geacă moto scurtă, din piele neagră cu patină'],['top','Top bordo închis, din bumbac'],['bottom','Blugi negri drepți'],['shoes','Cizme moto negre, cu catarame argintii'],['signature','Bandană neagră cu sigiliul NOXIS'],['signature','Lanț argintiu la gât și lanț dublu prins de blugi']],colors:['#532737','#282729','#1c191a'],tip:'Pielea mată, cataramele și lanțurile dau aerul moto. Bandana cu sigiliu rămâne accentul NOXIS.',alt:'Tara Noxis lângă o motocicletă, cu geacă de piele, cizme moto, lanțuri argintii și bandană cu sigiliul NOXIS.'}
+, {title:'NOXIS · De la scenă în stradă',items:[['layer','Mantou biker negru, asimetric, cu broderie bronz și căptușeală bordo'],['top','Top bordo închis'],['bottom','Pantaloni drepți din piele neagră mată'],['shoes','Cizme negre cu mai multe catarame'],['signature','Bandană neagră cu sigiliul NOXIS'],['signature','Lanțuri suprapuse și medalion-fluture'],['signature','Lanț dublu la șold și manșetă de piele cu ținte']],colors:['#532737','#282729','#875e34'],tip:'Mantoul care se mișcă dă nota de Kabarett. Pielea cu patină și metalul mat îl aduc din nou în stradă.',alt:'Tara Noxis în mantou biker asimetric și pantaloni de piele neagră, cu bandană cu sigiliu, medalion-fluture și cizme cu catarame.'}
+, {title:'Viața nu e un refren',items:[['layer','Geacă moto neagră de piele, cu patină arămie'],['top','Top negru cu cusături fine bronz'],['bottom','Pantaloni drepți din piele neagră'],['shoes','Cizme negre cu catarame mate'],['signature','Medalion rotund cu fluture și cercei argintii'],['signature','Trei curele de piele suprapuse, una în diagonală']],colors:['#30282a','#252322','#844d2e'],tip:'Pielea cu patină și medalionul-fluture sunt detaliile din copertă. Lasă metalul să iasă în evidență pe topul negru.',alt:'Tara Noxis lângă o ușă de lemn, în piele neagră cu patină, trei curele și medalion cu fluture.'}
+, {title:'Abonament la existență',items:[['layer','Geacă biker neagră, cu mânecile ridicate'],['top','Tricou negru cu inimă și puls în roșu arămiu'],['bottom','Pantaloni de piele negri și curele suprapuse'],['shoes','Bocanci negri cu șiret'],['signature','Lanțuri suprapuse la gât și manșete de piele cu ținte']],colors:['#37282b','#262429','#a75138'],tip:'Inima imprimată înlocuiește lumina din copertă. Lanțurile și manșetele duc energia de scenă în ținută.',alt:'Tara Noxis în geacă biker, tricou cu inimă imprimată, lanțuri și manșete cu ținte.'}
+];
+function rockFit(s){
+ const look=rockLooks[s.variant],a=s.anchor;
+ const index=look.items.findIndex(([k])=>k===a?.type);
+ let items=look.items.map(([k,v],i)=>[k,i===index?a.name:v]);
+ if(s.comfort===1&&s.variant===2&&a?.type!=='shoes')items=items.map(([k,v])=>[k,k==='shoes'?'Botine plate, cu cataramă argintie':v]);
+ if(a?.type==='dress')items=[['dress',a.name],...items.filter(([k])=>k!=='top'&&k!=='bottom')];
+ if(a?.type==='accessory'&&index<0)items.push(['accessory',a.name]);
+ return {...look,items};
+}
+const winterLooks=[
+ {title:'Verde-pădure și lână',items:[['layer','Palton lung din lână, verde-pădure'],['top','Pulover crem reiat, cu guler înalt'],['bottom','Pantaloni drepți de lână, grafit'],['shoes','Ghete negre de iarnă, cu talpă profilată'],['accessory','Fular vișiniu']],colors:['#344637','#e7dac2','#41343e'],tip:'Verdele și cremul se văd bine pe lumină rece; fularul vișiniu adaugă culoare lângă față.',alt:'Tara Noxis în palton verde-pădure, pulover crem și fular vișiniu, pe o stradă cu zăpadă.'},
+ {title:'Camel și bordo',items:[['layer','Palton camel de lână, până la genunchi'],['top','Pulover fin bordo, cu guler înalt'],['bottom','Blugi drepți indigo'],['shoes','Ghete joase de iarnă, maro închis'],['accessory','Mănuși din piele maro']],colors:['#bc9269','#61323e','#313447'],tip:'Păstrează puloverul aproape de corp ca să intre ușor sub palton. Pentru mai mult frig, adaugă un strat termic fin.',alt:'Tara Noxis în palton camel și pulover bordo, cu blugi indigo și ghete maro.'},
+ {title:'Prună pentru zăpadă',items:[['layer','Palton matlasat prună închisă'],['top','Bluză termică antracit, cu guler înalt'],['bottom','Pantaloni căptușiți, gri-cărbune'],['shoes','Bocanci de zăpadă căptușiți, cu șiret și talpă profilată'],['accessory','Căciulă tricotată antracit']],colors:['#533746','#3e3d42','#202025'],tip:'Pe o stradă cu zăpadă, alege ghete impermeabile cu talpă profilată; păstrează culoarea pe palton.',alt:'Tara Noxis în palton matlasat prună și bocanci de zăpadă negri.'}
+];
+function winterFit(s){
+ const look=winterLooks[s.variant],a=s.anchor;
+ let items=look.items.map(([k,v])=>[k,a?.type===k?a.name:v]);
+ if(a?.type==='dress')items=[['dress',a.name],...items.filter(([k])=>k!=='top'&&k!=='bottom')];
+ return {...look,items};
+}
+function baseFit(s){if(s.occasion===4)return workFit(s);if(s.style===2)return rockFit(s);if(s.style===5)return boemFit(s);if(s.style===6)return sportFit(s);if(s.style===7)return retroFit(s);if(s.style===8)return winterFit(s);const a=styles[s.style],v=venues[s.occasion],i=s.variant;let bottom=v.bottom[i], shoes=v.shoes[i],top=a.tops[i],layer=a.layers[i];
+ if(s.comfort===0&&s.occasion===1)bottom=['Pantaloni lejeri cu pense','Pantaloni drepți cu elastan','Pantaloni din stofă cu talie elastică'][i];
+ if(s.comfort===1)shoes=[['Tenis cu talpă plată','Pantofi joși','Sandale plate'],['Mocasini plați','Derby cu talpă ușoară','Balerini'],['Botine plate','Pantofi plați cu vârf migdalat','Balerini metalizați'],['Pantofi eleganți plați','Balerini eleganți','Sandale plate cu barete']][s.occasion][i];
+ if(s.comfort===2)layer=['Cămașă deschisă din in','Cardigan foarte subțire','Vestă ușoară, fără căptușeală'][i];
+ if(s.style===4&&s.occasion===0){bottom=['Blugi drepți indigo','Pantaloni antracit cu pense','Pantaloni drepți antracit'][i];shoes=['Botine joase negre','Mocasini negri','Adidași simpli'][i];}
+ const items=[['top',top],['bottom',bottom],['shoes',shoes],['layer','Opțional: '+layer.toLocaleLowerCase('ro')]];
+ if(s.anchor?.type==='dress')items.splice(0,2,['dress',s.anchor.name]);
+ else if(s.anchor?.type==='accessory')items.push(['accessory',s.anchor.name]);
+ else if(s.anchor){const ix=items.findIndex(v=>v[0]===s.anchor.type);if(ix>=0)items[ix][1]=s.anchor.name}
+ const tip=s.anchor?'Ia piesa ta ca punct de plecare. '+a.detail:a.detail;
+ return{title:a.names[i],items,colors:a.colors[i],tip}}
+ 
+function fit(s){
+ const result=baseFit(s);
+ const usesOwnPiece=s.occasion!==4&&s.anchor&&result.items.some(([kind,name])=>kind===s.anchor.type&&name===s.anchor.name);
+ if(!usesOwnPiece)return result;
+ return {...result,title:s.anchor.name+' · varianta '+(s.variant+1),ownTitle:true};
+}
+
+function persist(){try{localStorage.setItem(key,JSON.stringify(saved));storage=true}catch{storage=false}}
+function photoFor(s){
+ const fixed={0:['','elegant-soft','elegant-contrast'],1:['','relaxed-texture','relaxed-sunday'],6:['','sport-cool','sport-layer']}[s.style]?.[s.variant];
+ if(fixed)return {key:fixed,alt:styles[s.style].names[s.variant],position:'center'};
+
+ return {key:s.style===4?['day-coffee','day-stripes','day-cream'][s.variant]:s.style===3&&s.variant>0?['','art-motion','art-detail'][s.variant]:s.style===8?'winter-'+s.variant:s.style===2?'rock-'+s.variant:s.style===7?['retro','retro-denim','retro-evening'][s.variant]:s.style===5?['boem','boem-2','boem-3'][s.variant]:s.style===6?(s.variant===3?'sport-dress':s.variant===4?'sport-petrol':'sport'):'classic',alt:s.style===4?["Tara în top negru cu capse, jachetă scurtă antracit și blugi indigo", "Tara în cămașă cu dungi alb-albastre, pantaloni antracit cu pense și mocasini negri", "Tara în pulover crem, pantaloni drepți antracit și adidași simpli"][s.variant]:s.style===3&&s.variant>0?["Tara în bluză teracotă, cardigan texturat și blugi drepți", "Tara în bluză mov cu mâneci ample, vestă brodată și pantaloni de in"][s.variant-1]:s.style===5?["Tara Noxis în rochie crem cu frunze verzi, vestă maro-cărămizie și sandale coniac", "Tara Noxis în rochie teracotă cu imprimeu, cardigan scurt nisipiu și botine bordo", "Tara Noxis în rochie fluidă albastru-petrol, vestă tricotată antracit și botine maro joase"][s.variant]:s.style===8?winterLooks[s.variant].alt:s.style===2?rockLooks[s.variant].alt:s.style===6&&s.variant===3?'Tara Noxis în rochie midi prună și adidași crem':s.style===6&&s.variant===4?'Tara Noxis în jachetă petrol, blugi deschiși și adidași gri':s.style===7&&s.variant===1?'Tara Noxis în tricou cu dungi fine, blugi indigo și balerini maro':s.style===7&&s.variant===2?'Tara Noxis în bluză arămie, pantaloni negri largi și pantofi vișinii':frames[s.style][1],position:frames[s.style][0]};
+}
+function drawVariants(){
+ const picker=$('variantPicker'), list=$('variantChoices');
+ picker.hidden=!hasResult || mode!=='explore';
+ if(picker.hidden)return;
+ const count=variantCount(state);
+ if(list.children.length!==count){
+   list.replaceChildren(...Array.from({length:count},(_,i)=>{
+     const btn=document.createElement('button');btn.type='button';btn.textContent=String(i+1);
+     btn.setAttribute('aria-label','Ținuta '+(i+1));
+     btn.onclick=()=>{state.variant=i;$('feedback').textContent='';draw()};
+     return btn;
+   }));
+ }
+ Array.from(list.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===state.variant)));
+}
+function draw(){
+ drawVariants();
+ const it=fit(state);$('outfitName').textContent=it.title;
+ $('pieces').replaceChildren(...it.items.map(([kind,name])=>{const li=document.createElement('li');li.textContent=name;if(state.anchor?.type===kind&&name.startsWith(state.anchor.name)){const tag=document.createElement('span');tag.className='mine';tag.textContent='✦ a ta';li.append(tag)}return li}));
+ const suggested=advice(state);
+ $('styleLabel').textContent=state.occasion===4?'STIL PROPUS · Practic, pentru muncă':mode==='today'?'STIL PROPUS · '+(suggested.style===state.style?suggested.label:groups[1][2][state.style]):'STIL ALES · '+groups[1][2][state.style];
+ $('styleReason').hidden=mode!=='today';
+ $('styleReason').textContent=suggested.why;
+ $('tip').textContent=it.tip;$('palette').replaceChildren(...it.colors.map((c,i)=>{const a=document.createElement('span');a.className='tone';a.style.background=c;a.title=['Partea de sus','Partea de jos','Încălțăminte'][i];return a}));
+ const frame=frames[state.style];
+ const showPhoto=mode==='explore'&&state.occasion!==4;
+ $('editorial').hidden=!showPhoto;$('photoNote').hidden=!showPhoto;
+ const photo=photoFor(state);$('board').dataset.style=photo.key;$('board').style.backgroundPosition=frame[0];$('board').setAttribute('aria-label',photo.alt);
+ $('photoCaption').textContent='NOXIS ATELIER / TARA NOXIS';
+ $('another').textContent=state.occasion===4?'Alt mediu de lucru ↻':'Altă variantă ↻';
+ $('photoNote').textContent='Imagine de inspirație pentru stil. Piesele exacte sunt sugerate mai jos.';
+ $('lookmark').textContent='PROPUNERE 0'+(state.variant+1)+' / '+groups[1][2][state.style]+' / '+groups[0][2][state.occasion];
+ const exists=saved.some(x=>identity(x)===identity(state));$('save').textContent=exists?'✓ Ținută salvată':'♡ Salvează ținuta';$('save').disabled=exists;$('announce').textContent='Sugestie: '+it.title+', '+groups[0][2][state.occasion];
+}
+function drawSaved(){
+ $('savedLabel').textContent='Ținutele mele ('+saved.length+')'; const wrap=$('savedList');wrap.replaceChildren();
+ if(!saved.length){wrap.textContent='Nicio ținută salvată încă.';return}
+ const list=document.createElement('ul');for(const s of saved){const li=document.createElement('li'),open=document.createElement('button'),remove=document.createElement('button');
+ open.type=remove.type='button';const result=fit(s);open.textContent=result.title+' · '+(!result.ownTitle&&s.anchor?.name?s.anchor.name:groups[0][2][s.occasion]);open.onclick=()=>{state={...s};for(const [k] of groups)$('filters').elements[k].value=String(state[k]);syncWardrobe();mode='explore';hasResult=true;renderMode();$('outfitName').scrollIntoView({block:'center'});};
+ remove.dataset.remove='';remove.textContent='Șterge';remove.setAttribute('aria-label','Șterge '+open.textContent);remove.onclick=()=>{saved=saved.filter(x=>identity(x)!==identity(s));persist();drawSaved();draw()};li.append(open,remove);list.append(li)}wrap.append(list);
+}
+for(const [key,label,opts] of [groups[1],groups[0],groups[2]]){const fs=document.createElement('fieldset'),lg=document.createElement('legend'),row=document.createElement('div');lg.textContent=label;row.className='choices';opts.forEach((value,i)=>{const l=document.createElement('label'),inp=document.createElement('input'),s=document.createElement('span');l.className='choice';inp.type='radio';inp.name=key;inp.value=i;inp.checked=i===state[key];s.textContent=value;l.append(inp,s);row.append(l)});fs.dataset.question=key;fs.append(lg,row);$('filters').append(fs)}
+$('filters').querySelector('[data-question="style"]').after($('variantPicker'));
+$('filters').addEventListener('change',e=>{state[e.target.name]=Number(e.target.value);state.variant=0;$('feedback').textContent='';refreshOutfit()});
+$('another').onclick=()=>{state.variant=(state.variant+1)%variantCount(state);$('feedback').textContent='';draw()};
+$('save').onclick=()=>{if(saved.length>=60){$('feedback').textContent='Ai 60 de ținute salvate. Șterge una ca să adaugi alta.';return}saved.unshift({...state});persist();drawSaved();draw();$('feedback').textContent=storage?'Salvată în Ținutele mele.':'Salvată pentru sesiunea aceasta; browserul nu permite păstrarea după închidere.'};
+$('wear').onchange=()=>{
+ const v=$('wear').value;
+ if(v==='favorite')return;
+ state.anchor=v===''?null:wardrobe[Number(v)]||null;state.variant=0;syncWardrobe();refreshOutfit();
+ $('closetStatus').textContent=state.anchor?'Combinația pornește de la '+state.anchor.name+'.':'Combinație fără piesă proprie.';
+};
+$('addItem').onsubmit=event=>{
+ event.preventDefault();
+ const name=$('itemName').value.trim(), type=$('itemType').value;
+ if(!validItem({name,type})){ $('closetStatus').textContent='Scrie numele piesei.';return }
+ let item=wardrobe.find(x=>sameItem(x,{name,type}));
+ if(!item){if(wardrobe.length>=40){$('closetStatus').textContent='Dulapul are 40 de piese. Scoate una ca să adaugi alta.';return}item={name,type};wardrobe.push(item);saveWardrobe()}
+ state.anchor=item;state.variant=0;$('itemName').value='';syncWardrobe();refreshOutfit();
+ $('closetStatus').textContent=wardrobeStorage?'Piesa e în dulap și în ținută.':'Piesa e disponibilă în această sesiune.';
+};
+$('removeItem').onclick=()=>{
+ const i=wardrobe.findIndex(v=>sameItem(v,state.anchor));if(i<0)return;
+ wardrobe.splice(i,1);state.anchor=null;state.variant=0;saveWardrobe();syncWardrobe();refreshOutfit();
+ $('closetStatus').textContent='Scoasă din dulap. Ținutele deja salvate nu se schimbă.';
+};
+function advice(s){
+ if(s.occasion===4)return {style:4,label:'Practic, pentru muncă',why:'Pentru o tură activă, contează să te poți mișca ușor. Alege varianta care seamănă cu locul tău de muncă.'};
+
+ const name=(s.anchor?.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const rock=/capse|tinte|piele|bocanci/.test(name);
+ const graphic=/imprimeu|broderie|teracota|asimetric/.test(name);
+ const defaults=[
+  {style:4,label:'Casual aranjat',why:'Pentru o ieșire de zi, jacheta scurtă și blugii drepți arată îngrijit fără să fie formali.'},
+  {style:0,label:'Elegant de birou',why:'Pentru birou, liniile simple și piesele ușor structurate dau un aer îngrijit fără să ceară o ținută rigidă.'},
+  {style:2,label:'Rock discret',why:'Pentru seară, texturile închise și un singur detaliu metalic dau contrast fără multe accesorii.'},
+  {style:0,label:'Elegant de eveniment',why:'Pentru un eveniment, croiul curat și un accent de textură păstrează ținuta elegantă.'}
+ ];
+ if(s.occasion===0&&rock){
+  if(s.anchor?.type==='top')return {style:4,label:'Casual cu accent rock',why:'Blugii drepți și botinele păstrează ținuta de zi. Jacheta deschisă lasă detaliile topului la vedere.'};
+  return {style:4,label:'Casual cu accent rock',why:'Piesa ta dă nota rock. Restul rămâne simplu, cu denim închis și linii curate.'};
+ }
+ if(graphic&&s.occasion!==1)return {style:3,label:'Artistic, cu un accent',why:'Piesa ta aduce deja textura sau culoarea. Păstreaz-o ca punct de plecare și lasă restul mai simplu.'};
+ if(s.anchor?.type==='dress')return {...defaults[s.occasion],why:defaults[s.occasion].why+' Păstrăm rochia ta și adăugăm doar încălțămintea și un strat dacă ai nevoie.'};
+ return defaults[s.occasion];
+}
+function refreshOutfit(){
+ if(mode==='today'&&hasResult){state.style=advice(state).style;$('filters').elements.style.value=String(state.style);}
+ draw();
+}
+function renderMode(){
+ const direct=mode==='today';
+ $('modeToday').setAttribute('aria-pressed',String(direct));
+ $('modeExplore').setAttribute('aria-pressed',String(!direct));
+ $('stepmark').textContent=direct?'RECOMANDAREA ATELIERULUI':'ALEGE ȘI COMPARĂ';
+ $('stepTitle').textContent=direct?'Unde mergi?':'Ce stil vrei să probezi?';
+ $('filters').querySelectorAll('fieldset').forEach(e=>e.hidden=direct&&e.dataset.question!=='occasion');
+ $('stepNav').hidden=!direct;
+ for(const id of ['resultTools','resultCopy','catalog'])$(id).hidden=!hasResult;
+ $('studio').classList.toggle('is-result',hasResult);
+ $('studio').classList.toggle('without-photo',direct);
+ $('look').hidden=!hasResult;
+ draw();
+}
+$('modeToday').onclick=()=>{mode='today';hasResult=false;state.variant=0;renderMode()};
+$('modeExplore').onclick=()=>{mode='explore';hasResult=true;state.variant=0;renderMode()};
+$('recommend').onclick=()=>{hasResult=true;state.variant=0;refreshOutfit();renderMode();const h=$('outfitName');h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});};
+$('filters').onsubmit=e=>e.preventDefault();
+const productKey='noxis-style-product-links-v1';
+let links=[];
+function secureLink(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}}
+try{const savedLinks=JSON.parse(localStorage.getItem(productKey)||'[]');if(Array.isArray(savedLinks))links=savedLinks.filter(x=>x&&typeof x.name==='string'&&x.name.length<=70&&typeof x.url==='string'&&secureLink(x.url)).slice(0,40)}catch{}
+function saveLinks(){try{localStorage.setItem(productKey,JSON.stringify(links));return true}catch{return false}}
+function drawLinks(){
+ const list=$('productList');list.replaceChildren();
+ links.forEach((v,i)=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('button');
+ a.textContent=v.name+' ↗';a.href=secureLink(v.url);a.target='_blank';a.rel='noopener noreferrer';
+ b.textContent='Șterge';b.type='button';b.setAttribute('aria-label','Șterge '+v.name);
+ b.onclick=()=>{links.splice(i,1);const written=saveLinks();drawLinks();$('productStatus').textContent=written?'Link șters.':'Link șters în această sesiune.'};
+ li.append(a,b);list.append(li)});
+}
+$('productForm').onsubmit=e=>{
+ e.preventDefault();const url=secureLink($('productUrl').value.trim()),name=$('productName').value.trim();
+ if(!name||!url){$('productStatus').textContent='Scrie un nume și lipește un link de produs care începe cu https://.';return;}
+ if(links.some(x=>x.url===url)){$('productStatus').textContent='Linkul este deja în listă.';return;}
+ if(links.length>=40){$('productStatus').textContent='Ai 40 de linkuri. Șterge unul ca să poți adăuga altul.';return;}
+ links.push({name,url});const written=saveLinks();drawLinks();e.currentTarget.reset();
+ $('productStatus').textContent=written?'Link salvat în browser.':'Link salvat doar pentru această sesiune.';
+};
+const examples=[
+ {title:'Casual cu accent rock',occ:'La cafea',pieces:['Jachetă scurtă antracit','Blugi drepți indigo','Botine negre joase'],why:'Jacheta deschisă lasă capsele la vedere, iar blugii țin combinația relaxată.'},
+ {title:'Aranjat, fără rigiditate',occ:'La birou',pieces:['Sacou antracit purtat deschis','Pantaloni gri cu pense','Mocasini negri plați'],why:'Pensele și sacoul dau ținutei o linie clară, fără să ascundă detaliul topului.'},
+ {title:'Seara, în măsliniu și negru',occ:'Seara',pieces:['Pulover subțire, măsliniu, purtat deschis','Fustă neagră lungă, cu buzunare cu capse','Botine negre joase'],why:'Puloverul deschis lasă bluza la vedere. Capsele de la buzunare reiau detaliul bluzei.'}
+];
+const workExamples=[
+ {name:'Atelier / producție',pieces:['Tricou gri-ardezie cu mâneci așezate','Pantaloni de lucru antracit','Încălțăminte conform regulilor atelierului'],why:'Un croi apropiat de corp sus, cu loc de mișcare la genunchi.'},
+ {name:'Depozit / logistică',pieces:['Bluză măslinie ușoară','Pantaloni de lucru cu croi drept','Încălțăminte conform regulilor depozitului'],why:'Alege straturi ușoare și un croi în care te poți apleca lejer.'},
+ {name:'Magazin / servicii',pieces:['Bluză din tricot fin, prună închisă','Pantaloni drepți, antracit','Pantofi plați, dacă sunt permiși'],why:'Pruna aduce culoare, iar croiul drept rămâne comod pentru o tură în picioare.'}
+];
+
+const words={"nav": "Pe această pagină", "cat": "Catalogul de ținute", "intro": "Răsfoiește stilurile. Fiecare ținută are fotografie și lista pieselor care o compun.", "rock": "Rock", "sport": "Sport cu stil", "one": "O piesă, trei ținute", "guide": "Ghid de stil", "palette": "Schimbă culoarea puloverului", "names": ["Măsliniu", "Crem", "Vișiniu"], "layers": ["Pulover ușor măsliniu, purtat deschis", "Pulover ușor crem, purtat deschis", "Pulover ușor vișiniu, purtat deschis"], "titles": ["Seară în măsliniu și negru", "Seară în crem și negru", "Seară în vișiniu și negru"], "at": "Ținuta în"};
+const styleAnchors=['elegant','relaxed','rock','artistic','everyday','urban-bohemian','sport','modern-retro','winter'];
+const listItems=items=>{const ul=document.createElement('ul');for(const name of items){const li=document.createElement('li');li.textContent=name;ul.append(li)}return ul};
+function drawScrollCatalog(){
+ const host=$('gallerySections');
+ for(const [style,label] of groups[1][2].entries()){
+  const section=document.createElement('section'),h=document.createElement('h3'),grid=document.createElement('div');
+  section.id='style-'+styleAnchors[style];h.textContent=label;grid.className='gallery-grid';section.append(h,grid);
+  for(let variant=0;variant<variantCount({style,occasion:0});variant++){
+   const look={occasion:0,style,variant,comfort:0,anchor:null},result=fit(look),photo=photoFor(look);
+   const card=document.createElement('article');card.className='gallery-card';
+   const shot=document.createElement('div');shot.className='editorial-photo catalog-shot';shot.dataset.style=photo.key;shot.style.backgroundPosition=photo.position;
+   shot.setAttribute('role','img');shot.setAttribute('aria-label',result.title+': '+result.items.slice(0,3).map(([,name])=>name).join(', ')+'.');
+   const title=document.createElement('h4'),tip=document.createElement('p');
+   title.textContent=result.title;tip.className='look-note';tip.textContent=result.tip;
+   card.append(shot,title,listItems(result.items.map(([,name])=>name)),tip);grid.append(card);
+  }
+  host.append(section);
+ }
+}
+function drawScrollExamples(){
+ const target=$('one-piece-grid');
+ for(const [i,item] of examples.entries()){
+  const card=document.createElement('article');card.className='example-look';
+  const art=document.createElement('div');art.className='example-art';art.dataset.look=String(i);art.setAttribute('role','img');
+  const h=document.createElement('h3'),note=document.createElement('small');note.textContent=item.why;
+  const details=document.createElement('div');details.append(h,note);
+  card.append(art);let swatches;
+  const colors=['olive','cream','wine'],chips=['#7b8050','#eadcc1','#672f47'];
+  function choose(n){
+   const pieces=i===2?[words.layers[n],...item.pieces.slice(1)]:item.pieces;
+   h.textContent=i===2?words.titles[n]:item.occ+' · '+item.title;
+   art.setAttribute('aria-label',(i===2?words.at+' '+words.names[n]:item.occ)+': '+pieces.join(', ')+'.');
+   details.querySelector('ul')?.remove();note.before(listItems(pieces));
+   if(i===2){art.dataset.knit=colors[n];swatches?.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)))}
+  }
+  if(i===2){
+   swatches=document.createElement('fieldset');swatches.className='swatches';
+   const legend=document.createElement('legend');legend.textContent=words.palette;swatches.append(legend);
+   for(const [n,label] of words.names.entries()){
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);b.title=label;
+    const chip=document.createElement('span');chip.style.backgroundColor=chips[n];chip.setAttribute('aria-hidden','true');b.append(chip);
+    const preload=()=>{if(n>0){const img=new Image();img.src='media/evening-'+colors[n]+'.webp'}};
+    b.addEventListener('pointerenter',preload,{once:true});b.addEventListener('focus',preload,{once:true});b.onclick=()=>choose(n);swatches.append(b);
+   }
+   card.append(swatches);
+  }
+  card.append(details);choose(0);target.append(card);
+ }
+ for(const [i,item] of workExamples.entries()){
+  const card=document.createElement('article');card.className='example-look';
+  const art=document.createElement('div');art.className='example-art work-art';art.dataset.work=String(i);art.setAttribute('role','img');art.setAttribute('aria-label',item.name+': '+item.pieces.join(', ')+'.');
+  const h=document.createElement('h3'),details=document.createElement('div'),why=document.createElement('small');h.textContent=item.name;why.textContent=item.why;
+  details.append(h,listItems(item.pieces),why);card.append(art,details);$('work-grid').append(card);
+ }
+}
+drawScrollCatalog();drawScrollExamples();
+const entryOptions=new URLSearchParams(location.search);
+if(entryOptions.get('view')==='explore'){
+ mode='explore';hasResult=true;
+ const entryStyle={elegant:0,bohemian:5}[entryOptions.get('style')];
+ if(Number.isInteger(entryStyle)){state.style=entryStyle;$('filters').elements.style.value=String(entryStyle)}
+}
+syncWardrobe();drawSaved();drawLinks();renderMode();
+if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())}
+</script></body></html>
