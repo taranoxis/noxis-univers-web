@@ -144,67 +144,67 @@ const songs = [
     "id": "am:track-01",
     "title": "Dim Light, Empty Glass",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/01/audio.mp3"
+    "src": "../blues-bar/assets/music/06/audio.mp3"
   },
   {
     "id": "am:track-02",
     "title": "Leave",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/02/audio.mp3"
+    "src": "../blues-bar/assets/music/08/audio.mp3"
   },
   {
     "id": "am:track-03",
     "title": "Chains of the Soul",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/03/audio.mp3"
+    "src": "../blues-bar/assets/music/05/audio.mp3"
   },
   {
     "id": "am:track-04",
     "title": "After Midnight",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/04/audio.mp3"
+    "src": "../blues-bar/assets/music/02/audio.mp3"
   },
   {
     "id": "am:track-05",
     "title": "Black Days, White Nights",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/05/audio.mp3"
+    "src": "../blues-bar/assets/music/03/audio.mp3"
   },
   {
     "id": "am:track-06",
     "title": "Stone of the Tides",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/06/audio.mp3"
+    "src": "../blues-bar/assets/music/10/audio.mp3"
   },
   {
     "id": "am:track-07",
     "title": "By the Shore of My Thought",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/07/audio.mp3"
+    "src": "../blues-bar/assets/music/04/audio.mp3"
   },
   {
     "id": "am:track-08",
     "title": "Identity Unlearned",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/08/audio.mp3"
+    "src": "../blues-bar/assets/music/07/audio.mp3"
   },
   {
     "id": "am:track-09",
     "title": "Where the Violins Cry",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/09/audio.mp3"
+    "src": "../blues-bar/assets/music/11/audio.mp3"
   },
   {
     "id": "am:track-10",
     "title": "MUTE",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/10/audio.mp3"
+    "src": "../blues-bar/assets/music/09/audio.mp3"
   },
   {
     "id": "am:track-11",
     "title": "A FLOWER WITHOUT A NAME",
     "album": "After Midnight",
-    "src": "../blues-bar/assets/music/11/audio.mp3"
+    "src": "../blues-bar/assets/music/01/audio.mp3"
   },
   {
     "id": "tn:tara-noxis",
