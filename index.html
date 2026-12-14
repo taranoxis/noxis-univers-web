@@ -2397,6 +2397,18 @@ button.discover-project:hover,button.discover-project:focus-visible{
 <link rel="stylesheet" href="ai-friends/chat.css">
 <style>.scene .wild-wels-west-hotspot{left:81%;top:73%;width:9%;height:17%;border-radius:48% 48% 12% 12%;z-index:25}.scene .wild-wels-west-hotspot:focus-visible{outline:2px solid #F0C76D;outline-offset:3px}@media(max-aspect-ratio:4/5){.scene .wild-wels-west-hotspot{position:fixed;left:auto;right:12px;top:auto;bottom:12px;width:auto;height:auto;padding:10px 12px;border:1px solid #73D9DE;border-radius:20px;background:#071522!important;color:#F4FBFC}.scene .wild-wels-west-hotspot:after{content:"WILD WELS WEST";font-size:11px}}</style>
 <link rel="stylesheet" href="assets/noxis-guestbook.css?v=2">
+<style>
+.noxis-hero-pending #scene .noxis-atelier-entry{visibility:hidden}
+.scene .noxis-atelier-entry{
+  left:35.4%!important;top:39.08%!important;width:11%!important;height:4.45%!important;
+  display:flex;align-items:center;justify-content:center;gap:.32em;box-sizing:border-box;
+  background:#071018!important;color:#f5e8ce;text-decoration:none;
+  border:1px solid #d9b56d;border-radius:999px;box-shadow:0 0 7px #d9b56d54;
+  white-space:nowrap;font:400 clamp(.6rem,1.03vw,1rem) Georgia,serif;z-index:23;
+}
+.scene .noxis-atelier-entry span{color:#73d9de}
+.scene .noxis-atelier-entry:focus-visible{outline:2px solid #73d9de;outline-offset:3px}
+</style>
 <link rel="stylesheet" href="assets/noxis-eq.css?v=1">
 <style>
 .scene .noxis-playlists-card{left:31.5%;top:55.4%;width:18.2%;height:21.4%;border-radius:16px}
@@ -2772,11 +2784,8 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
       aria-label="Get the App">
     </a>
 
-    <button
-      class="hotspot explore"
-      id="exploreButton"
-      aria-label="Explore Features">
-    </button>
+    <a class="hotspot explore noxis-atelier-entry" id="exploreButton"
+       href="https://noxis-atelier-preview.taranoxis-author.chatgpt.site"><span aria-hidden="true">✦</span>NOXIS Atelier</a>
 
     <button type="button"
       class="hotspot learn guestbook-entry"
@@ -3245,9 +3254,6 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 const scene =
   document.getElementById("scene");
 
-const exploreButton =
-  document.getElementById("exploreButton");
-
 const featuresButton =
   document.getElementById("featuresButton");
 
@@ -3293,11 +3299,6 @@ function toggleExplore(){
   scene.classList.toggle("exploring");
 
 }
-
-exploreButton.addEventListener(
-  "click",
-  toggleExplore
-);
 
 featuresButton.addEventListener(
   "click",
@@ -5438,7 +5439,7 @@ if (returnPortal) {
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
 <link rel="stylesheet" href="assets/noxis-mobile.css?v=1">
-<script src="assets/noxis-mobile-guestbook.js?v=6"></script>
+<script src="assets/noxis-mobile-guestbook.js?v=7"></script>
 <script defer src="assets/noxis-eq.js?v=1"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
