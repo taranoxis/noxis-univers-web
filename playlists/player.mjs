@@ -213,6 +213,12 @@ const songs = [
     "src": "../tara-noxis/assets/audio.mp3?v=968b20b5d581"
   },
   {
+    "id": "tn:backstage",
+    "title": "Backstage",
+    "album": "The Voice Behind the Universe",
+    "src": "../tara-noxis/assets/backstage.mp3?v=ed77c8f20fe0"
+  },
+  {
     "id": "vl:track-01",
     "title": "O INIMĂ REBELĂ",
     "album": "Vocea Libertății",

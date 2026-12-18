@@ -79,6 +79,13 @@ pre{
  white-space:pre-wrap;
  font:1rem/1.8 Georgia,serif;
 }
+ .player h2{
+ font-size:1.04rem;
+ font-weight:normal;
+ letter-spacing:.03em;
+ margin:.4rem 0 .45rem;
+}
+.player section + section{margin-top:1.25rem}
 </style>
 </head>
 <body>
@@ -88,13 +95,21 @@ pre{
  alt="Tara Noxis — The Voice Behind the Universe">
 
 <div class="player">
-<audio controls controlsList="nodownload"
+<section aria-labelledby="track-tara-noxis">
+<h2 id="track-tara-noxis">01 · Tara Noxis</h2>
+<audio aria-label="Tara Noxis" controls controlsList="nodownload"
  preload="metadata"
  src="assets/audio.mp3?v=968b20b5d581"></audio>
+<button id="showLyrics">Lyrics</button>
+</section>
+
+<section aria-labelledby="track-backstage">
+<h2 id="track-backstage">02 · Backstage</h2>
+<audio aria-label="Backstage" controls controlsList="nodownload" preload="none" src="assets/backstage.mp3?v=ed77c8f20fe0"></audio>
+</section>
 
 <nav>
 <a href="../index.html">← Back to Universe</a>
-<button id="showLyrics">Lyrics</button>
 </nav>
 </div>
 
@@ -105,6 +120,12 @@ pre{
 </dialog>
 
 <script>
+const players = document.querySelectorAll('.player audio');
+players.forEach(active => {
+ active.addEventListener('play', () => players.forEach(other => {
+  if (other !== active && !other.paused) other.pause();
+ }));
+});
 const dialog = document.getElementById('lyrics');
 document.getElementById('showLyrics').onclick = async () => {
  const target = document.getElementById('lyricsText');
