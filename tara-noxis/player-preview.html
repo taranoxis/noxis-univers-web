@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-track="tara-noxis">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Voice Behind the Universe · Player Preview</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6ead3;--dim:#bdb2a6;--accent:#edd09a;--room:rgba(70,98,184,.23);--second:rgba(73,40,100,.18)}
+:root[data-track="backstage"]{--room:rgba(178,93,39,.32);--second:rgba(100,58,40,.22);--accent:#f3be80}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--ink);font:1rem/1.45 system-ui,sans-serif;background:
+radial-gradient(ellipse at 18% 34%,var(--room),transparent 51%),
+radial-gradient(ellipse at 95% 88%,var(--second),transparent 49%),#080a13}
+main{width:min(100% - 2rem,63rem);margin-inline:auto;padding-block:clamp(1rem,6vh,3rem)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-block-end:clamp(.65rem,3vh,1.9rem)}
+header a{color:var(--dim);text-decoration:none;font-size:.81rem}
+header span,.kicker,.track-number,.list-title{font-size:.71rem;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(1.7rem,5vw,4.7rem)}
+.art{margin:0;display:grid;place-items:center;min-width:0}
+.art img{display:block;width:100%;height:min(64vh,440px);object-fit:contain;filter:drop-shadow(0 16px 27px rgba(0,0,0,.4))}
+.kicker{margin:0 0 .45rem}
+h1,h2,h3{font-weight:400;margin:0;font-family:Georgia,serif}
+h1{font-size:clamp(1.4rem,3.8vw,2.1rem);line-height:1.04}
+.track-number{margin:1.15rem 0 .1rem}
+h2{font-size:clamp(2rem,5vw,3.7rem);line-height:1.04}
+audio{display:block;width:100%;height:43px;margin-block:.72rem .18rem}
+.lyric-button,.close{cursor:pointer;background:transparent;color:var(--accent);border:0;font:inherit;min-height:42px;text-decoration:underline;text-underline-offset:.25em;padding:0 .25em}
+.lyric-button{padding-inline:0}
+.status{color:var(--dim);font-size:.84rem;margin:.13rem 0;min-height:0}
+.status:empty{display:none}
+.list-title{display:block;margin:1.05rem 0 .45rem}
+.tracks{padding:0;margin:0;list-style:none}
+.pick{width:100%;display:grid;grid-template-columns:2.1rem 1fr auto;align-items:center;gap:.45rem;background:none;color:var(--ink);border:0;border-bottom:1px solid rgba(237,208,154,.16);min-height:44px;text-align:left;cursor:pointer;font:inherit;padding:.45rem .3rem}
+.pick[aria-pressed="true"],.pick:hover{color:var(--accent);background:rgba(237,208,154,.055)}
+.pick .n,.pick .mark{font-size:.8rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.pick .mark{font-size:.72rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+dialog{width:min(100% - 2rem,33rem);max-height:85svh;padding:1.4rem clamp(1rem,4vw,2rem);background:#12141d;color:var(--ink);border:0;box-shadow:0 20px 60px #000b}
+dialog::backdrop{background:#05060bdc}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+h3{font-size:1.68rem}
+pre{font:1rem/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){
+ main{width:min(100% - 1.8rem,30rem);padding-block:.75rem 1rem}
+ header{margin-block-end:.6rem}
+ .stage{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .art img{height:clamp(125px,25svh,205px)}
+ .kicker{margin-bottom:.28rem}
+ .track-number{margin:.65rem 0 .1rem}
+ h2{font-size:clamp(1.9rem,8vw,2.7rem)}
+ audio{margin-block:.52rem .1rem}
+ .list-title{margin:.55rem 0 .2rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./">← Original album page</a><span>Player preview</span></header>
+<div class="stage">
+  <figure class="art"><img id="art" src="assets/cover.png" alt="The Voice Behind the Universe album artwork"></figure>
+  <div class="console">
+    <p class="kicker">Tara Noxis</p>
+    <h1>The Voice Behind the Universe</h1>
+    <p class="track-number" id="trackNumber">Track 01</p>
+    <h2 id="trackTitle">Tara Noxis</h2>
+    <audio id="audio" aria-label="Audio player: Tara Noxis" controls controlslist="nodownload" preload="metadata" src="assets/audio.mp3?v=968b20b5d581"></audio>
+    <button class="lyric-button" id="showLyrics" type="button" aria-label="Lyrics for Tara Noxis">Lyrics</button>
+    <p id="status" class="status" role="status"></p>
+    <span class="list-title" id="listTitle">Tracklist</span>
+    <ol class="tracks" aria-labelledby="listTitle">
+      <li><button class="pick" type="button" data-track="tara-noxis" aria-pressed="true"><span class="n">01</span><span>Tara Noxis</span><span class="mark" aria-hidden="true">Selected</span></button></li>
+      <li><button class="pick" type="button" data-track="backstage" aria-pressed="false"><span class="n">02</span><span>Backstage</span><span class="mark" aria-hidden="true"></span></button></li>
+    </ol>
+  </div>
+</div>
+<noscript><p>To play both tracks without JavaScript, open the <a href="./">original album page</a>.</p></noscript>
+</main>
+<dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
+  <div class="dialog-head"><h3 id="lyricsTitle">Lyrics</h3><button class="close" id="closeLyrics" type="button">Close</button></div>
+  <pre id="lyricsText"></pre>
+</dialog>
+<script>
+'use strict';
+const tracks = {
+  'tara-noxis': {
+    number: '01', title: 'Tara Noxis', art: 'assets/cover.png',
+    alt: 'The Voice Behind the Universe album artwork',
+    audio: 'assets/audio.mp3?v=968b20b5d581', lyrics: 'assets/lyrics.txt'
+  },
+  backstage: {
+    number: '02', title: 'Backstage', art: 'assets/backstage-cover.webp',
+    alt: 'Tara Noxis in a leather jacket under warm stage lights',
+    audio: 'assets/backstage.mp3?v=ed77c8f20fe0', lyrics: 'assets/backstage-lyrics.txt'
+  }
+};
+const el = id => document.getElementById(id);
+const audio = el('audio'), art = el('art'), status = el('status'), dialog = el('lyricsDialog');
+const choices = [...document.querySelectorAll('button[data-track]')];
+let current = 'tara-noxis', request = 0, lyricRequest = 0;
+async function selectTrack(id, play) {
+  if (!Object.hasOwn(tracks, id)) return;
+  const n = ++request;
+  const t = tracks[id];
+  status.textContent = '';
+  if (id !== current) {
+    current = id;
+    document.documentElement.dataset.track = id;
+    el('trackNumber').textContent = 'Track ' + t.number;
+    el('trackTitle').textContent = t.title;
+    art.src = t.art; art.alt = t.alt;
+    audio.src = t.audio;
+    audio.setAttribute('aria-label', 'Audio player: ' + t.title);
+    el('showLyrics').setAttribute('aria-label', 'Lyrics for ' + t.title);
+    for (const choice of choices) {
+      const active = choice.dataset.track === id;
+      choice.setAttribute('aria-pressed', String(active));
+      choice.querySelector('.mark').textContent = active ? 'Selected' : '';
+    }
+  }
+  if (play) {
+    try { await audio.play(); }
+    catch (e) {
+      if (n === request && e.name !== 'AbortError')
+        status.textContent = 'Playback did not start. Press Play on the player to try again.';
+    }
+  }
+}
+for (const choice of choices) choice.addEventListener('click', () => selectTrack(choice.dataset.track,true));
+el('showLyrics').addEventListener('click', async () => {
+  const kept = ++lyricRequest, t = tracks[current];
+  el('lyricsTitle').textContent = t.title + ' · Lyrics';
+  el('lyricsText').textContent = 'Loading lyrics…';
+  dialog.showModal();
+  try {
+    const response = await fetch(t.lyrics);
+    if (!response.ok) throw new Error('Lyrics unavailable');
+    const words = await response.text();
+    if (kept === lyricRequest && dialog.open) el('lyricsText').textContent = words;
+  } catch {
+    if (kept === lyricRequest && dialog.open) el('lyricsText').textContent = 'Lyrics are temporarily unavailable.';
+  }
+});
+el('closeLyrics').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => ++lyricRequest);
+if (location.hash === '#backstage') selectTrack('backstage',false);
+</script>
+</body>
+</html>
