@@ -208,14 +208,14 @@ const songs = [
   },
   {
     "id": "tn:tara-noxis",
-    "title": "Tara Noxis",
-    "album": "The Voice Behind the Universe",
+    "title": "Activation",
+    "album": "TARA NOXIS",
     "src": "../tara-noxis/assets/audio.mp3?v=968b20b5d581"
   },
   {
     "id": "tn:backstage",
     "title": "Backstage",
-    "album": "The Voice Behind the Universe",
+    "album": "TARA NOXIS",
     "src": "../tara-noxis/assets/backstage.mp3?v=ed77c8f20fe0"
   },
   {
