@@ -84,6 +84,18 @@ main{position:relative;z-index:1}
  .venue::after{background:linear-gradient(180deg,rgba(8,9,13,.16),rgba(8,9,13,.24) 23%,rgba(8,9,13,.83) 43%,#08090b 64%);}
  .art{height:clamp(82px,calc(100svh - 392px),170px)}
 }
+.playback{display:flex;align-items:center;margin-block:.72rem .18rem;gap:.45rem}
+.playback audio{min-width:0;margin:0}
+.clef-play{display:none;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:#27201c;color:var(--accent);cursor:pointer;padding:7px}
+.clef-play:hover{background:#473228;color:#ffe0aa}
+.clef-play svg{display:block;width:24px;height:30px}
+.clef-play .pause-sign,.clef-play[data-playing="true"] .clef-sign{display:none}
+.clef-play[data-playing="true"] .pause-sign{display:block}
+@supports selector(audio::-webkit-media-controls-play-button){
+ .playback.clef-ready .clef-play{display:grid}
+ .playback.clef-ready audio::-webkit-media-controls-play-button{display:none}
+}
+@media(max-width:650px){.playback{margin-block:.35rem 0}}
 </style>
 </head>
 <body>
@@ -97,7 +109,15 @@ main{position:relative;z-index:1}
     <h1>Tara Noxis</h1>
     <p class="track-number" id="trackNumber">Track 01</p>
     <h2 id="trackTitle">Activation</h2>
-    <audio id="audio" aria-label="Audio player: Activation" controls controlslist="nodownload" preload="metadata" src="assets/audio.mp3?v=968b20b5d581"></audio>
+    <div class="playback" id="playback">
+      <button class="clef-play" id="clefPlay" type="button" aria-label="Play Activation" title="Play Activation">
+        <svg viewBox="0 0 24 32" aria-hidden="true" focusable="false">
+          <path class="clef-sign" d="M10 24c-7-2-8-9-3-14 3-3 6-5 7-8 2 4 0 7-4 12-4 5-2 10 3 10 4 0 6-3 5-6-2-5-9-3-8 1 0 1 1 2 2 2m-2-9 5 14c2 5-4 7-6 3-1-2 2-3 3-1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pause-sign" d="M9 10v12m6-12v12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <audio id="audio" aria-label="Audio player: Activation" controls controlslist="nodownload" preload="metadata" src="assets/audio.mp3?v=968b20b5d581"></audio>
+    </div>
     <button class="lyric-button" id="showLyrics" type="button" aria-label="Lyrics for Activation">Lyrics</button>
     <p id="status" class="status" role="status"></p>
     <span class="list-title" id="listTitle">Tracklist</span>
@@ -127,6 +147,21 @@ const el = id => document.getElementById(id);
 const audio = el('audio'), status = el('status'), dialog = el('lyricsDialog');
 const choices = [...document.querySelectorAll('button[data-track]')];
 let current = 'tara-noxis', request = 0, lyricRequest = 0;
+const clefPlay = el('clefPlay');
+function syncPlayButton() {
+  const playing = !audio.paused && !audio.ended;
+  const label = (playing ? 'Pause ' : 'Play ') + tracks[current].title;
+  clefPlay.dataset.playing = String(playing);
+  clefPlay.setAttribute('aria-label', label);
+  clefPlay.title = label;
+}
+for (const event of ['play','pause','ended','emptied','error']) audio.addEventListener(event, syncPlayButton);
+clefPlay.addEventListener('click', () => {
+  if (audio.paused || audio.ended) selectTrack(current, true);
+  else audio.pause();
+});
+el('playback').classList.add('clef-ready');
+syncPlayButton();
 async function selectTrack(id, play) {
   if (!Object.hasOwn(tracks, id)) return;
   const n = ++request;
@@ -144,6 +179,7 @@ async function selectTrack(id, play) {
       choice.setAttribute('aria-pressed', String(active));
       choice.querySelector('.mark').textContent = active ? 'Selected' : '';
     }
+    syncPlayButton();
   }
   if (play) {
     try { await audio.play(); }
