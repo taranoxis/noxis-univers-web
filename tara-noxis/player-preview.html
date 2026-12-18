@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tara Noxis · Player Preview</title>
+<title>The Voice Behind the Shadows | Tara Noxis</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon.png">
 <style>
@@ -102,6 +102,18 @@ main{position:relative;z-index:1}
 #volume{width:clamp(2.5rem,11vw,4.25rem)}
 #playTime{color:var(--ink);font-size:.77rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.playback{margin-block:.35rem 0}}
+.album-head{display:flex;align-items:center;gap:.65rem}
+#showCover{background:none;border:0;padding:0;cursor:zoom-in;flex:none}
+#showCover img{display:block;width:46px;height:46px;object-fit:cover}
+.album-full{display:block;width:100%;height:auto;margin-top:.7rem}
+.pick{grid-template-columns:1.75rem 30px minmax(0,1fr) auto;gap:.45rem}
+.pick img{width:30px;height:30px;object-fit:cover}
+.tracks li[hidden]{display:none}
+.track-pager{display:flex;align-items:center;gap:.35rem;justify-content:flex-end;color:var(--dim);font-size:.77rem}
+.track-pager button{border:0;background:none;color:var(--accent);cursor:pointer;font:1.45rem system-ui;min-width:44px;min-height:44px}
+.track-pager button:disabled{opacity:.35;cursor:default}
+@media(min-width:651px){h1{font-size:clamp(1.45rem,3vw,2.1rem)}}
+@media(max-width:650px){.art{height:clamp(18px,calc(100svh - 453px),155px)} .pick{font-size:.85rem} .pick .mark{display:none} .pick{grid-template-columns:1.55rem 30px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -111,8 +123,7 @@ main{position:relative;z-index:1}
 <div class="stage">
   <div class="art" aria-hidden="true"></div>
   <div class="console">
-    <p class="kicker">The Voice Behind the Universe</p>
-    <h1>Tara Noxis</h1>
+    <div class="album-head"><button id="showCover" type="button" aria-label="View album cover"><img src="assets/shadows/album-cover.webp" width="46" height="46" alt=""></button><div><p class="kicker">Tara Noxis</p><h1>The Voice Behind the Shadows</h1></div></div>
     <p class="track-number" id="trackNumber">Track 01</p>
     <h2 id="trackTitle">Activation</h2>
     <div class="playback" id="playback">
@@ -133,13 +144,24 @@ main{position:relative;z-index:1}
     <p id="status" class="status" role="status"></p>
     <span class="list-title" id="listTitle">Tracklist</span>
     <ol class="tracks" aria-labelledby="listTitle">
-      <li><button class="pick" type="button" data-track="tara-noxis" aria-pressed="true"><span class="n">01</span><span>Activation</span><span class="mark" aria-hidden="true">Selected</span></button></li>
-      <li><button class="pick" type="button" data-track="backstage" aria-pressed="false"><span class="n">02</span><span>Backstage</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="tara-noxis" aria-pressed="true"><span class="n">01</span><img src="assets/shadows/01-tara-noxis.webp?v=2071b233d74d" width="30" height="30" loading="lazy" alt=""><span>Activation</span><span class="mark" aria-hidden="true">Selected</span></button></li>
+      <li><button class="pick" type="button" data-track="backstage" aria-pressed="false"><span class="n">02</span><img src="assets/shadows/02-backstage.webp?v=41756cd5a9bb" width="30" height="30" loading="lazy" alt=""><span>Backstage</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="the-beauty-of-darkness" aria-pressed="false"><span class="n">03</span><img src="assets/shadows/03-the-beauty-of-darkness.webp?v=04844a7b7d07" width="30" height="30" loading="lazy" alt=""><span>The Beauty of Darkness</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="life-i-owe-you-nothing" aria-pressed="false"><span class="n">04</span><img src="assets/shadows/04-life-i-owe-you-nothing.webp?v=a53a67473020" width="30" height="30" loading="lazy" alt=""><span>Life, I Owe You Nothing</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="the-anatomy-of-silence" aria-pressed="false"><span class="n">05</span><img src="assets/shadows/05-the-anatomy-of-silence.webp?v=a7120627b972" width="30" height="30" loading="lazy" alt=""><span>The Anatomy of Silence</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="silver-rebellion-live" aria-pressed="false"><span class="n">06</span><img src="assets/shadows/06-silver-rebellion-live.webp?v=740e1c47e69b" width="30" height="30" loading="lazy" alt=""><span>Silver Rebellion — Live</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="beyond-the-mirror" aria-pressed="false"><span class="n">07</span><img src="assets/shadows/07-beyond-the-mirror.webp?v=7eb8f45088ed" width="30" height="30" loading="lazy" alt=""><span>Beyond the Mirror</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="even-rebels-need-a-home" aria-pressed="false"><span class="n">08</span><img src="assets/shadows/08-even-rebels-need-a-home.webp?v=ae86b42f9999" width="30" height="30" loading="lazy" alt=""><span>Even Rebels Need a Home</span><span class="mark" aria-hidden="true"></span></button></li>
     </ol>
+    <div class="track-pager" aria-label="Tracklist pages"><button id="prevPage" type="button" aria-label="Previous tracks">‹</button><span id="trackPage" aria-live="polite"></span><button id="nextPage" type="button" aria-label="Next tracks">›</button></div>
   </div>
 </div>
 <noscript><p>To play both tracks without JavaScript, open the <a href="./">original album page</a>.</p></noscript>
 </main>
+<dialog id="coverDialog" aria-labelledby="coverTitle">
+  <div class="dialog-head"><h3 id="coverTitle">Album cover</h3><button class="close" id="closeCover" type="button">Close</button></div>
+  <img src="assets/shadows/album-cover.webp" width="1100" height="1100" alt="Tara Noxis — The Voice Behind the Shadows" class="album-full" loading="lazy">
+</dialog>
 <dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
   <div class="dialog-head"><h3 id="lyricsTitle">Lyrics</h3><button class="close" id="closeLyrics" type="button">Close</button></div>
   <pre id="lyricsText"></pre>
@@ -147,17 +169,81 @@ main{position:relative;z-index:1}
 <script>
 'use strict';
 const tracks = {
-  'tara-noxis': {
-    number: '01', title: 'Activation', audio: 'assets/audio.mp3?v=968b20b5d581', lyrics: 'assets/lyrics.txt'
+  "tara-noxis": {
+    "number": "01",
+    "title": "Activation",
+    "audio": "assets/audio.mp3?v=968b20b5d581",
+    "lyrics": "assets/shadows/01-tara-noxis.txt",
+    "cover": "assets/shadows/01-tara-noxis.webp?v=2071b233d74d"
   },
-  backstage: {
-    number: '02', title: 'Backstage', audio: 'assets/backstage.mp3?v=ed77c8f20fe0', lyrics: 'assets/backstage-lyrics.txt'
+  "backstage": {
+    "number": "02",
+    "title": "Backstage",
+    "audio": "assets/backstage.mp3?v=ed77c8f20fe0",
+    "lyrics": "assets/shadows/02-backstage.txt",
+    "cover": "assets/shadows/02-backstage.webp?v=41756cd5a9bb"
+  },
+  "the-beauty-of-darkness": {
+    "number": "03",
+    "title": "The Beauty of Darkness",
+    "audio": "assets/shadows/03-the-beauty-of-darkness.mp3?v=19cf192b1831",
+    "lyrics": "assets/shadows/03-the-beauty-of-darkness.txt",
+    "cover": "assets/shadows/03-the-beauty-of-darkness.webp?v=04844a7b7d07"
+  },
+  "life-i-owe-you-nothing": {
+    "number": "04",
+    "title": "Life, I Owe You Nothing",
+    "audio": "assets/shadows/04-life-i-owe-you-nothing.mp3?v=21e08654ddef",
+    "lyrics": "assets/shadows/04-life-i-owe-you-nothing.txt",
+    "cover": "assets/shadows/04-life-i-owe-you-nothing.webp?v=a53a67473020"
+  },
+  "the-anatomy-of-silence": {
+    "number": "05",
+    "title": "The Anatomy of Silence",
+    "audio": "assets/shadows/05-the-anatomy-of-silence.mp3?v=da0be760d68d",
+    "lyrics": "assets/shadows/05-the-anatomy-of-silence.txt",
+    "cover": "assets/shadows/05-the-anatomy-of-silence.webp?v=a7120627b972"
+  },
+  "silver-rebellion-live": {
+    "number": "06",
+    "title": "Silver Rebellion \u2014 Live",
+    "audio": "assets/shadows/06-silver-rebellion-live.mp3?v=ba6e19b5ad49",
+    "lyrics": "assets/shadows/06-silver-rebellion-live.txt",
+    "cover": "assets/shadows/06-silver-rebellion-live.webp?v=740e1c47e69b"
+  },
+  "beyond-the-mirror": {
+    "number": "07",
+    "title": "Beyond the Mirror",
+    "audio": "assets/shadows/07-beyond-the-mirror.mp3?v=dc99bb32f92a",
+    "lyrics": "assets/shadows/07-beyond-the-mirror.txt",
+    "cover": "assets/shadows/07-beyond-the-mirror.webp?v=7eb8f45088ed"
+  },
+  "even-rebels-need-a-home": {
+    "number": "08",
+    "title": "Even Rebels Need a Home",
+    "audio": "assets/shadows/08-even-rebels-need-a-home.mp3?v=3488f19b8a5f",
+    "lyrics": "assets/shadows/08-even-rebels-need-a-home.txt",
+    "cover": "assets/shadows/08-even-rebels-need-a-home.webp?v=ae86b42f9999"
   }
 };
 const el = id => document.getElementById(id);
 const audio = el('audio'), status = el('status'), dialog = el('lyricsDialog');
 const choices = [...document.querySelectorAll('button[data-track]')];
 let current = 'tara-noxis', request = 0, lyricRequest = 0;
+const pageSize = 2, pageCount = Math.ceil(choices.length / pageSize);
+let page = 0;
+function showPage(n) {
+  page = Math.max(0, Math.min(pageCount - 1,n));
+  for (const [i,choice] of choices.entries()) choice.parentElement.hidden = Math.floor(i / pageSize) !== page;
+  el('trackPage').textContent = String(page * pageSize + 1) + '–' + Math.min((page+1)*pageSize,choices.length) + ' / ' + choices.length;
+  el('prevPage').disabled = page === 0;
+  el('nextPage').disabled = page === pageCount - 1;
+}
+el('prevPage').addEventListener('click',()=>showPage(page-1));
+el('nextPage').addEventListener('click',()=>showPage(page+1));
+el('showCover').addEventListener('click',()=>el('coverDialog').showModal());
+el('closeCover').addEventListener('click',()=>el('coverDialog').close());
+showPage(0);
 const clefPlay = el('clefPlay');
 function syncPlayButton() {
   const playing = !audio.paused && !audio.ended;
@@ -252,7 +338,11 @@ el('showLyrics').addEventListener('click', async () => {
 });
 el('closeLyrics').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => ++lyricRequest);
-if (location.hash === '#backstage') selectTrack('backstage',false);
+const directTrack = location.hash.slice(1);
+if (Object.hasOwn(tracks,directTrack)) {
+  showPage(Math.floor(choices.findIndex(choice=>choice.dataset.track===directTrack)/pageSize));
+  selectTrack(directTrack,false);
+}
 </script>
 </body>
 </html>
