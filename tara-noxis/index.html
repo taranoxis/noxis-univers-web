@@ -1,177 +1,355 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tara Noxis — The Voice Behind the Universe</title>
+<title>The Voice Behind the Shadows | Tara Noxis</title>
+<meta name="description" content="Listen to The Voice Behind the Shadows, Tara Noxis's eight-track dark rock EP. Explore the artwork and lyrics, or get the digital edition on Payhip.">
+<link rel="canonical" href="https://taranoxis.github.io/noxis-univers-web/tara-noxis/">
+<meta property="og:title" content="The Voice Behind the Shadows | Tara Noxis">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taranoxis.github.io/noxis-univers-web/tara-noxis/">
+<meta property="og:image" content="https://taranoxis.github.io/noxis-univers-web/tara-noxis/assets/shadows/album-cover.webp">
 <link rel="icon" href="../assets/favicon.png">
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- min-height:100dvh;
- background:#02040d;
- color:#f2d9a0;
- font-family:Georgia,serif;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
+:root{color-scheme:dark;--ink:#f6ead3;--dim:#bdb2a6;--accent:#edd09a;--room:rgba(70,98,184,.23);--second:rgba(73,40,100,.18)}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--ink);font:1rem/1.45 system-ui,sans-serif;background:
+radial-gradient(ellipse at 18% 34%,var(--room),transparent 51%),
+radial-gradient(ellipse at 95% 88%,var(--second),transparent 49%),#080a13}
+main{width:min(100% - 2rem,63rem);margin-inline:auto;padding-block:clamp(1rem,6vh,3rem)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-block-end:clamp(.65rem,3vh,1.9rem)}
+header a{color:var(--dim);text-decoration:none;font-size:.81rem}
+header span,.kicker,.track-number,.list-title{font-size:.71rem;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(1.7rem,5vw,4.7rem)}
+.art{margin:0;display:grid;place-items:center;min-width:0}
+.art img{display:block;width:100%;height:min(64vh,440px);object-fit:contain;filter:drop-shadow(0 16px 27px rgba(0,0,0,.4))}
+.kicker{margin:0 0 .45rem}
+h1,h2,h3{font-weight:400;margin:0;font-family:Georgia,serif}
+h1{font-size:clamp(1.4rem,3.8vw,2.1rem);line-height:1.04}
+.track-number{margin:1.15rem 0 .1rem}
+h2{font-size:clamp(2rem,5vw,3.7rem);line-height:1.04}
+audio{display:block;width:100%;height:43px;margin-block:.72rem .18rem}
+.lyric-button,.close{cursor:pointer;background:transparent;color:var(--accent);border:0;font:inherit;min-height:42px;text-decoration:underline;text-underline-offset:.25em;padding:0 .25em}
+.lyric-button{padding-inline:0}
+.status{color:var(--dim);font-size:.84rem;margin:.13rem 0;min-height:0}
+.status:empty{display:none}
+.list-title{display:block;margin:1.05rem 0 .45rem}
+.tracks{padding:0;margin:0;list-style:none}
+.pick{width:100%;display:grid;grid-template-columns:2.1rem 1fr auto;align-items:center;gap:.45rem;background:none;color:var(--ink);border:0;border-bottom:1px solid rgba(237,208,154,.16);min-height:44px;text-align:left;cursor:pointer;font:inherit;padding:.45rem .3rem}
+.pick[aria-pressed="true"],.pick:hover{color:var(--accent);background:rgba(237,208,154,.055)}
+.pick .n,.pick .mark{font-size:.8rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.pick .mark{font-size:.72rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+dialog{width:min(100% - 2rem,33rem);max-height:85svh;padding:1.4rem clamp(1rem,4vw,2rem);background:#12141d;color:var(--ink);border:0;box-shadow:0 20px 60px #000b}
+dialog::backdrop{background:#05060bdc}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+h3{font-size:1.68rem}
+pre{font:1rem/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){
+ main{width:min(100% - 1.8rem,30rem);padding-block:.75rem 1rem}
+ header{margin-block-end:.6rem}
+ .stage{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .art img{height:clamp(125px,25svh,205px)}
+ .kicker{margin-bottom:.28rem}
+ .track-number{margin:.65rem 0 .1rem}
+ h2{font-size:clamp(1.9rem,8vw,2.7rem)}
+ audio{margin-block:.52rem .1rem}
+ .list-title{margin:.55rem 0 .2rem}
 }
-.cosmos{
- position:fixed;
- inset:0;
- background:url('assets/cover.png') center/cover;
- filter:blur(35px) brightness(.22);
- z-index:-1;
+/* Compact draft: art is fixed; only the song and lyrics change. */
+:root{--room:rgba(178,93,39,.32);--second:rgba(100,58,40,.22);--accent:#f3be80}
+body{min-height:0}
+main{width:min(100% - 1.5rem,57rem);padding-block:clamp(.45rem,2svh,1.3rem)}
+header{margin-block-end:clamp(.25rem,1.5svh,.85rem)}
+.art img{height:min(50svh,23rem)}
+@media(max-width:650px){
+ .stage{gap:.42rem}
+ .art img{height:clamp(82px,calc(100svh - 392px),170px)}
+ h1{font-size:clamp(1.23rem,5.6vw,1.6rem)}
+ .kicker{margin:0 0 .19rem}
+ .track-number{margin:.44rem 0 .09rem}
+ h2{font-size:clamp(1.6rem,6.7vw,2.2rem)}
+ audio{margin-block:.35rem 0;height:40px}
+ .lyric-button{min-height:37px}
+ .list-title{margin:.2rem 0 .13rem}
 }
-.cover{
- display:block;
- width:min(92vw,72dvh,780px);
- height:auto;
- border-radius:4px;
- box-shadow:0 0 70px #4859a333;
-}
-.player{
- width:min(92vw,580px);
- padding:16px 0;
- text-align:center;
-}
-audio{
- width:100%;
- height:42px;
- color-scheme:dark;
-}
-nav{
- display:flex;
- justify-content:center;
- gap:24px;
- flex-wrap:wrap;
- padding:12px;
-}
-a,button{
- color:#f2d9a0;
- font:inherit;
- text-decoration:none;
- background:transparent;
- border:0;
- cursor:pointer;
- padding:8px;
-}
-a:hover,button:hover{
- text-shadow:0 0 12px #ffd478;
-}
-dialog{
- width:min(90vw,600px);
- max-height:85dvh;
- overflow:auto;
- background:transparent;
- color:#f2d9a0;
- border:0;
- border-radius:0;
- padding:24px;
- text-align:center;
-}
-dialog::backdrop{
- background:rgba(2,4,13,.92);
-}
-pre{
- white-space:pre-wrap;
- font:1rem/1.8 Georgia,serif;
-}
- .player h2{
- font-size:1.04rem;
- font-weight:normal;
- letter-spacing:.03em;
- margin:.4rem 0 .45rem;
-}
-.player section + section{margin-top:1.25rem}
 
-#backstage{
- padding:1.6rem min(4vw,1.4rem) 1.15rem;
- background:radial-gradient(ellipse at 68% 12%,rgba(172,105,46,.23),transparent 64%);
- scroll-margin-top:1rem;
+.venue{position:fixed;inset:0;pointer-events:none;z-index:0}
+.venue svg{display:block;width:100%;height:100%}
+.venue::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,13,.13),rgba(8,9,13,.19) 37%,rgba(8,9,13,.72) 70%,rgba(8,9,13,.93)),linear-gradient(0deg,rgba(8,9,13,.14),transparent 30%,rgba(8,9,13,.39))}
+main{position:relative;z-index:1}
+@media(max-width:650px){.venue::after{background:linear-gradient(180deg,rgba(8,9,13,.32),rgba(8,9,13,.83) 53%,rgba(8,9,13,.94));}}
+
+.venue{background:#08090b url('assets/ep-player-backstage.webp') left center / cover no-repeat;}
+.venue::after{background:linear-gradient(90deg,transparent 28%,rgba(8,9,13,.12) 48%,rgba(8,9,13,.62) 85%,rgba(8,9,13,.75)),linear-gradient(0deg,rgba(8,9,13,.28),transparent 30%,rgba(8,9,13,.21))}
+.art{height:min(50svh,23rem)}
+@media(max-width:650px){
+ .venue{background-size:auto clamp(255px,54svh,410px);background-position:left top;}
+ .venue::after{background:linear-gradient(180deg,rgba(8,9,13,.16),rgba(8,9,13,.24) 23%,rgba(8,9,13,.83) 43%,#08090b 64%);}
+ .art{height:clamp(82px,calc(100svh - 392px),170px)}
 }
-#backstage .track-cover{
- display:block;
- width:min(100%,340px);
- height:auto;
- margin:0 auto 1rem;
-}
-@media(min-width:640px){
- #backstage{
-  display:grid;
-  grid-template-columns:minmax(0,200px) minmax(0,1fr);
-  gap:1.6rem;
-  align-items:center;
-  text-align:left;
- }
- #backstage .track-cover{margin:0}
-}
+.playback{display:flex;align-items:center;margin-block:.72rem .18rem;gap:.45rem}
+.playback audio{min-width:0;margin:0}
+.clef-play{display:none;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:#27201c;color:var(--accent);cursor:pointer;padding:7px}
+.clef-play:hover{background:#473228;color:#ffe0aa}
+.clef-play svg{display:block;width:24px;height:30px}
+.clef-play .pause-sign,.clef-play[data-playing="true"] .clef-sign{display:none}
+.clef-play[data-playing="true"] .pause-sign{display:block}
+.playback.clef-ready .clef-play{display:grid;background:none}
+.playback.clef-ready .clef-play:hover{color:#fff1cf}
+.playback.clef-ready audio{display:none}
+.player-tools{display:none;align-items:center;min-width:0;gap:clamp(.3rem,1.3vw,.7rem);flex:1}
+.playback.clef-ready .player-tools{display:flex}
+.player-range{accent-color:var(--accent);height:44px;margin:0;min-width:0;cursor:pointer}
+.player-range:disabled{opacity:.55;cursor:default}
+#seek{flex:1;width:100%}
+#volume{width:clamp(2.5rem,11vw,4.25rem)}
+#playTime{color:var(--ink);font-size:.77rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.playback{margin-block:.35rem 0}}
+.album-head{display:flex;align-items:center;gap:.65rem}
+#showCover{background:none;border:0;padding:0;cursor:zoom-in;flex:none}
+#showCover img{display:block;width:46px;height:46px;object-fit:cover}
+.album-full{display:block;width:100%;height:auto;margin-top:.7rem}
+.pick{grid-template-columns:1.75rem 30px minmax(0,1fr) auto;gap:.45rem}
+.pick img{width:30px;height:30px;object-fit:cover}
+.tracks li[hidden]{display:none}
+.track-pager{display:flex;align-items:center;gap:.35rem;justify-content:flex-end;color:var(--dim);font-size:.77rem}
+.track-pager button{border:0;background:none;color:var(--accent);cursor:pointer;font:1.45rem system-ui;min-width:44px;min-height:44px}
+.track-pager button:disabled{opacity:.35;cursor:default}
+@media(min-width:651px){h1{font-size:clamp(1.45rem,3vw,2.1rem)}}
+@media(max-width:650px){.art{height:clamp(18px,calc(100svh - 465px),155px)} .pick{font-size:.85rem} .pick .mark{display:none} .pick{grid-template-columns:1.55rem 30px minmax(0,1fr)}}
+header .ep-buy{color:var(--accent);font-weight:650;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
+header .ep-buy:hover{color:#fff1cf}
 </style>
 </head>
 <body>
-<div class="cosmos"></div>
-
-<img class="cover" src="assets/cover.png"
- alt="Tara Noxis — The Voice Behind the Universe">
-
-<div class="player">
-<section aria-labelledby="track-tara-noxis">
-<h2 id="track-tara-noxis">01 · Tara Noxis</h2>
-<audio aria-label="Tara Noxis" controls controlsList="nodownload"
- preload="metadata"
- src="assets/audio.mp3?v=968b20b5d581"></audio>
-<button id="showLyrics" aria-label="Lyrics for Tara Noxis">Lyrics</button>
-</section>
-
-<section id="backstage" aria-labelledby="track-backstage">
- <img class="track-cover" src="assets/backstage-cover.webp" width="900" height="1202" loading="lazy" decoding="async" alt="Tara Noxis backstage in a leather jacket under warm stage lights.">
- <div class="track-body">
-<h2 id="track-backstage">02 · Backstage</h2>
-<audio aria-label="Backstage" controls controlsList="nodownload" preload="none" src="assets/backstage.mp3?v=ed77c8f20fe0"></audio>
-<button id="showBackstageLyrics" aria-label="Lyrics for Backstage">Lyrics</button>
- </div>
-</section>
-
-<nav>
-<a href="../index.html">← Back to Universe</a>
-</nav>
+<div class="venue" aria-hidden="true"></div>
+<main>
+<header><a href="../" aria-label="Back to the NOXIS Universe">&larr; Back to Universe</a><a class="ep-buy" id="buyEp" href="https://payhip.com/b/pK3fX" target="_blank" rel="noopener" aria-label="Buy the complete EP on Payhip for 7.99 euros (opens in a new tab)">Buy EP &middot; &euro;7.99</a></header>
+<div class="stage">
+  <div class="art" aria-hidden="true"></div>
+  <div class="console">
+    <div class="album-head"><button id="showCover" type="button" aria-label="View album cover"><img src="assets/shadows/album-cover.webp" width="46" height="46" alt=""></button><div><p class="kicker">Tara Noxis</p><h1>The Voice Behind the Shadows</h1></div></div>
+    <p class="track-number" id="trackNumber">Track 01</p>
+    <h2 id="trackTitle">Activation</h2>
+    <div class="playback" id="playback">
+      <button class="clef-play" id="clefPlay" type="button" aria-label="Play Activation" title="Play Activation">
+        <svg viewBox="0 0 24 32" aria-hidden="true" focusable="false">
+          <path class="clef-sign" d="M10 24c-7-2-8-9-3-14 3-3 6-5 7-8 2 4 0 7-4 12-4 5-2 10 3 10 4 0 6-3 5-6-2-5-9-3-8 1 0 1 1 2 2 2m-2-9 5 14c2 5-4 7-6 3-1-2 2-3 3-1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pause-sign" d="M9 10v12m6-12v12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <audio id="audio" aria-label="Audio player: Activation" controls controlslist="nodownload" preload="metadata" src="assets/audio.mp3?v=968b20b5d581"></audio>
+      <div class="player-tools">
+        <input class="player-range" type="range" id="seek" min="0" max="1" value="0" step="0.1" aria-label="Playback position" disabled>
+        <span id="playTime" aria-hidden="true">0:00 / 0:00</span>
+        <input class="player-range" type="range" id="volume" min="0" max="1" value="1" step="0.01" aria-label="Volume" title="Volume">
+      </div>
+    </div>
+    <button class="lyric-button" id="showLyrics" type="button" aria-label="Lyrics for Activation">Lyrics</button>
+    <p id="status" class="status" role="status"></p>
+    <span class="list-title" id="listTitle">Tracklist</span>
+    <ol class="tracks" aria-labelledby="listTitle">
+      <li><button class="pick" type="button" data-track="tara-noxis" aria-pressed="true"><span class="n">01</span><img src="assets/shadows/01-tara-noxis.webp?v=2071b233d74d" width="30" height="30" loading="lazy" alt=""><span>Activation</span><span class="mark" aria-hidden="true">Selected</span></button></li>
+      <li><button class="pick" type="button" data-track="backstage" aria-pressed="false"><span class="n">02</span><img src="assets/shadows/02-backstage.webp?v=41756cd5a9bb" width="30" height="30" loading="lazy" alt=""><span>Backstage</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="the-beauty-of-darkness" aria-pressed="false"><span class="n">03</span><img src="assets/shadows/03-the-beauty-of-darkness.webp?v=04844a7b7d07" width="30" height="30" loading="lazy" alt=""><span>The Beauty of Darkness</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="life-i-owe-you-nothing" aria-pressed="false"><span class="n">04</span><img src="assets/shadows/04-life-i-owe-you-nothing.webp?v=a53a67473020" width="30" height="30" loading="lazy" alt=""><span>Life, I Owe You Nothing</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="the-anatomy-of-silence" aria-pressed="false"><span class="n">05</span><img src="assets/shadows/05-the-anatomy-of-silence.webp?v=a7120627b972" width="30" height="30" loading="lazy" alt=""><span>The Anatomy of Silence</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="silver-rebellion-live" aria-pressed="false"><span class="n">06</span><img src="assets/shadows/06-silver-rebellion-live.webp?v=740e1c47e69b" width="30" height="30" loading="lazy" alt=""><span>Silver Rebellion — Live</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="beyond-the-mirror" aria-pressed="false"><span class="n">07</span><img src="assets/shadows/07-beyond-the-mirror.webp?v=7eb8f45088ed" width="30" height="30" loading="lazy" alt=""><span>Beyond the Mirror</span><span class="mark" aria-hidden="true"></span></button></li>
+      <li><button class="pick" type="button" data-track="even-rebels-need-a-home" aria-pressed="false"><span class="n">08</span><img src="assets/shadows/08-even-rebels-need-a-home.webp?v=ae86b42f9999" width="30" height="30" loading="lazy" alt=""><span>Even Rebels Need a Home</span><span class="mark" aria-hidden="true"></span></button></li>
+    </ol>
+    <div class="track-pager" aria-label="Tracklist pages"><button id="prevPage" type="button" aria-label="Previous tracks">‹</button><span id="trackPage" aria-live="polite"></span><button id="nextPage" type="button" aria-label="Next tracks">›</button></div>
+  </div>
 </div>
-
-<dialog id="lyrics" aria-labelledby="lyricsTitle">
-<button id="closeLyrics">✕ Close</button>
-<h2 id="lyricsTitle">TARA NOXIS</h2>
-<pre id="lyricsText"></pre>
+<noscript><p>Activation can be played above. Choose another track below:</p><ol start="2"><li>Backstage<audio controls controlslist="nodownload" preload="none" src="assets/backstage.mp3?v=ed77c8f20fe0"></audio></li><li>The Beauty of Darkness<audio controls controlslist="nodownload" preload="none" src="assets/shadows/03-the-beauty-of-darkness.mp3?v=19cf192b1831"></audio></li><li>Life, I Owe You Nothing<audio controls controlslist="nodownload" preload="none" src="assets/shadows/04-life-i-owe-you-nothing.mp3?v=21e08654ddef"></audio></li><li>The Anatomy of Silence<audio controls controlslist="nodownload" preload="none" src="assets/shadows/05-the-anatomy-of-silence.mp3?v=da0be760d68d"></audio></li><li>Silver Rebellion — Live<audio controls controlslist="nodownload" preload="none" src="assets/shadows/06-silver-rebellion-live.mp3?v=ba6e19b5ad49"></audio></li><li>Beyond the Mirror<audio controls controlslist="nodownload" preload="none" src="assets/shadows/07-beyond-the-mirror.mp3?v=dc99bb32f92a"></audio></li><li>Even Rebels Need a Home<audio controls controlslist="nodownload" preload="none" src="assets/shadows/08-even-rebels-need-a-home.mp3?v=3488f19b8a5f"></audio></li></ol></noscript>
+</main>
+<dialog id="coverDialog" aria-labelledby="coverTitle">
+  <div class="dialog-head"><h3 id="coverTitle">Album cover</h3><button class="close" id="closeCover" type="button">Close</button></div>
+  <img src="assets/shadows/album-cover.webp" width="1100" height="1100" alt="Tara Noxis — The Voice Behind the Shadows" class="album-full" loading="lazy">
 </dialog>
-
+<dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
+  <div class="dialog-head"><h3 id="lyricsTitle">Lyrics</h3><button class="close" id="closeLyrics" type="button">Close</button></div>
+  <pre id="lyricsText"></pre>
+</dialog>
 <script>
-const players = document.querySelectorAll('.player audio');
-players.forEach(active => {
- active.addEventListener('play', () => players.forEach(other => {
-  if (other !== active && !other.paused) other.pause();
- }));
-});
-const dialog = document.getElementById('lyrics');
-async function openLyrics(title, url) {
- const target = document.getElementById('lyricsText');
- document.getElementById('lyricsTitle').textContent = title;
- target.textContent = 'Loading lyrics...';
- dialog.showModal();
- try {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error();
-  target.textContent = await response.text();
- } catch {
-  target.textContent = 'Lyrics are temporarily unavailable.';
- }
+'use strict';
+const tracks = {
+  "tara-noxis": {
+    "number": "01",
+    "title": "Activation",
+    "audio": "assets/audio.mp3?v=968b20b5d581",
+    "lyrics": "assets/shadows/01-tara-noxis.txt",
+    "cover": "assets/shadows/01-tara-noxis.webp?v=2071b233d74d"
+  },
+  "backstage": {
+    "number": "02",
+    "title": "Backstage",
+    "audio": "assets/backstage.mp3?v=ed77c8f20fe0",
+    "lyrics": "assets/shadows/02-backstage.txt",
+    "cover": "assets/shadows/02-backstage.webp?v=41756cd5a9bb"
+  },
+  "the-beauty-of-darkness": {
+    "number": "03",
+    "title": "The Beauty of Darkness",
+    "audio": "assets/shadows/03-the-beauty-of-darkness.mp3?v=19cf192b1831",
+    "lyrics": "assets/shadows/03-the-beauty-of-darkness.txt",
+    "cover": "assets/shadows/03-the-beauty-of-darkness.webp?v=04844a7b7d07"
+  },
+  "life-i-owe-you-nothing": {
+    "number": "04",
+    "title": "Life, I Owe You Nothing",
+    "audio": "assets/shadows/04-life-i-owe-you-nothing.mp3?v=21e08654ddef",
+    "lyrics": "assets/shadows/04-life-i-owe-you-nothing.txt",
+    "cover": "assets/shadows/04-life-i-owe-you-nothing.webp?v=a53a67473020"
+  },
+  "the-anatomy-of-silence": {
+    "number": "05",
+    "title": "The Anatomy of Silence",
+    "audio": "assets/shadows/05-the-anatomy-of-silence.mp3?v=da0be760d68d",
+    "lyrics": "assets/shadows/05-the-anatomy-of-silence.txt",
+    "cover": "assets/shadows/05-the-anatomy-of-silence.webp?v=a7120627b972"
+  },
+  "silver-rebellion-live": {
+    "number": "06",
+    "title": "Silver Rebellion \u2014 Live",
+    "audio": "assets/shadows/06-silver-rebellion-live.mp3?v=ba6e19b5ad49",
+    "lyrics": "assets/shadows/06-silver-rebellion-live.txt",
+    "cover": "assets/shadows/06-silver-rebellion-live.webp?v=740e1c47e69b"
+  },
+  "beyond-the-mirror": {
+    "number": "07",
+    "title": "Beyond the Mirror",
+    "audio": "assets/shadows/07-beyond-the-mirror.mp3?v=dc99bb32f92a",
+    "lyrics": "assets/shadows/07-beyond-the-mirror.txt",
+    "cover": "assets/shadows/07-beyond-the-mirror.webp?v=7eb8f45088ed"
+  },
+  "even-rebels-need-a-home": {
+    "number": "08",
+    "title": "Even Rebels Need a Home",
+    "audio": "assets/shadows/08-even-rebels-need-a-home.mp3?v=3488f19b8a5f",
+    "lyrics": "assets/shadows/08-even-rebels-need-a-home.txt",
+    "cover": "assets/shadows/08-even-rebels-need-a-home.webp?v=ae86b42f9999"
+  }
+};
+const el = id => document.getElementById(id);
+const audio = el('audio'), status = el('status'), dialog = el('lyricsDialog');
+const choices = [...document.querySelectorAll('button[data-track]')];
+let current = 'tara-noxis', request = 0, lyricRequest = 0;
+const pageSize = 2, pageCount = Math.ceil(choices.length / pageSize);
+let page = 0;
+function showPage(n) {
+  page = Math.max(0, Math.min(pageCount - 1,n));
+  for (const [i,choice] of choices.entries()) choice.parentElement.hidden = Math.floor(i / pageSize) !== page;
+  el('trackPage').textContent = String(page * pageSize + 1) + '–' + Math.min((page+1)*pageSize,choices.length) + ' / ' + choices.length;
+  el('prevPage').disabled = page === 0;
+  el('nextPage').disabled = page === pageCount - 1;
 }
-document.getElementById('showLyrics').onclick =
- () => openLyrics('TARA NOXIS', 'assets/lyrics.txt');
-document.getElementById('showBackstageLyrics').onclick =
- () => openLyrics('BACKSTAGE', 'assets/backstage-lyrics.txt');
-document.getElementById('closeLyrics').onclick =
- () => dialog.close();
+el('prevPage').addEventListener('click',()=>showPage(page-1));
+el('nextPage').addEventListener('click',()=>showPage(page+1));
+el('showCover').addEventListener('click',()=>el('coverDialog').showModal());
+el('closeCover').addEventListener('click',()=>el('coverDialog').close());
+showPage(0);
+const clefPlay = el('clefPlay');
+function syncPlayButton() {
+  const playing = !audio.paused && !audio.ended;
+  const label = (playing ? 'Pause ' : 'Play ') + tracks[current].title;
+  clefPlay.dataset.playing = String(playing);
+  clefPlay.setAttribute('aria-label', label);
+  clefPlay.title = label;
+}
+for (const event of ['play','pause','ended','emptied','error']) audio.addEventListener(event, syncPlayButton);
+clefPlay.addEventListener('click', () => {
+  if (audio.paused || audio.ended) selectTrack(current, true);
+  else audio.pause();
+});
+const seek = el('seek'), volume = el('volume'), playTime = el('playTime');
+function clock(seconds) {
+  const total = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+}
+function syncTimeline(reset = false) {
+  const ready = !reset && Number.isFinite(audio.duration) && audio.duration > 0;
+  const position = ready ? audio.currentTime : 0;
+  seek.disabled = !ready;
+  seek.max = ready ? String(audio.duration) : '1';
+  seek.value = String(position);
+  const label = clock(position) + ' / ' + clock(ready ? audio.duration : 0);
+  playTime.textContent = label;
+  seek.setAttribute('aria-valuetext', label);
+}
+function syncVolume() {
+  const level = audio.muted ? 0 : audio.volume;
+  volume.value = String(level);
+  volume.setAttribute('aria-valuetext', Math.round(level * 100) + '%');
+}
+for (const event of ['loadedmetadata','durationchange','timeupdate','seeked','emptied','ended','error']) {
+  audio.addEventListener(event, () => syncTimeline());
+}
+seek.addEventListener('input', () => {
+  if (!seek.disabled) audio.currentTime = Number(seek.value);
+});
+volume.addEventListener('input', () => {
+  audio.volume = Number(volume.value);
+  audio.muted = false;
+  syncVolume();
+});
+audio.addEventListener('volumechange', syncVolume);
+syncTimeline();
+syncVolume();
+syncPlayButton();
+el('playback').classList.add('clef-ready');
+async function selectTrack(id, play) {
+  if (!Object.hasOwn(tracks, id)) return;
+  const n = ++request;
+  const t = tracks[id];
+  status.textContent = '';
+  if (id !== current) {
+    current = id;
+    el('trackNumber').textContent = 'Track ' + t.number;
+    el('trackTitle').textContent = t.title;
+    audio.src = t.audio;
+    syncTimeline(true);
+    audio.setAttribute('aria-label', 'Audio player: ' + t.title);
+    el('showLyrics').setAttribute('aria-label', 'Lyrics for ' + t.title);
+    for (const choice of choices) {
+      const active = choice.dataset.track === id;
+      choice.setAttribute('aria-pressed', String(active));
+      choice.querySelector('.mark').textContent = active ? 'Selected' : '';
+    }
+    syncPlayButton();
+  }
+  if (play) {
+    try { await audio.play(); }
+    catch (e) {
+      if (n === request && e.name !== 'AbortError')
+        status.textContent = 'Playback did not start. Press Play on the player to try again.';
+    }
+  }
+}
+for (const choice of choices) choice.addEventListener('click', () => selectTrack(choice.dataset.track,true));
+el('showLyrics').addEventListener('click', async () => {
+  const kept = ++lyricRequest, t = tracks[current];
+  el('lyricsTitle').textContent = t.title + ' · Lyrics';
+  el('lyricsText').textContent = 'Loading lyrics…';
+  dialog.showModal();
+  try {
+    const response = await fetch(t.lyrics);
+    if (!response.ok) throw new Error('Lyrics unavailable');
+    const words = await response.text();
+    if (kept === lyricRequest && dialog.open) el('lyricsText').textContent = words;
+  } catch {
+    if (kept === lyricRequest && dialog.open) el('lyricsText').textContent = 'Lyrics are temporarily unavailable.';
+  }
+});
+el('closeLyrics').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => ++lyricRequest);
+const directTrack = location.hash.slice(1);
+if (Object.hasOwn(tracks,directTrack)) {
+  showPage(Math.floor(choices.findIndex(choice=>choice.dataset.track===directTrack)/pageSize));
+  selectTrack(directTrack,false);
+}
 </script>
 </body>
 </html>
