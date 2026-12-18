@@ -91,10 +91,16 @@ main{position:relative;z-index:1}
 .clef-play svg{display:block;width:24px;height:30px}
 .clef-play .pause-sign,.clef-play[data-playing="true"] .clef-sign{display:none}
 .clef-play[data-playing="true"] .pause-sign{display:block}
-@supports selector(audio::-webkit-media-controls-play-button){
- .playback.clef-ready .clef-play{display:grid}
- .playback.clef-ready audio::-webkit-media-controls-play-button{display:none}
-}
+.playback.clef-ready .clef-play{display:grid;background:none}
+.playback.clef-ready .clef-play:hover{color:#fff1cf}
+.playback.clef-ready audio{display:none}
+.player-tools{display:none;align-items:center;min-width:0;gap:clamp(.3rem,1.3vw,.7rem);flex:1}
+.playback.clef-ready .player-tools{display:flex}
+.player-range{accent-color:var(--accent);height:44px;margin:0;min-width:0;cursor:pointer}
+.player-range:disabled{opacity:.55;cursor:default}
+#seek{flex:1;width:100%}
+#volume{width:clamp(2.5rem,11vw,4.25rem)}
+#playTime{color:var(--ink);font-size:.77rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.playback{margin-block:.35rem 0}}
 </style>
 </head>
@@ -117,6 +123,11 @@ main{position:relative;z-index:1}
         </svg>
       </button>
       <audio id="audio" aria-label="Audio player: Activation" controls controlslist="nodownload" preload="metadata" src="assets/audio.mp3?v=968b20b5d581"></audio>
+      <div class="player-tools">
+        <input class="player-range" type="range" id="seek" min="0" max="1" value="0" step="0.1" aria-label="Playback position" disabled>
+        <span id="playTime" aria-hidden="true">0:00 / 0:00</span>
+        <input class="player-range" type="range" id="volume" min="0" max="1" value="1" step="0.01" aria-label="Volume" title="Volume">
+      </div>
     </div>
     <button class="lyric-button" id="showLyrics" type="button" aria-label="Lyrics for Activation">Lyrics</button>
     <p id="status" class="status" role="status"></p>
@@ -160,8 +171,42 @@ clefPlay.addEventListener('click', () => {
   if (audio.paused || audio.ended) selectTrack(current, true);
   else audio.pause();
 });
-el('playback').classList.add('clef-ready');
+const seek = el('seek'), volume = el('volume'), playTime = el('playTime');
+function clock(seconds) {
+  const total = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+}
+function syncTimeline(reset = false) {
+  const ready = !reset && Number.isFinite(audio.duration) && audio.duration > 0;
+  const position = ready ? audio.currentTime : 0;
+  seek.disabled = !ready;
+  seek.max = ready ? String(audio.duration) : '1';
+  seek.value = String(position);
+  const label = clock(position) + ' / ' + clock(ready ? audio.duration : 0);
+  playTime.textContent = label;
+  seek.setAttribute('aria-valuetext', label);
+}
+function syncVolume() {
+  const level = audio.muted ? 0 : audio.volume;
+  volume.value = String(level);
+  volume.setAttribute('aria-valuetext', Math.round(level * 100) + '%');
+}
+for (const event of ['loadedmetadata','durationchange','timeupdate','seeked','emptied','ended','error']) {
+  audio.addEventListener(event, () => syncTimeline());
+}
+seek.addEventListener('input', () => {
+  if (!seek.disabled) audio.currentTime = Number(seek.value);
+});
+volume.addEventListener('input', () => {
+  audio.volume = Number(volume.value);
+  audio.muted = false;
+  syncVolume();
+});
+audio.addEventListener('volumechange', syncVolume);
+syncTimeline();
+syncVolume();
 syncPlayButton();
+el('playback').classList.add('clef-ready');
 async function selectTrack(id, play) {
   if (!Object.hasOwn(tracks, id)) return;
   const n = ++request;
@@ -172,6 +217,7 @@ async function selectTrack(id, play) {
     el('trackNumber').textContent = 'Track ' + t.number;
     el('trackTitle').textContent = t.title;
     audio.src = t.audio;
+    syncTimeline(true);
     audio.setAttribute('aria-label', 'Audio player: ' + t.title);
     el('showLyrics').setAttribute('aria-label', 'Lyrics for ' + t.title);
     for (const choice of choices) {
