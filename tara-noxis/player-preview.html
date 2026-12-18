@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-track="tara-noxis">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,6 @@
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#f6ead3;--dim:#bdb2a6;--accent:#edd09a;--room:rgba(70,98,184,.23);--second:rgba(73,40,100,.18)}
-:root[data-track="backstage"]{--room:rgba(178,93,39,.32);--second:rgba(100,58,40,.22);--accent:#f3be80}
 body{margin:0;min-height:100vh;min-height:100svh;color:var(--ink);font:1rem/1.45 system-ui,sans-serif;background:
 radial-gradient(ellipse at 18% 34%,var(--room),transparent 51%),
 radial-gradient(ellipse at 95% 88%,var(--second),transparent 49%),#080a13}
@@ -53,13 +52,30 @@ pre{font:1rem/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
  audio{margin-block:.52rem .1rem}
  .list-title{margin:.55rem 0 .2rem}
 }
+/* Compact draft: art is fixed; only the song and lyrics change. */
+:root{--room:rgba(178,93,39,.32);--second:rgba(100,58,40,.22);--accent:#f3be80}
+body{min-height:0}
+main{width:min(100% - 1.5rem,57rem);padding-block:clamp(.45rem,2svh,1.3rem)}
+header{margin-block-end:clamp(.25rem,1.5svh,.85rem)}
+.art img{height:min(50svh,23rem)}
+@media(max-width:650px){
+ .stage{gap:.42rem}
+ .art img{height:clamp(82px,calc(100svh - 392px),170px)}
+ h1{font-size:clamp(1.23rem,5.6vw,1.6rem)}
+ .kicker{margin:0 0 .19rem}
+ .track-number{margin:.44rem 0 .09rem}
+ h2{font-size:clamp(1.6rem,6.7vw,2.2rem)}
+ audio{margin-block:.35rem 0;height:40px}
+ .lyric-button{min-height:37px}
+ .list-title{margin:.2rem 0 .13rem}
+}
 </style>
 </head>
 <body>
 <main>
-<header><a href="./">← Original album page</a><span>Player preview</span></header>
+<header><a href="./">← Original album page</a><span>Compact player</span></header>
 <div class="stage">
-  <figure class="art"><img id="art" src="assets/cover.png" alt="The Voice Behind the Universe album artwork"></figure>
+  <figure class="art"><img id="art" src="assets/backstage-ep-poster.webp" alt="Tara Noxis Backstage: the original titled cover with warm stage lights"></figure>
   <div class="console">
     <p class="kicker">Tara Noxis</p>
     <h1>The Voice Behind the Universe</h1>
@@ -85,18 +101,14 @@ pre{font:1rem/1.65 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
 'use strict';
 const tracks = {
   'tara-noxis': {
-    number: '01', title: 'Tara Noxis', art: 'assets/cover.png',
-    alt: 'The Voice Behind the Universe album artwork',
-    audio: 'assets/audio.mp3?v=968b20b5d581', lyrics: 'assets/lyrics.txt'
+    number: '01', title: 'Tara Noxis', audio: 'assets/audio.mp3?v=968b20b5d581', lyrics: 'assets/lyrics.txt'
   },
   backstage: {
-    number: '02', title: 'Backstage', art: 'assets/backstage-cover.webp',
-    alt: 'Tara Noxis in a leather jacket under warm stage lights',
-    audio: 'assets/backstage.mp3?v=ed77c8f20fe0', lyrics: 'assets/backstage-lyrics.txt'
+    number: '02', title: 'Backstage', audio: 'assets/backstage.mp3?v=ed77c8f20fe0', lyrics: 'assets/backstage-lyrics.txt'
   }
 };
 const el = id => document.getElementById(id);
-const audio = el('audio'), art = el('art'), status = el('status'), dialog = el('lyricsDialog');
+const audio = el('audio'), status = el('status'), dialog = el('lyricsDialog');
 const choices = [...document.querySelectorAll('button[data-track]')];
 let current = 'tara-noxis', request = 0, lyricRequest = 0;
 async function selectTrack(id, play) {
@@ -106,10 +118,8 @@ async function selectTrack(id, play) {
   status.textContent = '';
   if (id !== current) {
     current = id;
-    document.documentElement.dataset.track = id;
     el('trackNumber').textContent = 'Track ' + t.number;
     el('trackTitle').textContent = t.title;
-    art.src = t.art; art.alt = t.alt;
     audio.src = t.audio;
     audio.setAttribute('aria-label', 'Audio player: ' + t.title);
     el('showLyrics').setAttribute('aria-label', 'Lyrics for ' + t.title);
