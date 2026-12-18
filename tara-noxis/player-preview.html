@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Voice Behind the Universe · Player Preview</title>
+<title>Tara Noxis · Player Preview</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon.png">
 <style>
@@ -69,24 +69,61 @@ header{margin-block-end:clamp(.25rem,1.5svh,.85rem)}
  .lyric-button{min-height:37px}
  .list-title{margin:.2rem 0 .13rem}
 }
+
+.venue{position:fixed;inset:0;pointer-events:none;z-index:0}
+.venue svg{display:block;width:100%;height:100%}
+.venue::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,13,.13),rgba(8,9,13,.19) 37%,rgba(8,9,13,.72) 70%,rgba(8,9,13,.93)),linear-gradient(0deg,rgba(8,9,13,.14),transparent 30%,rgba(8,9,13,.39))}
+main{position:relative;z-index:1}
+@media(max-width:650px){.venue::after{background:linear-gradient(180deg,rgba(8,9,13,.32),rgba(8,9,13,.83) 53%,rgba(8,9,13,.94));}}
 </style>
 </head>
 <body>
+<div class="venue" aria-hidden="true">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs>
+ <linearGradient id="stageWall" x2="0" y2="1"><stop stop-color="#29252b"/><stop offset="1" stop-color="#110f17"/></linearGradient>
+ <linearGradient id="stageFloor" x2="0" y2="1"><stop stop-color="#282027"/><stop offset="1" stop-color="#110f18"/></linearGradient>
+ <linearGradient id="stageCurtain" x1="0" x2="1" y1="0" y2=".06"><stop stop-color="#080910"/><stop offset=".46" stop-color="#1b151c"/><stop offset=".69" stop-color="#0e0c13"/><stop offset="1" stop-color="#2a1b22"/></linearGradient>
+ <linearGradient id="stageBeam" x1=".26" x2=".8" y1="0" y2="1"><stop stop-color="#f8c784" stop-opacity=".58"/><stop offset="1" stop-color="#cf713a" stop-opacity=".03"/></linearGradient>
+ <radialGradient id="stagePool"><stop stop-color="#dda170" stop-opacity=".61"/><stop offset="1" stop-color="#884925" stop-opacity="0"/></radialGradient>
+ <radialGradient id="stageHaze"><stop stop-color="#88573e" stop-opacity=".43"/><stop offset="1" stop-color="#88573e" stop-opacity="0"/></radialGradient>
+ <filter id="stageSoft"><feGaussianBlur stdDeviation="17"/></filter>
+</defs>
+<path fill="url(#stageWall)" d="M0 0H1600V736H0Z"/>
+<ellipse cx="505" cy="445" rx="480" ry="482" fill="url(#stageHaze)"/>
+<path fill="url(#stageFloor)" d="M0 715H1600V1000H0Z"/>
+<g fill="none" stroke="#584049" stroke-width="2" opacity=".35">
+<path d="M0 790H1600M0 844H1600M0 913H1600M0 989H1600M487 714 350 1000M609 714 645 1000M731 714 955 1000M834 714 1281 1000"/>
+</g>
+<path fill="url(#stageBeam)" filter="url(#stageSoft)" d="M371 171h22l542 680-604-81z"/>
+<ellipse cx="542" cy="819" rx="420" ry="100" fill="url(#stagePool)" transform="rotate(5 542 819)"/>
+<path fill="url(#stageCurtain)" d="M0 0H352c30 93 47 208 51 318-7 125-38 241-62 367-27 21-62 21-105 34-56-15-139 11-236-7Z"/>
+<g fill="none" stroke="#74464c" stroke-width="4" opacity=".24">
+ <path d="M47 0q68 468 9 708M117-6q52 461-4 716M203 0q62 460-8 716M279-5q83 470 2 709M341 0q88 468 0 685"/>
+</g>
+<g fill="none" stroke="#252029" stroke-width="7" opacity=".6"><path d="M955 0v728M979 0v724M1323 0v724M1347 0v720M959 314h388m-382 25h379"/></g>
+<g fill="#0b0b10" opacity=".79"><path d="M1103 611h208v133h-208z"/><path d="M1333 637h162v107h-162z"/></g>
+<path fill="none" stroke="#a56f48" stroke-width="3" opacity=".33" d="M1159 647h93m122 24h80"/>
+<g fill="none" stroke="#0a0910" stroke-linecap="round" opacity=".84">
+ <path stroke-width="8" d="M-19 946c81-57 145 22 367-48 54-17 74-46 17-44-50 2-82 38-41 67 46 32 188 38 257 104"/>
+ <path stroke-width="5" d="M-21 969c90-38 149 1 257-12 139-16 244-58 332-37 47 11 77 32 101 81"/>
+</g>
+</svg></div>
 <main>
 <header><a href="./">← Original album page</a><span>Compact player</span></header>
 <div class="stage">
   <figure class="art"><img id="art" src="assets/backstage-ep-poster.webp" alt="Tara Noxis Backstage: the original titled cover with warm stage lights"></figure>
   <div class="console">
-    <p class="kicker">Tara Noxis</p>
-    <h1>The Voice Behind the Universe</h1>
+    <p class="kicker">The Voice Behind the Universe</p>
+    <h1>Tara Noxis</h1>
     <p class="track-number" id="trackNumber">Track 01</p>
-    <h2 id="trackTitle">Tara Noxis</h2>
-    <audio id="audio" aria-label="Audio player: Tara Noxis" controls controlslist="nodownload" preload="metadata" src="assets/audio.mp3?v=968b20b5d581"></audio>
-    <button class="lyric-button" id="showLyrics" type="button" aria-label="Lyrics for Tara Noxis">Lyrics</button>
+    <h2 id="trackTitle">Activation</h2>
+    <audio id="audio" aria-label="Audio player: Activation" controls controlslist="nodownload" preload="metadata" src="assets/audio.mp3?v=968b20b5d581"></audio>
+    <button class="lyric-button" id="showLyrics" type="button" aria-label="Lyrics for Activation">Lyrics</button>
     <p id="status" class="status" role="status"></p>
     <span class="list-title" id="listTitle">Tracklist</span>
     <ol class="tracks" aria-labelledby="listTitle">
-      <li><button class="pick" type="button" data-track="tara-noxis" aria-pressed="true"><span class="n">01</span><span>Tara Noxis</span><span class="mark" aria-hidden="true">Selected</span></button></li>
+      <li><button class="pick" type="button" data-track="tara-noxis" aria-pressed="true"><span class="n">01</span><span>Activation</span><span class="mark" aria-hidden="true">Selected</span></button></li>
       <li><button class="pick" type="button" data-track="backstage" aria-pressed="false"><span class="n">02</span><span>Backstage</span><span class="mark" aria-hidden="true"></span></button></li>
     </ol>
   </div>
@@ -101,7 +138,7 @@ header{margin-block-end:clamp(.25rem,1.5svh,.85rem)}
 'use strict';
 const tracks = {
   'tara-noxis': {
-    number: '01', title: 'Tara Noxis', audio: 'assets/audio.mp3?v=968b20b5d581', lyrics: 'assets/lyrics.txt'
+    number: '01', title: 'Activation', audio: 'assets/audio.mp3?v=968b20b5d581', lyrics: 'assets/lyrics.txt'
   },
   backstage: {
     number: '02', title: 'Backstage', audio: 'assets/backstage.mp3?v=ed77c8f20fe0', lyrics: 'assets/backstage-lyrics.txt'
