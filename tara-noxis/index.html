@@ -86,6 +86,28 @@ pre{
  margin:.4rem 0 .45rem;
 }
 .player section + section{margin-top:1.25rem}
+
+#backstage{
+ padding:1.6rem min(4vw,1.4rem) 1.15rem;
+ background:radial-gradient(ellipse at 68% 12%,rgba(172,105,46,.23),transparent 64%);
+ scroll-margin-top:1rem;
+}
+#backstage .track-cover{
+ display:block;
+ width:min(100%,340px);
+ height:auto;
+ margin:0 auto 1rem;
+}
+@media(min-width:640px){
+ #backstage{
+  display:grid;
+  grid-template-columns:minmax(0,200px) minmax(0,1fr);
+  gap:1.6rem;
+  align-items:center;
+  text-align:left;
+ }
+ #backstage .track-cover{margin:0}
+}
 </style>
 </head>
 <body>
@@ -103,10 +125,13 @@ pre{
 <button id="showLyrics" aria-label="Lyrics for Tara Noxis">Lyrics</button>
 </section>
 
-<section aria-labelledby="track-backstage">
+<section id="backstage" aria-labelledby="track-backstage">
+ <img class="track-cover" src="assets/backstage-cover.webp" width="900" height="1202" loading="lazy" decoding="async" alt="Tara Noxis backstage in a leather jacket under warm stage lights.">
+ <div class="track-body">
 <h2 id="track-backstage">02 · Backstage</h2>
 <audio aria-label="Backstage" controls controlsList="nodownload" preload="none" src="assets/backstage.mp3?v=ed77c8f20fe0"></audio>
 <button id="showBackstageLyrics" aria-label="Lyrics for Backstage">Lyrics</button>
+ </div>
 </section>
 
 <nav>
