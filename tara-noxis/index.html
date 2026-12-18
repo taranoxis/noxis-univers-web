@@ -100,12 +100,13 @@ pre{
 <audio aria-label="Tara Noxis" controls controlsList="nodownload"
  preload="metadata"
  src="assets/audio.mp3?v=968b20b5d581"></audio>
-<button id="showLyrics">Lyrics</button>
+<button id="showLyrics" aria-label="Lyrics for Tara Noxis">Lyrics</button>
 </section>
 
 <section aria-labelledby="track-backstage">
 <h2 id="track-backstage">02 · Backstage</h2>
 <audio aria-label="Backstage" controls controlsList="nodownload" preload="none" src="assets/backstage.mp3?v=ed77c8f20fe0"></audio>
+<button id="showBackstageLyrics" aria-label="Lyrics for Backstage">Lyrics</button>
 </section>
 
 <nav>
@@ -113,9 +114,9 @@ pre{
 </nav>
 </div>
 
-<dialog id="lyrics">
+<dialog id="lyrics" aria-labelledby="lyricsTitle">
 <button id="closeLyrics">✕ Close</button>
-<h2>TARA NOXIS</h2>
+<h2 id="lyricsTitle">TARA NOXIS</h2>
 <pre id="lyricsText"></pre>
 </dialog>
 
@@ -127,17 +128,23 @@ players.forEach(active => {
  }));
 });
 const dialog = document.getElementById('lyrics');
-document.getElementById('showLyrics').onclick = async () => {
+async function openLyrics(title, url) {
  const target = document.getElementById('lyricsText');
+ document.getElementById('lyricsTitle').textContent = title;
+ target.textContent = 'Loading lyrics...';
+ dialog.showModal();
  try {
-  const response = await fetch('assets/lyrics.txt');
+  const response = await fetch(url);
   if (!response.ok) throw new Error();
   target.textContent = await response.text();
  } catch {
-  target.textContent = 'Lyrics coming soon.';
+  target.textContent = 'Lyrics are temporarily unavailable.';
  }
- dialog.showModal();
-};
+}
+document.getElementById('showLyrics').onclick =
+ () => openLyrics('TARA NOXIS', 'assets/lyrics.txt');
+document.getElementById('showBackstageLyrics').onclick =
+ () => openLyrics('BACKSTAGE', 'assets/backstage-lyrics.txt');
 document.getElementById('closeLyrics').onclick =
  () => dialog.close();
 </script>
