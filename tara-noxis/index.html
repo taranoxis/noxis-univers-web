@@ -109,7 +109,7 @@ main{position:relative;z-index:1}
 @media(max-width:650px){.playback{margin-block:.35rem 0}}
 .album-head{display:flex;align-items:center;gap:.65rem}
 #showCover{background:none;border:0;padding:0;cursor:zoom-in;flex:none}
-#showCover img{display:block;width:46px;height:46px;object-fit:cover}
+#showCover img{display:block;width:clamp(64px,9vw,108px);height:auto;aspect-ratio:1;object-fit:cover}
 .album-full{display:block;width:100%;height:auto;margin-top:.7rem}
 .pick{grid-template-columns:1.75rem 30px minmax(0,1fr) auto;gap:.45rem}
 .pick img{width:30px;height:30px;object-fit:cover}
@@ -117,8 +117,9 @@ main{position:relative;z-index:1}
 .track-pager{display:flex;align-items:center;gap:.35rem;justify-content:flex-end;color:var(--dim);font-size:.77rem}
 .track-pager button{border:0;background:none;color:var(--accent);cursor:pointer;font:1.45rem system-ui;min-width:44px;min-height:44px}
 .track-pager button:disabled{opacity:.35;cursor:default}
+.track-pager[hidden]{display:none}
 @media(min-width:651px){h1{font-size:clamp(1.45rem,3vw,2.1rem)}}
-@media(max-width:650px){.art{height:clamp(18px,calc(100svh - 465px),155px)} .pick{font-size:.85rem} .pick .mark{display:none} .pick{grid-template-columns:1.55rem 30px minmax(0,1fr)}}
+@media(max-width:650px){.art{height:clamp(18px,calc(100svh - 477px),155px)} .pick{font-size:.85rem} .pick .mark{display:none} .pick{grid-template-columns:1.55rem 30px minmax(0,1fr)}}
 header .ep-buy{color:var(--accent);font-weight:650;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
 header .ep-buy:hover{color:#fff1cf}
 </style>
@@ -130,7 +131,7 @@ header .ep-buy:hover{color:#fff1cf}
 <div class="stage">
   <div class="art" aria-hidden="true"></div>
   <div class="console">
-    <div class="album-head"><button id="showCover" type="button" aria-label="View album cover"><img src="assets/shadows/album-cover.webp" width="46" height="46" alt=""></button><div><p class="kicker">Tara Noxis</p><h1>The Voice Behind the Shadows</h1></div></div>
+    <div class="album-head"><button id="showCover" type="button" aria-label="View album cover"><img src="assets/shadows/album-cover.webp" width="108" height="108" alt=""></button><div><p class="kicker">Tara Noxis</p><h1>The Voice Behind the Shadows</h1></div></div>
     <p class="track-number" id="trackNumber">Track 01</p>
     <h2 id="trackTitle">Activation</h2>
     <div class="playback" id="playback">
@@ -237,20 +238,36 @@ const el = id => document.getElementById(id);
 const audio = el('audio'), status = el('status'), dialog = el('lyricsDialog');
 const choices = [...document.querySelectorAll('button[data-track]')];
 let current = 'tara-noxis', request = 0, lyricRequest = 0;
-const pageSize = 2, pageCount = Math.ceil(choices.length / pageSize);
-let page = 0;
+const roomy = matchMedia('(min-width: 1024px) and (min-height: 860px)');
+const medium = matchMedia('(min-width: 700px) and (min-height: 675px)');
+const capacity = () => roomy.matches ? 8 : medium.matches ? 4 : 2;
+let pageSize = capacity(), pageCount = Math.ceil(choices.length / pageSize), page = 0;
 function showPage(n) {
   page = Math.max(0, Math.min(pageCount - 1,n));
   for (const [i,choice] of choices.entries()) choice.parentElement.hidden = Math.floor(i / pageSize) !== page;
   el('trackPage').textContent = String(page * pageSize + 1) + '–' + Math.min((page+1)*pageSize,choices.length) + ' / ' + choices.length;
   el('prevPage').disabled = page === 0;
   el('nextPage').disabled = page === pageCount - 1;
+  el('trackPage').parentElement.hidden = pageCount === 1;
 }
 el('prevPage').addEventListener('click',()=>showPage(page-1));
 el('nextPage').addEventListener('click',()=>showPage(page+1));
 el('showCover').addEventListener('click',()=>el('coverDialog').showModal());
 el('closeCover').addEventListener('click',()=>el('coverDialog').close());
 showPage(0);
+function resizeTracks() {
+  const size = capacity();
+  if (size === pageSize) return;
+  const focused = choices.indexOf(document.activeElement);
+  const anchor = focused >= 0 ? focused : page * pageSize;
+  const moveFocus = focused < 0 && el('trackPage').parentElement.contains(document.activeElement);
+  pageSize = size;
+  pageCount = Math.ceil(choices.length / pageSize);
+  showPage(Math.floor(anchor / pageSize));
+  if (moveFocus && pageCount === 1) choices[anchor]?.focus();
+}
+roomy.addEventListener('change',resizeTracks);
+medium.addEventListener('change',resizeTracks);
 const clefPlay = el('clefPlay');
 function syncPlayButton() {
   const playing = !audio.paused && !audio.ended;
