@@ -209,14 +209,50 @@ const songs = [
   {
     "id": "tn:tara-noxis",
     "title": "Activation",
-    "album": "TARA NOXIS",
+    "album": "The Voice Behind the Shadows",
     "src": "../tara-noxis/assets/audio.mp3?v=968b20b5d581"
   },
   {
     "id": "tn:backstage",
     "title": "Backstage",
-    "album": "TARA NOXIS",
+    "album": "The Voice Behind the Shadows",
     "src": "../tara-noxis/assets/backstage.mp3?v=ed77c8f20fe0"
+  },
+  {
+    "id": "tn:the-beauty-of-darkness",
+    "title": "The Beauty of Darkness",
+    "album": "The Voice Behind the Shadows",
+    "src": "../tara-noxis/assets/shadows/03-the-beauty-of-darkness.mp3?v=19cf192b1831"
+  },
+  {
+    "id": "tn:life-i-owe-you-nothing",
+    "title": "Life, I Owe You Nothing",
+    "album": "The Voice Behind the Shadows",
+    "src": "../tara-noxis/assets/shadows/04-life-i-owe-you-nothing.mp3?v=21e08654ddef"
+  },
+  {
+    "id": "tn:the-anatomy-of-silence",
+    "title": "The Anatomy of Silence",
+    "album": "The Voice Behind the Shadows",
+    "src": "../tara-noxis/assets/shadows/05-the-anatomy-of-silence.mp3?v=da0be760d68d"
+  },
+  {
+    "id": "tn:silver-rebellion-live",
+    "title": "Silver Rebellion — Live",
+    "album": "The Voice Behind the Shadows",
+    "src": "../tara-noxis/assets/shadows/06-silver-rebellion-live.mp3?v=ba6e19b5ad49"
+  },
+  {
+    "id": "tn:beyond-the-mirror",
+    "title": "Beyond the Mirror",
+    "album": "The Voice Behind the Shadows",
+    "src": "../tara-noxis/assets/shadows/07-beyond-the-mirror.mp3?v=dc99bb32f92a"
+  },
+  {
+    "id": "tn:even-rebels-need-a-home",
+    "title": "Even Rebels Need a Home",
+    "album": "The Voice Behind the Shadows",
+    "src": "../tara-noxis/assets/shadows/08-even-rebels-need-a-home.mp3?v=3488f19b8a5f"
   },
   {
     "id": "vl:track-01",

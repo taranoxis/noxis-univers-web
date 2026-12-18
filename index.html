@@ -2493,6 +2493,18 @@ button.discover-project:hover,button.discover-project:focus-visible{
   border:0 !important;
   box-shadow:none !important;
 }
+.tara-noxis-hotspot span {display:none}
+@media (max-aspect-ratio: 1/1), (pointer:coarse) {
+  .scene a.tara-noxis-hotspot {
+    position:fixed; inset:auto auto max(60px, calc(env(safe-area-inset-bottom) + 52px)) 50%;
+    transform:translateX(-50%); width:max-content; max-width:calc(100vw - 24px);
+    height:auto; min-height:44px; padding:8px 14px; display:grid; place-items:center;
+    text-align:center; text-decoration:none; border-radius:22px;
+    background:#10141e !important; color:#f8e9ba; font:600 14px/1.3 system-ui,sans-serif;
+  }
+  .scene a.tara-noxis-hotspot span {display:inline}
+  .scene a.tara-noxis-hotspot:focus-visible {outline:2px solid #f0c76d;outline-offset:3px}
+}
 </style>
 <style>
 .discover-project-list[data-view="library-de"]{grid-template-columns: minmax(0, 1fr)}
@@ -2772,7 +2784,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 <a class="hotspot tara-noxis-hotspot"
        href="tara-noxis/"
        aria-label="The Voice Behind the Shadows by Tara Noxis"
-       title="The Voice Behind the Shadows"></a>
+       title="The Voice Behind the Shadows"><span>The Voice Behind the Shadows</span></a>
 
 <!-- LARGE BUTTONS -->
 
