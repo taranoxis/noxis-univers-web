@@ -210,7 +210,7 @@ const songs = [
     "id": "tn:tara-noxis",
     "title": "Tara Noxis",
     "album": "The Voice Behind the Universe",
-    "src": "../tara-noxis/assets/audio.mp3"
+    "src": "../tara-noxis/assets/audio.mp3?v=968b20b5d581"
   },
   {
     "id": "vl:track-01",
