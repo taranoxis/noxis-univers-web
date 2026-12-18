@@ -346,6 +346,13 @@ async function selectTrack(id, play) {
   }
 }
 for (const choice of choices) choice.addEventListener('click', () => selectTrack(choice.dataset.track,true));
+audio.addEventListener('ended', () => {
+  const index = choices.findIndex(choice => choice.dataset.track === current);
+  if (!audio.ended || index < 0 || index + 1 >= choices.length) return;
+  const next = index + 1;
+  showPage(Math.floor(next / pageSize));
+  selectTrack(choices[next].dataset.track,true);
+});
 el('showLyrics').addEventListener('click', async () => {
   const kept = ++lyricRequest, t = tracks[current];
   el('lyricsTitle').textContent = t.title + ' · Lyrics';
