@@ -2493,26 +2493,27 @@ button.discover-project:hover,button.discover-project:focus-visible{
   border:0 !important;
   box-shadow:none !important;
 }
-.tara-noxis-hotspot .shadows-card-content {display:none}
+.shadows-mobile-card {display:none}
 @media (max-width: 760px), (max-aspect-ratio: 1/1), (any-pointer:coarse) {
-  .scene a.tara-noxis-hotspot {
-    position:fixed; inset:auto auto max(62px, calc(env(safe-area-inset-bottom) + 56px)) 50%;
+  .scene a.tara-noxis-hotspot {display:none}
+  .shadows-mobile-card {
+    position:fixed; z-index:45; inset:auto auto max(62px, calc(env(safe-area-inset-bottom) + 56px)) 50%;
     transform:translateX(-50%); width:min(282px, calc(100vw - 24px));
     height:auto; min-height:48px; display:block; box-sizing:border-box;
     padding:6px; border-radius:12px; text-decoration:none;
     background:#10141e !important; color:#f8e9ba; font:600 14px/1.2 system-ui,sans-serif;
     text-align:left;
   }
-  .scene a.tara-noxis-hotspot .shadows-card-content {
+  .shadows-mobile-card .shadows-card-content {
     display:grid; grid-template-columns:52px minmax(0,1fr); align-items:center; gap:10px;
   }
   .shadows-card-content img {display:block; width:52px; height:52px; border-radius:7px}
   .shadows-card-copy {display:grid; gap:3px}
   .shadows-card-copy small {color:#ddd3bf; font-size:11px; font-weight:500}
-  .scene a.tara-noxis-hotspot:focus-visible {outline:2px solid #f0c76d;outline-offset:3px}
+  .shadows-mobile-card:focus-visible {outline:2px solid #f0c76d;outline-offset:3px}
 }
 @media (max-height: 430px) and (orientation: landscape) {
-  .scene a.tara-noxis-hotspot .shadows-card-content {grid-template-columns:40px minmax(0,1fr)}
+  .shadows-mobile-card .shadows-card-content {grid-template-columns:40px minmax(0,1fr)}
   .shadows-card-content img {width:40px;height:40px}
 }
 </style>
@@ -2723,6 +2724,16 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
      MAIN 3D INTERFACE
 ===================================== -->
 
+<a class="shadows-mobile-card"
+       href="tara-noxis/"
+       aria-label="The Voice Behind the Shadows by Tara Noxis"
+       title="The Voice Behind the Shadows">
+      <span class="shadows-card-content">
+        <img src="tara-noxis/assets/shadows/album-cover.webp" width="52" height="52" alt="" decoding="async">
+        <span class="shadows-card-copy">The Voice Behind the Shadows<small>Tara Noxis · Listen to the EP</small></span>
+      </span>
+    </a>
+
 <div class="world">
 
   <div class="scene" id="scene">
@@ -2794,12 +2805,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 <a class="hotspot tara-noxis-hotspot"
        href="tara-noxis/"
        aria-label="The Voice Behind the Shadows by Tara Noxis"
-       title="The Voice Behind the Shadows">
-      <span class="shadows-card-content">
-        <img src="tara-noxis/assets/shadows/album-cover.webp" width="52" height="52" alt="" decoding="async">
-        <span class="shadows-card-copy">The Voice Behind the Shadows<small>Tara Noxis · Listen to the EP</small></span>
-      </span>
-    </a>
+       title="The Voice Behind the Shadows"></a>
 
 <!-- LARGE BUTTONS -->
 
