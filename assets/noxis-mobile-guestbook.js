@@ -11,7 +11,7 @@ const albums = [
 ];
 const areas = [
   action('Choose your path', 'Explore the Universe', '✦', 'biggerButton'),
-  action('GENESIS', 'Open the origin story', '✷', 'universeNavButton'),
+  link('GENESIS', 'Listen to the EP', '✷', 'genesis/', 'genesis/media/01.webp'),
   link('NOXIS Atelier', 'Explore the looks', '✦', 'atelier/'),
   action('NOXIS Entities', 'Meet the NOXIS family', '✧', 'galleryButton', false, 'assets/noxis-entities-entrance.webp'),
   link('NOXIS TV', 'Play music with a video or cover', '▸', 'noxis-tv/'),
