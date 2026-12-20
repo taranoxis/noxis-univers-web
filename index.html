@@ -2495,7 +2495,7 @@ button.discover-project:hover,button.discover-project:focus-visible{
 }
 </style>
 <style>
-.discover-project-list[data-view="library-de"]{grid-template-columns: minmax(0, 1fr)}
+.discover-project-list[data-view="library-de"],.discover-project-list[data-view="library-ro"]{grid-template-columns: minmax(0, 1fr)}
 a.discover-project.discover-book{display:grid;grid-template-columns:clamp(72px,23%,116px) minmax(0,1fr);align-items:center;gap:clamp(12px,4vw,25px);max-width:560px;text-decoration:none;text-align:left;background:transparent;border:0;box-shadow:none;padding:12px 0}
 a.discover-project.discover-book:hover h4{text-decoration:underline;text-underline-offset:.2em}
 a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline-offset:5px}
@@ -3916,8 +3916,8 @@ document.addEventListener(
     "library-ro": {
       parent: "library",
       title: "Romanian Books",
-      intro: "Romanian-language books will appear here.",
-      projects: []
+      intro: "Citește un fragment din colecția în limba română.",
+      projects: [["▤", "Protonul și-a făcut bagajul", "O călătorie ilustrată cu umor, de la particule la galaxii.", "CITEȘTE PROLOGUL", null, "books/protonul/", [960, 960]]]
     },
     "library-de": {
       parent: "library",
@@ -3967,7 +3967,7 @@ document.addEventListener(
       detailList.hidden = data.projects.length === 0;
       let focusTarget = title;
 
-      data.projects.forEach(([symbol, name, summary, status, nextSection, url]) => {
+      data.projects.forEach(([symbol, name, summary, status, nextSection, url, coverSize = [430, 645]]) => {
         const project = document.createElement(nextSection ? "button" : url ? "a" : "article");
         project.className = "discover-project";
         if (nextSection) {
@@ -3979,13 +3979,14 @@ document.addEventListener(
 
         if (url) {
           project.href = url;
+          if (section === "library-ro") project.lang = "ro";
           project.classList.add("discover-book");
           const cover = document.createElement("img");
           cover.className = "discover-book-cover";
           cover.src = url + "cover.webp";
           cover.alt = "";
-          cover.width = 430;
-          cover.height = 645;
+          cover.width = coverSize[0];
+          cover.height = coverSize[1];
           cover.loading = "lazy";
           project.append(cover);
         }
