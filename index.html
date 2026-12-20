@@ -3158,7 +3158,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 
   <div class="universe-shell">
 
-    <button class="universe-close" id="universeClose" onclick="document.getElementById('universe').classList.remove('open')">×</button>
+    <button class="universe-close" id="universeClose" aria-label="Close Choose Your Path" onclick="document.getElementById('universe').classList.remove('open')">×</button>
 
     <div class="choose-path-portal-wrap">
       <button class="portal-close-hotspot" id="portalCloseHotspot" onclick="document.getElementById('universe').classList.remove('open')" aria-label="Close portal"></button>
@@ -3712,7 +3712,7 @@ document.addEventListener(
      aria-modal="true" aria-label="Discover">
   <div class="discover-content">
     <button class="discover-close" id="discoverClose"
-      aria-label="Close Discover">×</button>
+      aria-label="Back from Discover"><span aria-hidden="true">×</span> Back</button>
     <h2>DISCOVER</h2>
     
     
@@ -5439,8 +5439,8 @@ if (returnPortal) {
 <!-- NOXIS SOUND LAB V1 -->
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
-<link rel="stylesheet" href="assets/noxis-mobile.css?v=3">
-<script src="assets/noxis-mobile-guestbook.js?v=14"></script>
+<link rel="stylesheet" href="assets/noxis-mobile.css?v=4">
+<script src="assets/noxis-mobile-guestbook.js?v=15"></script>
 <script defer src="assets/noxis-eq.js?v=1"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
@@ -5511,15 +5511,28 @@ if (returnPortal) {
 <button type="button" id="noxisPrivacySettings" hidden>Privacy settings</button>
 <script src="assets/vendor/cookieconsent-3.3.0/cookieconsent.umd.js" defer></script>
 <script src="assets/noxis-consent.js" defer></script>
+<style id="discover-mobile-exit">
+#discoverScreen .discover-content > #discoverClose {
+  position:absolute;top:16px;right:16px;z-index:60;float:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-width:44px;min-height:44px;padding:0 12px;font:600 15px/1 system-ui,sans-serif;
+  color:#f5d58d;background:#0a1a28;border:0;border-radius:22px;
+}
+#discoverClose span{font-size:23px;line-height:1}
+@media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px) {
+  #discoverScreen .discover-content > #discoverClose {
+    position:sticky;top:0;right:auto;display:flex;width:max-content;
+    align-items:center;justify-content:center;clear:both;
+    margin:0 0 0 auto;
+    height:44px;
+  }
+}
+</style>
 <style id="discover-frameless-cards">
-#discoverScreen #discoverCards .discover-card,
-#discoverScreen #noxisGalacticStage #discoverCards .discover-card,
 #discoverScreen #discoverDetail .discover-project-list > .discover-project,
 #discoverScreen #discoverDetail {
   border:0!important;box-shadow:none!important;
 }
-#discoverScreen #discoverCards .discover-card::before,
-#discoverScreen #noxisGalacticStage #discoverCards .discover-card::before,
 #discoverScreen #discoverDetail .discover-project-list > .discover-project::before {
   border:0!important;box-shadow:none!important;
 }

@@ -84,9 +84,7 @@ html,body{width:100%!important;max-width:100%!important}
 
 /* Frameless navigation: keep artwork and keyboard focus, not decorative outlines. */
 @media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px) {
-  .gallery-grid .entity,
-  #noxisGalacticStage #discoverCards .discover-card {border:0!important;box-shadow:none!important}
-  #noxisGalacticStage #discoverCards .discover-card::before {border:0;box-shadow:none}
+  .gallery-grid .entity {border:0!important;box-shadow:none!important}
   .gallery-grid .entity:focus-visible,
   #noxisGalacticStage #discoverCards .discover-card:focus-visible {outline:2px solid #f5d58d;outline-offset:3px}
 }

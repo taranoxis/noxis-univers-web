@@ -187,14 +187,20 @@ h1{font-family:Cinzel,serif;margin-top:6px;font-size:clamp(1.02rem,5vw,2.9rem);f
 }
 #homeBack:hover{background:rgba(35,45,80,.95)}
 #homeBack:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}
-@media(max-width:640px){header{padding-top:62px}}
+#homeBack{gap:7px;min-height:44px}
+#homeBack span{font-size:20px;line-height:1}
+@media(max-width:640px){
+  header{padding-top:68px}
+  .portal-nav{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
+  #closeBtn{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:44px;height:44px}
+}
 
 </style>
 <link rel="stylesheet" href="../../assets/noxis-eq.css?v=1">
 <style>#player .noxis-eq-trigger{min-width:36px;padding:0 .45rem;font-size:.73rem;line-height:1;height:36px;min-height:36px}</style>
 </head>
 <body>
-<nav class="portal-nav" aria-label="Universe navigation"><a id="homeBack" href="../../index.html" aria-label="Back to main page">← Back</a>
+<nav class="portal-nav" aria-label="Universe navigation"><a id="homeBack" href="../../index.html" aria-label="Back to NOXIS Universe"><span aria-hidden="true">×</span> Back</a>
 <a class="portal-buy" href="https://payhip.com/b/oYZVG" target="_blank" rel="noopener noreferrer">Buy EP on Payhip</a></nav>
 <div class="page" id="page">
   <div class="nebulae"></div>
@@ -205,7 +211,7 @@ h1{font-family:Cinzel,serif;margin-top:6px;font-size:clamp(1.02rem,5vw,2.9rem);f
     <div class="tagline">Eight questions. One universe.</div>
   </header>
 
-  <button id="closeBtn" aria-label="Immersive view">✕</button>
+  <button id="closeBtn" type="button" aria-label="Hide headings and labels" aria-pressed="false" title="Immersive view">⛶</button>
 
   <main class="stage" id="stage">
     <canvas id="stars"></canvas>
@@ -769,8 +775,8 @@ addEventListener("keydown",e=>{
 $("closeBtn").addEventListener("click",()=>{
   const page=$("page");page.classList.toggle("immersive");
   const im=page.classList.contains("immersive");
-  $("closeBtn").textContent=im?"✦":"✕";
-  $("closeBtn").setAttribute("aria-label",im?"Show interface":"Immersive view");
+  $("closeBtn").textContent=im?"✦":"⛶";
+  $("closeBtn").setAttribute("aria-pressed",String(im));
 });
 /* time poller */
 setInterval(()=>{if(engine.playing)window.NoxisSleep?.check();if(engine.playing)ui.time(engine.getTime(),engine.dur);if(engine.id&&window.lyricsTick)window.lyricsTick(engine.getTime());},180);
