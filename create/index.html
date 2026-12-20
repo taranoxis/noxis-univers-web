@@ -43,7 +43,7 @@
   }
   .hotspot::before{
     content:""; position:absolute; inset:6%;
-    border-radius:16px; border:1px solid transparent;
+    border-radius:16px; border:0;
     background:radial-gradient(ellipse at 50% 45%, rgba(140,190,255,.14), rgba(255,215,150,.05) 55%, transparent 75%);
     box-shadow:0 0 0 1px transparent, 0 0 26px transparent, inset 0 0 30px transparent;
     opacity:0; transition:opacity .35s ease, box-shadow .35s ease;
@@ -51,7 +51,7 @@
   }
   .hotspot:hover::before, .hotspot:focus-visible::before, .hotspot.reveal::before{
     opacity:1;
-    border-color:rgba(255,215,150,.5);
+
     box-shadow:0 0 26px rgba(130,180,255,.4), inset 0 0 34px rgba(255,205,130,.16);
   }
   .hotspot:focus-visible{outline:2px solid rgba(255,225,160,.9); outline-offset:2px}
@@ -222,7 +222,7 @@ body{justify-content:flex-start;padding-top:64px;padding-bottom:24px}
 .create-mobile-nav{display:block;width:min(100%,900px);padding:16px}
 .create-mobile-nav h2{color:var(--gold);text-align:center;font-size:1.3rem}
 .create-mobile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.create-mobile-grid button{min-height:56px;padding:12px;border:1px solid var(--gold-soft);border-radius:12px;background:#10182d;color:var(--text);font:600 16px/1.4 system-ui;overflow-wrap:anywhere;cursor:pointer}
+.create-mobile-grid button{min-height:56px;padding:12px;border:0;border-radius:12px;background:#10182d;color:var(--text);font:600 16px/1.4 system-ui;overflow-wrap:anywhere;cursor:pointer}
 .create-mobile-grid button:focus-visible{outline:2px solid var(--gold)}
 .sheet{width:min(100%,720px)}
 .sheet-head{padding:12px;gap:8px}
