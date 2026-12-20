@@ -4,7 +4,7 @@ const link = (title, detail, icon, href, image) => ({title, detail, icon, href, 
 const action = (title, detail, icon, target, openUniverse = false, image) => ({title, detail, icon, target, openUniverse, image});
 const albums = [
   link('The Voice Behind the Shadows', 'Tara Noxis · Listen to the EP', '♫', 'tara-noxis/', 'tara-noxis/assets/shadows/album-cover.webp'),
-  action('Questions to the Universe', 'Explore the album', '✧', 'questionsGalaxyButton'),
+  action('Questions to the Universe', 'Explore the album', '✧', 'questionsGalaxyButton', false, 'projects/questions-to-the-universe/assets/entrance-cover.webp'),
   link('WILD WELS WEST', 'Listen to the EP', '♫', 'wild-wels-west/', 'wild-wels-west/assets/backgrounds/cover-official.jpg'),
   link('After Midnight · Blues Bar', 'Enter the Blues Bar', '♫', 'blues-bar/', 'blues-bar/assets/images/bar.webp'),
   link('Vocea Libertății', 'Enter the Sanctuar', '♫', 'sanctuar/', 'sanctuar/assets/entry.webp'),
