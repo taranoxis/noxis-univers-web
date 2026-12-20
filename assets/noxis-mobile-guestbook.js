@@ -7,7 +7,7 @@ const albums = [
   action('Questions to the Universe', 'Explore the album', '✧', 'questionsGalaxyButton'),
   link('WILD WELS WEST', 'Listen to the EP', '♫', 'wild-wels-west/', 'wild-wels-west/assets/backgrounds/cover-official.jpg'),
   link('After Midnight · Blues Bar', 'Enter the Blues Bar', '♫', 'blues-bar/', 'blues-bar/assets/images/bar.webp'),
-  link('Vocea Libertății', 'Enter the Sanctuar', '♫', 'sanctuar/', 'sanctuar/assets/music/04/cover.webp'),
+  link('Vocea Libertății', 'Enter the Sanctuar', '♫', 'sanctuar/', 'sanctuar/assets/entry.webp'),
 ];
 const areas = [
   action('Choose your path', 'Explore the Universe', '✦', 'biggerButton'),
