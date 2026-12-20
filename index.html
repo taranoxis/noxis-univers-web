@@ -5511,6 +5511,27 @@ if (returnPortal) {
 <button type="button" id="noxisPrivacySettings" hidden>Privacy settings</button>
 <script src="assets/vendor/cookieconsent-3.3.0/cookieconsent.umd.js" defer></script>
 <script src="assets/noxis-consent.js" defer></script>
+<style id="discover-frameless-cards">
+#discoverScreen #discoverCards .discover-card,
+#discoverScreen #noxisGalacticStage #discoverCards .discover-card,
+#discoverScreen #discoverDetail .discover-project-list > .discover-project,
+#discoverScreen #discoverDetail {
+  border:0!important;box-shadow:none!important;
+}
+#discoverScreen #discoverCards .discover-card::before,
+#discoverScreen #noxisGalacticStage #discoverCards .discover-card::before,
+#discoverScreen #discoverDetail .discover-project-list > .discover-project::before {
+  border:0!important;box-shadow:none!important;
+}
+#discoverScreen #discoverCards .discover-card:is(:hover,:focus-visible),
+#discoverScreen #discoverDetail .discover-project:is(a,button):is(:hover,:focus-visible) {
+  filter:brightness(1.12);
+}
+#discoverScreen #discoverCards .discover-card:focus-visible,
+#discoverScreen #discoverDetail .discover-project:is(a,button):focus-visible {
+  outline:2px solid #f0c76d!important;outline-offset:3px;
+}
+</style>
 </body>
 </html>
 
