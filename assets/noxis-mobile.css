@@ -56,3 +56,28 @@ html,body{width:100%!important;max-width:100%!important}
 .universe .universe-close{color:var(--gold2)!important;background:#071017!important;border:1px solid var(--gold)!important;width:44px!important;height:44px!important}
 .universe .noxis-mobile-nav{padding-top:70px}
 }
+
+/* Use the Shadows card design for every touch destination. */
+@media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px) {
+  .noxis-mobile-albums {padding-bottom:4px}
+  .noxis-mobile-grid > .noxis-touch-card {
+    display:grid;grid-template-columns:52px minmax(0,1fr);align-content:center;
+    align-items:center;justify-content:initial;gap:10px;box-sizing:border-box;
+    min-width:0;min-height:64px;padding:6px;border:0;border-radius:12px;
+    background:#10141e;color:#f8e9ba;text-align:left;text-decoration:none;
+    font:600 14px/1.2 system-ui,sans-serif;
+  }
+  .noxis-touch-card:active {background:#202437}
+  .noxis-touch-thumb {
+    position:relative;display:grid;place-items:center;aspect-ratio:1;
+    overflow:hidden;border-radius:7px;background:#23283a;color:#f8e9ba;
+    font:500 24px/1 system-ui,sans-serif;
+  }
+  .noxis-touch-thumb img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+  .noxis-touch-copy {display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+  .noxis-touch-copy strong {font-weight:600}
+  .noxis-touch-copy small {color:#ddd3bf;font:500 11px/1.3 system-ui,sans-serif}
+}
+@media (min-width:421px) and (max-width:540px) {
+  .noxis-mobile-grid > .noxis-touch-card {grid-template-columns:42px minmax(0,1fr);gap:8px}
+}

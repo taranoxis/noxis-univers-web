@@ -2493,29 +2493,6 @@ button.discover-project:hover,button.discover-project:focus-visible{
   border:0 !important;
   box-shadow:none !important;
 }
-.shadows-mobile-card {display:none}
-@media (max-width: 760px), (max-aspect-ratio: 1/1), (any-pointer:coarse) {
-  .scene a.tara-noxis-hotspot {display:none}
-  .shadows-mobile-card {
-    position:fixed; z-index:45; inset:auto auto max(62px, calc(env(safe-area-inset-bottom) + 56px)) 50%;
-    transform:translateX(-50%); width:min(282px, calc(100vw - 24px));
-    height:auto; min-height:48px; display:block; box-sizing:border-box;
-    padding:6px; border-radius:12px; text-decoration:none;
-    background:#10141e !important; color:#f8e9ba; font:600 14px/1.2 system-ui,sans-serif;
-    text-align:left;
-  }
-  .shadows-mobile-card .shadows-card-content {
-    display:grid; grid-template-columns:52px minmax(0,1fr); align-items:center; gap:10px;
-  }
-  .shadows-card-content img {display:block; width:52px; height:52px; border-radius:7px}
-  .shadows-card-copy {display:grid; gap:3px}
-  .shadows-card-copy small {color:#ddd3bf; font-size:11px; font-weight:500}
-  .shadows-mobile-card:focus-visible {outline:2px solid #f0c76d;outline-offset:3px}
-}
-@media (max-height: 430px) and (orientation: landscape) {
-  .shadows-mobile-card .shadows-card-content {grid-template-columns:40px minmax(0,1fr)}
-  .shadows-card-content img {width:40px;height:40px}
-}
 </style>
 <style>
 .discover-project-list[data-view="library-de"]{grid-template-columns: minmax(0, 1fr)}
@@ -2724,15 +2701,6 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
      MAIN 3D INTERFACE
 ===================================== -->
 
-<a class="shadows-mobile-card"
-       href="tara-noxis/"
-       aria-label="The Voice Behind the Shadows by Tara Noxis"
-       title="The Voice Behind the Shadows">
-      <span class="shadows-card-content">
-        <img src="tara-noxis/assets/shadows/album-cover.webp" width="52" height="52" alt="" decoding="async">
-        <span class="shadows-card-copy">The Voice Behind the Shadows<small>Tara Noxis · Listen to the EP</small></span>
-      </span>
-    </a>
 
 <div class="world">
 
@@ -5471,8 +5439,8 @@ if (returnPortal) {
 <!-- NOXIS SOUND LAB V1 -->
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
-<link rel="stylesheet" href="assets/noxis-mobile.css?v=1">
-<script src="assets/noxis-mobile-guestbook.js?v=8"></script>
+<link rel="stylesheet" href="assets/noxis-mobile.css?v=2">
+<script src="assets/noxis-mobile-guestbook.js?v=9"></script>
 <script defer src="assets/noxis-eq.js?v=1"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
