@@ -13,7 +13,7 @@ const areas = [
   action('Choose your path', 'Explore the Universe', '✦', 'biggerButton'),
   action('GENESIS', 'Open the origin story', '✷', 'universeNavButton'),
   link('NOXIS Atelier', 'Explore the looks', '✦', 'atelier/'),
-  action('NOXIS Entities', 'Meet the NOXIS family', '✧', 'galleryButton'),
+  action('NOXIS Entities', 'Meet the NOXIS family', '✧', 'galleryButton', false, 'assets/noxis-entities-entrance.webp'),
   link('NOXIS TV', 'Play music with a video or cover', '▸', 'noxis-tv/'),
   link('Music & Video Studio', 'Open the studio', '♫', 'music-video/'),
   link('Playlists', 'Open your music library', '♫', 'playlists/'),
