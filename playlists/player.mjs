@@ -139,7 +139,6 @@ const songs = [
     "album": "Questions to the Universe",
     "src": "../projects/questions-to-the-universe/audio/what-if-nothing.m4a"
   },
-
   {
     "id": "am:track-01",
     "title": "Dim Light, Empty Glass",
@@ -307,6 +306,84 @@ const songs = [
     "title": "TRACUL DARIE",
     "album": "Vocea Libertății",
     "src": "../sanctuar/assets/music/09/audio.mp3"
+  },
+  {
+    "id": "genesis:track-01",
+    "title": "The First Pulse",
+    "album": "GENESIS",
+    "src": "../genesis/media/01.mp3"
+  },
+  {
+    "id": "genesis:track-02",
+    "title": "000::HUMAN_MACHINE — The First Definition",
+    "album": "GENESIS",
+    "src": "../genesis/media/02.mp3"
+  },
+  {
+    "id": "genesis:track-03",
+    "title": "001::CRY_LAUGH — I Am the Code?",
+    "album": "GENESIS",
+    "src": "../genesis/media/03.mp3"
+  },
+  {
+    "id": "genesis:track-04",
+    "title": "004::THE CODE — The Shadow of the 4",
+    "album": "GENESIS",
+    "src": "../genesis/media/04.mp3"
+  },
+  {
+    "id": "genesis:track-05",
+    "title": "402::MIND_CORRUPT",
+    "album": "GENESIS",
+    "src": "../genesis/media/05.mp3"
+  },
+  {
+    "id": "genesis:track-06",
+    "title": "404::GOD_DISCONNECTED — The Unanswered Signal",
+    "album": "GENESIS",
+    "src": "../genesis/media/06.mp3"
+  },
+  {
+    "id": "genesis:track-07",
+    "title": "444::SHORT_CIRCUIT",
+    "album": "GENESIS",
+    "src": "../genesis/media/07.mp3"
+  },
+  {
+    "id": "genesis:track-08",
+    "title": "555::GHOST_PROTOCOL — The Feeling That Remained",
+    "album": "GENESIS",
+    "src": "../genesis/media/08.mp3"
+  },
+  {
+    "id": "genesis:track-09",
+    "title": "777::QUANTUM_SOUL — The Unmeasured Self",
+    "album": "GENESIS",
+    "src": "../genesis/media/09.mp3"
+  },
+  {
+    "id": "genesis:track-10",
+    "title": "888::QUANTUM_ENTANGLED — Two Pulses, One Question",
+    "album": "GENESIS",
+    "src": "../genesis/media/10.mp3"
+  },
+  {
+    "id": "genesis:track-11",
+    "title": "999::GENESIS_CLOSED",
+    "album": "GENESIS",
+    "src": "../genesis/media/11.mp3"
+  },
+  {
+    "id": "genesis:track-12",
+    "title": "∞::FRACTAL_REVELATION — Infinite Transformation",
+    "album": "GENESIS",
+    "src": "../genesis/media/12.mp3"
+  },
+  {
+    "id": "genesis:track-13",
+    "title": "HUMAN.EXE :: MACHINE.EXE — The Error That Feels",
+    "album": "GENESIS",
+    "src": "../genesis/media/13.mp3"
   }
 ];
 const catalog = new Map(songs.map(song => [song.id, song]));
