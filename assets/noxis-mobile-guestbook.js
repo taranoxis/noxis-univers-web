@@ -3,6 +3,7 @@
 const link = (title, detail, icon, href, image) => ({title, detail, icon, href, image});
 const action = (title, detail, icon, target, openUniverse = false, image) => ({title, detail, icon, target, openUniverse, image});
 const albums = [
+  link('The Whisper of My Soul', 'Tara Noxis · Two volumes · 18 tracks', '♫', 'https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/', 'https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/aproape/01-butterfly-original.png'),
   link('Jenseits der Worte', 'Tara Noxis · Listen to the album', '♫', 'jenseits-der-worte/', 'https://jenseits-der-worte.taranoxis-author.chatgpt.site/cover.png'),
   link('The Voice Behind the Shadows', 'Tara Noxis · Listen to the EP', '♫', 'tara-noxis/', 'tara-noxis/assets/shadows/album-cover.webp'),
   action('Questions to the Universe', 'Explore the album', '✧', 'questionsGalaxyButton', false, 'projects/questions-to-the-universe/assets/entrance-cover.webp'),
