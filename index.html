@@ -2693,6 +2693,13 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
     opacity:1;
 }
 </style>
+<style id="jenseits-entry-style">
+.scene .jenseits-album-entry{position:absolute;left:50%;top:auto;bottom:2.1%;transform:translateX(-50%);z-index:32;display:flex;align-items:center;gap:.55rem;width:max-content;height:auto;max-width:90%;padding:.28rem .7rem .28rem .3rem;border:0;background:#0b141a83;color:#ffe1ad;font:600 .92rem/1.15 Georgia,serif;text-decoration:none;text-shadow:0 1px 5px #000;white-space:nowrap}
+.scene .jenseits-album-entry img{object-fit:cover}
+.scene .jenseits-album-entry small{display:block;font:600 .56rem/1.15 system-ui,sans-serif;letter-spacing:.17em;margin-bottom:.14rem}
+.scene .jenseits-album-entry:hover,.scene .jenseits-album-entry:focus-visible{background:#121c22e0;outline:1px solid #ffd08d;outline-offset:3px}
+@media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px){.scene .jenseits-album-entry{display:none!important}}
+</style>
 </head>
 
 <body>
@@ -2814,6 +2821,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
    aria-label="NOXIS BLUES BAR"></a>
 <a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST"></a>
 <a class="hotspot academy-hotspot" href="academy/" aria-label="NOXIS ACADEMY"></a>
+<a class="hotspot jenseits-album-entry" href="jenseits-der-worte/" aria-label="Jenseits der Worte by Tara Noxis"><img src="https://jenseits-der-worte.taranoxis-author.chatgpt.site/cover.png" width="36" height="36" alt=""><span><small>ALBUM</small>Jenseits der Worte</span></a>
 
 
     <button
@@ -5440,7 +5448,7 @@ if (returnPortal) {
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
 <link rel="stylesheet" href="assets/noxis-mobile.css?v=4">
-<script src="assets/noxis-mobile-guestbook.js?v=15"></script>
+<script src="assets/noxis-mobile-guestbook.js?v=16"></script>
 <script defer src="assets/noxis-eq.js?v=1"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
