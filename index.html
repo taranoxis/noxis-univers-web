@@ -2702,6 +2702,17 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 .scene .jenseits-album-entry:hover img,.scene .jenseits-album-entry:focus-visible img{box-shadow:0 0 0 2px #ffd17a,0 0 22px #f4bc6d;outline:none}
 @media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px){.scene .jenseits-album-entry{display:none!important}}
 </style>
+<style id="noxis-desktop-album-covers">
+.scene .noxis-desktop-album-art{display:none}
+@media (min-width:1025px) and (hover:hover) and (pointer:fine){
+ .scene .noxis-desktop-album-art{position:absolute;display:block;left:var(--album-art-x,50%);top:var(--album-art-y,50%);width:var(--album-art-size,clamp(34px,5vh,54px));height:var(--album-art-size,clamp(34px,5vh,54px));aspect-ratio:1;object-fit:cover;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px #ffd17a99,0 0 15px #f4bc6d88;pointer-events:none;transition:box-shadow .2s}
+ .scene .hotspot:hover .noxis-desktop-album-art,.scene .hotspot:focus-visible .noxis-desktop-album-art{box-shadow:0 0 0 2px #ffd17a,0 0 22px #f4bc6d}
+ .scene .tara-noxis-hotspot{--album-art-x:-4%;overflow:visible}
+ .scene .universe-nav-hotspot{--album-art-y:-38%;--album-art-size:clamp(27px,3.8vh,38px);overflow:visible}
+ .scene .universe-nav-hotspot::after{content:"GENESIS";position:absolute;top:104%;left:50%;transform:translateX(-50%);opacity:0;white-space:nowrap;color:#ffe4a0;font:bold .87rem Georgia,serif;text-shadow:0 1px 5px #000,0 1px 9px #000;pointer-events:none;transition:opacity .2s}
+ .scene .universe-nav-hotspot:hover::after,.scene .universe-nav-hotspot:focus-visible::after{opacity:1}
+}
+</style>
 </head>
 
 <body>
@@ -2740,7 +2751,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
       class="hotspot questions-galaxy-hotspot"
       id="questionsGalaxyButton"
       type="button"
-      aria-label="Questions to the Universe">
+      aria-label="Questions to the Universe"><img class="noxis-desktop-album-art" src="projects/questions-to-the-universe/assets/entrance-cover.webp" width="44" height="44" alt="" decoding="async">
     </button>
 
     <!-- TOP MENU -->
@@ -2761,7 +2772,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
       class="hotspot universe-nav-hotspot"
       id="universeNavButton"
       type="button"
-      aria-label="Universe">
+      aria-label="Universe"><img class="noxis-desktop-album-art" src="genesis/media/01.webp" width="44" height="44" alt="" decoding="async">
     </button>
 
     <button
@@ -2782,7 +2793,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 <a class="hotspot tara-noxis-hotspot"
        href="tara-noxis/"
        aria-label="The Voice Behind the Shadows by Tara Noxis"
-       title="The Voice Behind the Shadows"></a>
+       title="The Voice Behind the Shadows"><img class="noxis-desktop-album-art" src="tara-noxis/assets/shadows/album-cover.webp" width="44" height="44" alt="" decoding="async"></a>
 
 <!-- LARGE BUTTONS -->
 
@@ -2817,11 +2828,11 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 <a class="hotspot sanctuar-hotspot"
    href="sanctuar/"
    aria-label="VOCEA LIBERTĂȚII"
-   ></a>
+   ><img class="noxis-desktop-album-art" src="sanctuar/assets/entry.webp" width="44" height="44" alt="" decoding="async"></a>
 <a class="hotspot blues-bar-hotspot"
    href="blues-bar/"
-   aria-label="NOXIS BLUES BAR"></a>
-<a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST"></a>
+   aria-label="NOXIS BLUES BAR"><img class="noxis-desktop-album-art" src="blues-bar/assets/images/bar.webp" width="44" height="44" alt="" decoding="async"></a>
+<a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST"><img class="noxis-desktop-album-art" src="wild-wels-west/assets/backgrounds/cover-official.jpg" width="44" height="44" alt="" decoding="async"></a>
 <a class="hotspot academy-hotspot" href="academy/" aria-label="NOXIS ACADEMY"></a>
 <a class="hotspot jenseits-album-entry" href="jenseits-der-worte/" aria-label="Jenseits der Worte by Tara Noxis"><img src="https://jenseits-der-worte.taranoxis-author.chatgpt.site/cover.png" width="36" height="36" alt=""><span aria-hidden="true">Jenseits der Worte</span></a>
 
