@@ -1,0 +1,29 @@
+/* Scope to album controls only; leave imagery and navigation alone. */
+.noxis-clef{font:1.55rem "Noto Music","Segoe UI Symbol",serif;line-height:1}
+.noxis-track-cover{display:block;width:clamp(54px,12vw,104px);height:auto;aspect-ratio:1;object-fit:cover;margin:.35rem 0}
+#playerView[aria-label="Track player"]{grid-template-columns:1fr;gap:3px;background:none;border:0;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 5px #000}
+#playerView[aria-label="Track player"] #play,#playBtn:has(.noxis-clef){background:none;border:0;box-shadow:none;color:#ffe1a4;text-shadow:0 1px 5px #000}
+#playerView[aria-label="Track player"] #cover{width:clamp(54px,10vw,76px);height:auto}
+#track-view .tv-content>.tv-cover-wrap{display:block;width:clamp(54px,11vw,92px);margin:.35rem 0;align-self:start;grid-area:auto}
+#track-view .tv-content>.tv-cover-wrap[hidden]{display:none}
+#track-view .tv-content>.tv-cover-wrap img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#track-view .tv-play:not(.is-paused) .ic-play{display:none}
+#track-view .tv-play.is-paused .ic-play{display:block}
+#track-view .tv-play:not(.is-paused) .ic-pause{display:block}
+#track-view .tv-play.is-paused .ic-pause{display:none}
+#player[aria-label="Music player"] .pbar{background:none;border:0;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 5px #000}
+#player[aria-label="Music player"] .orb{display:block;position:relative;inset:auto;transform:none;width:clamp(50px,11vw,82px);height:auto;aspect-ratio:1;margin:0 auto .35rem}
+#player[aria-label="Music player"] .prow1,#player[aria-label="Music player"] .prow2{padding-left:0}
+#player[aria-label="Music player"] .pseek{margin-inline:0}
+#player[aria-label="Music player"] .orb img{border:0}
+section.music-panel,#world #player.player{background:none;border:0;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 6px #000}
+#world #player.player .track{display:flex;flex-direction:column;align-items:center;gap:.22rem}
+#world #player.player .track img{width:clamp(46px,12vw,76px);height:auto;aspect-ratio:1}
+.noxis-media-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem .55rem;margin:.28rem 0;color:inherit}
+.noxis-media-bar .noxis-clef,#play.noxis-clef{appearance:none;min-width:44px;min-height:44px;background:transparent;border:0;box-shadow:none;color:inherit;cursor:pointer;text-shadow:0 1px 5px #000}
+.noxis-media-bar button{color:inherit}
+.noxis-media-bar input{accent-color:#e8bc78;margin:0}
+.noxis-media-bar input.noxis-seek{flex:1 1 32%;width:35%;min-width:4rem;max-width:22rem}
+.noxis-media-bar input.noxis-volume{width:clamp(38px,12vw,95px)}
+.noxis-media-bar .noxis-time{font-size:.77rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.noxis-media-enhanced{display:none!important}

@@ -123,6 +123,8 @@ main{position:relative;z-index:1}
 header .ep-buy{color:var(--accent);font-weight:650;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
 header .ep-buy:hover{color:#fff1cf}
 </style>
+
+<link rel="stylesheet" href="../assets/noxis-album-player.css?v=1">
 </head>
 <body>
 <div class="venue" aria-hidden="true"></div>
@@ -134,6 +136,7 @@ header .ep-buy:hover{color:#fff1cf}
     <div class="album-head"><button id="showCover" type="button" aria-label="View album cover"><img src="assets/shadows/album-cover.webp" width="108" height="108" alt=""></button><div><p class="kicker">Tara Noxis</p><h1>The Voice Behind the Shadows</h1></div></div>
     <p class="track-number" id="trackNumber">Track 01</p>
     <h2 id="trackTitle">Activation</h2>
+    <img id="noxis-track-cover" class="noxis-track-cover" src="assets/shadows/01-tara-noxis.webp?v=2071b233d74d" alt="Cover for Activation" width="160" height="160">
     <div class="playback" id="playback">
       <button class="clef-play" id="clefPlay" type="button" aria-label="Play Activation" title="Play Activation">
         <svg viewBox="0 0 24 32" aria-hidden="true" focusable="false">
@@ -327,6 +330,8 @@ async function selectTrack(id, play) {
     el('trackNumber').textContent = 'Track ' + t.number;
     el('trackTitle').textContent = t.title;
     audio.src = t.audio;
+    el('noxis-track-cover').src = t.cover;
+    el('noxis-track-cover').alt = 'Cover for ' + t.title;
     syncTimeline(true);
     audio.setAttribute('aria-label', 'Audio player: ' + t.title);
     el('showLyrics').setAttribute('aria-label', 'Lyrics for ' + t.title);

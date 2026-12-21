@@ -129,14 +129,9 @@
 
     /* individual cover only - the EP cover is NOT used as a substitute,
      * nothing is invented, no empty rectangle is shown */
-    if (track.cover) {
-      el.cover.src = track.cover;
-      el.cover.alt = "Cover - " + track.title;
-      el.coverWrap.hidden = false;
-    } else {
-      el.cover.removeAttribute("src");
-      el.coverWrap.hidden = true;
-    }
+    el.cover.src = track.cover || "assets/backgrounds/cover-official.jpg";
+    el.cover.alt = track.cover ? "Cover - " + track.title : "Cover - " + ep.title;
+    el.coverWrap.hidden = false;
     el.epLine.textContent = "A world of the EP " + ep.title + " - " + ep.location;
 
     /* description (hidden when none - nothing is invented) */

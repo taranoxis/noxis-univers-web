@@ -18,6 +18,8 @@
     .tv-sleep-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
   </style>
 <link rel="stylesheet" href="../assets/noxis-eq.css?v=1">
+
+<link rel="stylesheet" href="../assets/noxis-album-player.css?v=1">
 </head>
 <body data-view="cover">
 
@@ -131,9 +133,12 @@
           <p class="tv-status" data-tv="status" hidden></p>
 
           <!-- player floats in space: no box, no glass -->
+        <figure class="tv-cover-wrap" data-tv="coverWrap" hidden>
+          <img class="tv-cover" data-tv="cover" src="" alt="">
+        </figure>
           <div class="tv-player" aria-label="Audio player">
             <button class="tv-icon tv-play" data-tv="play" aria-label="Play or pause">
-              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <span class="ic-play noxis-clef" aria-hidden="true">𝄞</span>
               <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z"/></svg>
             </button>
             <button class="tv-icon" data-tv="stop" aria-label="Stop">
@@ -200,9 +205,6 @@
         </div>
 
         <!-- The artwork stays still in the song area, away from the rotating world. -->
-        <figure class="tv-cover-wrap" data-tv="coverWrap" hidden>
-          <img class="tv-cover" data-tv="cover" src="" alt="">
-        </figure>
       </div>
     </section>
 
@@ -236,7 +238,7 @@
   <script src="js/noxis/galaxy2d.js?v=25"></script>
   <script src="../assets/noxis-sleep-global.js?v=3"></script>
   <script src="../assets/noxis-eq.js?v=1"></script>
-  <script src="js/noxis/trackview.js?v=eq1"></script>
+  <script src="js/noxis/trackview.js?v=clef1"></script>
   <script src="js/noxis/app.js?v=23b"></script>
 <script>
 (function(){

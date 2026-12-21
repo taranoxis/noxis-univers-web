@@ -43,7 +43,7 @@ panel.innerHTML = `
 
 <div class="controls">
     <button id="previous">Previous</button>
-    <button id="play">Play / Pause</button>
+    <button id="play" class="noxis-clef" type="button" aria-label="Play">𝄞</button>
     <button id="next">Next</button>
     <button id="closePlayer">Back to Bar</button>
 </div>
@@ -107,10 +107,14 @@ document.getElementById("previous").onclick =
 document.getElementById("next").onclick =
     () => selectSong(current + 1, true);
 
-document.getElementById("play").onclick = () => {
+if (window.NoxisAlbumPlayer) {
+    NoxisAlbumPlayer.mount(audio, {button: document.getElementById("play")});
+} else {
+    document.getElementById("play").onclick = () => {
     if (audio.paused) audio.play().catch(console.warn);
     else audio.pause();
 };
+}
 
 audio.addEventListener("ended", () =>
     selectSong(current + 1, true)
