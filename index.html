@@ -2711,6 +2711,14 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 .scene .whisper-album-entry:hover img,.scene .whisper-album-entry:focus-visible img{box-shadow:0 0 0 2px #badbff,0 0 22px #72adf9;outline:none}
 @media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px){.scene .whisper-album-entry{display:none!important}}
 </style>
+<style id="noxis-legal-academy-portal">
+.scene .legal-academy-entry{position:absolute;left:15.2%;top:32.8%;bottom:auto;transform:translate(-50%,-50%);z-index:32;display:grid;place-items:center;width:clamp(34px,5vh,54px);height:clamp(34px,5vh,54px);padding:0;border:0;border-radius:50%;background:transparent;color:#ffe4a0;text-decoration:none}
+.scene .legal-academy-entry img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px #ffd17a99,0 0 15px #f4bc6d88}
+.scene .legal-academy-entry span{position:absolute;bottom:calc(100% + .55rem);left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;opacity:0;color:#ffe4a0;font:bold .87rem Georgia,serif;text-shadow:0 1px 5px #000,0 1px 9px #000;transition:opacity .2s}
+.scene .legal-academy-entry:hover span,.scene .legal-academy-entry:focus-visible span{opacity:1}
+.scene .legal-academy-entry:hover img,.scene .legal-academy-entry:focus-visible img{box-shadow:0 0 0 2px #ffd17a,0 0 22px #f4bc6d}
+@media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px){.scene .legal-academy-entry{display:none!important}}
+</style>
 <style id="noxis-desktop-album-covers">
 .scene .noxis-desktop-album-art{display:none}
 @media (min-width:1025px) and (hover:hover) and (pointer:fine){
@@ -2842,6 +2850,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
    href="blues-bar/"
    aria-label="NOXIS BLUES BAR"><img class="noxis-desktop-album-art" src="blues-bar/assets/images/bar.webp" width="44" height="44" alt="" decoding="async"></a>
 <a class="hotspot wild-wels-west-hotspot" href="wild-wels-west/" aria-label="WILD WELS WEST"><img class="noxis-desktop-album-art" src="wild-wels-west/assets/backgrounds/cover-official.jpg" width="44" height="44" alt="" decoding="async"></a>
+<a class="hotspot legal-academy-entry" href="academy/legal/" aria-label="NOXIS Legal Academy – AR_ON"><img src="academy/legal/assets/entrance.webp" width="44" height="44" alt="" decoding="async" loading="lazy"><span aria-hidden="true">NOXIS Legal Academy</span></a>
 <a class="hotspot academy-hotspot" href="academy/" aria-label="NOXIS ACADEMY"><img class="noxis-desktop-album-art" src="academy/assets/entrance.webp" width="44" height="44" alt="" decoding="async"></a>
 <a class="hotspot jenseits-album-entry" href="jenseits-der-worte/" aria-label="Jenseits der Worte by Tara Noxis"><img src="https://jenseits-der-worte.taranoxis-author.chatgpt.site/cover.png" width="36" height="36" alt=""><span aria-hidden="true">Jenseits der Worte</span></a>
 <a class="hotspot whisper-album-entry" href="https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/" aria-label="The Whisper of My Soul by Tara Noxis"><img src="https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/aproape/01-butterfly-original.png" width="44" height="44" alt="" decoding="async" loading="lazy"><span aria-hidden="true">The Whisper of My Soul</span></a>
@@ -5471,7 +5480,7 @@ if (returnPortal) {
 <script src="assets/noxis-soundlab-link.js?v=1"></script>
 
 <link rel="stylesheet" href="assets/noxis-mobile.css?v=4">
-<script src="assets/noxis-mobile-guestbook.js?v=17"></script>
+<script src="assets/noxis-mobile-guestbook.js?v=18"></script>
 <script defer src="assets/noxis-eq.js?v=1"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
