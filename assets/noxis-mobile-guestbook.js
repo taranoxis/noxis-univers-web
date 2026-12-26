@@ -25,6 +25,7 @@ const areas = [
   link('Books / Archive', 'Browse the books', '▤', 'books/', 'assets/mobile-card-covers/books.svg'),
   link('NOXIS Academy', 'Explore the lessons', '✎', 'academy/', 'academy/assets/entrance.webp'),
   link('NOXIS Legal Academy · AR_ON', 'Legal education · Presentation', '⚖', 'academy/legal/', 'academy/legal/assets/entrance.webp'),
+  link('NYXAR SENTINEL', 'Windows security monitor · Private beta presentation', '◉', 'https://nyxar-sentinel.taranoxis-author.chatgpt.site/', 'https://nyxar-sentinel.taranoxis-author.chatgpt.site/nyxar-icon.png'),
   link('Create', 'Open the creative space', '✎', 'create/', 'create/universe.webp'),
   link('AI Tools', 'Open the AI Release Assistant', '✧', 'ai-tools/', 'assets/mobile-card-covers/tools.svg'),
   action('Discover', 'Find NOXIS projects', '✷', 'discoverHotspot', false, 'assets/mobile-card-covers/discover.svg'),
