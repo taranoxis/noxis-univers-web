@@ -144,6 +144,14 @@ body.zoom .back-universe {
 
 <link rel="stylesheet" href="../assets/noxis-album-player.css?v=1">
 <script src="../assets/noxis-album-player.js?v=1"></script>
+<style>
+.garage-entry{position:absolute;left:83.8%;top:19%;width:15.8%;height:54%;z-index:3;display:flex;align-items:flex-end;justify-content:center;text-decoration:none;border:1px solid transparent;border-radius:4px;padding:.35rem;transition:box-shadow .3s,border-color .3s}
+.garage-entry span{background:#1b1005e8;color:#ffe9b0;font:bold clamp(9px,1.1vw,15px) Georgia,serif;text-align:center;padding:5px 8px;border-radius:9px;white-space:nowrap;opacity:0;transform:translateY(3px);transition:opacity .2s,transform .2s}
+.garage-entry:hover,.garage-entry:focus-visible{border-color:#e4b45c80;box-shadow:0 0 24px #dca24777}
+.garage-entry:hover span,.garage-entry:focus-visible span{opacity:1;transform:none}
+body.zoom .garage-entry{pointer-events:none;visibility:hidden}
+@media (hover:none){.garage-entry span{opacity:1;transform:none;font-size:clamp(8px,2.1vw,12px);padding:3px}}
+</style>
 </head>
 
 <body>
@@ -157,6 +165,7 @@ body.zoom .back-universe {
                 aria-label="Approach Jukebox"
                 onclick="document.body.classList.add('zoom')">
         </button>
+        <a class="garage-entry" href="garage/" aria-label="Enter the Garage: HAOS NOXIS — The Laptop Blues"><span>HAOS NOXIS</span></a>
     </div>
 </main>
 
