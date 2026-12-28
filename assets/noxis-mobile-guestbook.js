@@ -10,6 +10,7 @@ const albums = [
   action('Questions to the Universe', 'Explore the album', '✧', 'questionsGalaxyButton', false, 'projects/questions-to-the-universe/assets/entrance-cover.webp'),
   link('WILD WELS WEST', 'Listen to the EP', '♫', 'wild-wels-west/', 'wild-wels-west/assets/backgrounds/cover-official.jpg'),
   link('After Midnight · Blues Bar', 'Enter the Blues Bar', '♫', 'blues-bar/', 'blues-bar/assets/images/bar.webp'),
+  link('HAOS NOXIS · The Laptop Blues', 'NOXIS Garage · 6 tracks & manga preview', '♫', 'blues-bar/garage/', 'blues-bar/garage/assets/cover.webp'),
   link('Vocea Libertății', 'Enter the Sanctuar', '♫', 'sanctuar/', 'sanctuar/assets/entry.webp'),
   link('GENESIS', 'Listen to the EP', '✷', 'genesis/', 'genesis/media/01.webp'),
 ];
