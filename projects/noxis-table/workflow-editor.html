@@ -26,6 +26,15 @@
 .ed-toolbar .btn{font-size:11px}
 #einsBody label{display:block;color:#c7b9df;font-size:11px;margin:10px 0 4px}
 #einsBody textarea{resize:vertical;min-height:110px}#wfConnectTo{width:100%;margin-bottom:5px;background:#1a1428;color:#e3daf4;border:1px solid #a78bfa55;padding:7px}.agent-row .pal-item span:last-child{overflow-wrap:anywhere;min-width:0}
+@media(max-width:1100px){
+.ed-wrap{height:auto;grid-template-columns:170px minmax(0,1fr);grid-template-rows:520px auto}
+.ed-inspector{display:flex!important;grid-column:1/-1;border-left:0;border-top:1px solid #a78bfa33;min-height:180px;max-height:none;overflow:visible}
+.ed-main{min-width:0;height:520px}
+}
+@media(max-width:640px){
+.preview-bar{position:relative;flex-wrap:wrap;gap:8px}.preview-bar .brand{min-width:0}.preview-bar .brand h1{font-size:15px}.preview-bar .sub{font-size:8px}.preview-bar .spacer{display:none}
+.section{padding:10px 8px}.ed-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 440px auto}.ed-palette{max-height:300px;border:0;border-bottom:1px solid #a78bfa33}.ed-main{height:440px}.ed-inspector{grid-column:1}.ed-toolbar .zoombox{margin-left:0}.ed-hint{font-size:9px;max-width:95%}
+}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
