@@ -33,7 +33,7 @@ const areas = [
   link('AI Tools', 'Open the AI Release Assistant', '✧', 'ai-tools/', 'assets/mobile-card-covers/tools.svg'),
   action('Discover', 'Find NOXIS projects', '✷', 'discoverHotspot', false, 'assets/mobile-card-covers/discover.svg'),
   action('Guestbook', 'Read or leave a message', '✉', 'learnButton', false, 'assets/mobile-card-covers/guestbook.svg'),
-  link('Get the App', 'Open Gumroad in a new tab', '↓', 'https://taranoxis.gumroad.com/l/mswit?wanted=true', 'assets/mobile-card-covers/app.svg'),
+  link('NOXIS Android Apps', 'Explore the Android collection', '↓', 'android-apps/', 'assets/mobile-card-covers/app.svg'),
 ];
 const paths = [
   areas.find(item => item.href === 'books/'),
