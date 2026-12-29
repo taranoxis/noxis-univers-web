@@ -167,15 +167,18 @@ dialog[data-panel=journal] textarea,dialog[data-panel=journal] input:not([type=f
       <span id="page-count"></span>
       <button class="quiet" id="next-page">Next page</button>
     </nav>
-    <details id="write-entry" hidden>
+    <p id="book-load-status" role="status"></p>
+    <details id="write-entry">
       <summary>Leave a message</summary>
       <form id="guest-form">
-        <label>Name <input id="guest-name" maxlength="60" placeholder="Optional"></label>
-        <label>Message <textarea id="guest-message" rows="3" maxlength="1000" required></textarea></label>
+        <label>Nickname <input id="guest-name" maxlength="40" placeholder="Optional" autocomplete="nickname"></label>
+        <label>Message <textarea id="guest-message" rows="3" minlength="3" maxlength="600" required></textarea></label>
+        <p>Messages are reviewed before appearing in the shared NOXIS Guestbook. Your nickname and message will be public if approved. Please do not include personal information.</p>
         <button type="submit" class="quiet">Send for approval</button>
         <p id="guest-status" role="status"></p>
       </form>
     </details>
+    <p><a class="quiet" href="../" aria-label="NOXIS main Guestbook and moderation">NOXIS Hauptgästebuch · Account &amp; Moderation</a></p>
   </div>
   <div id="editor-content" hidden>
     <p class="muted">Private prototype changes are saved only in this browser.</p>
@@ -253,11 +256,25 @@ async function writeRecord(store, record) {
   });
 }
 
-const loaded = Promise.allSettled([records('acts'), records('guestbook')]).then(([savedActs, savedEntries]) => {
-  const catalog = new Map(initialActs.map(act=>[act.id,act]));
-  acts = Array.from(catalog.values());
-  entries = (savedEntries.value ?? []).sort((a, b) => a.created - b.created);
-});
+const loaded = Promise.resolve();
+let sharedGuestbook;
+function guestbookBackend(){return sharedGuestbook ??= import('../assets/noxis-guestbook-service.mjs').then(m=>m.default).catch(err=>{sharedGuestbook=undefined;throw err;});}
+let visitSequence=0;
+async function refreshGuestbook(){
+  const seq=++visitSequence;
+  const status=get('book-load-status');
+  status.textContent='Loading messages…';
+  try {
+    const backend=await guestbookBackend();
+    const messages=await backend.publicMessages();
+    if(seq!==visitSequence)return;
+    entries=messages.map(entry=>({name:entry.alias,message:entry.message,status:'approved'}));
+    page=0; renderBook(); status.textContent='';
+  } catch {
+    if(seq!==visitSequence)return;
+    status.textContent='Could not load messages. Close the Guestbook and reopen it to try again.';
+  }
+}
 
 function newId() {
   return globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + '-' + Math.random().toString(36).slice(2);
@@ -388,7 +405,7 @@ function renderBook() {
   const book = get('book-page');
   book.replaceChildren();
   if (approved[page]) book.append(...entryText(approved[page]));
-  else book.textContent = 'Das Gästebuch öffnet mit der Premiere.';
+  else book.textContent = 'Noch keine freigegebenen Einträge. Sei unser erster Gast!';
   get('page-count').textContent = (page + 1) + ' / ' + count;
   get('previous-page').disabled = page === 0;
   get('next-page').disabled = page + 1 >= count;
@@ -467,6 +484,7 @@ for (const prop of document.querySelectorAll('[data-panel]')) {
       renderBook();
     }
     showPanel(name);
+    if(name==='journal')void refreshGuestbook();
   };
 }
 
@@ -521,22 +539,22 @@ get('guest-form').onsubmit = async (event) => {
   const send = form.querySelector('button');
   const status = get('guest-status');
   const message = get('guest-message').value.trim();
-  if (!message) {
-    status.textContent = 'Write a message first.';
+  if (message.length < 3 || message.length > 600) {
+    status.textContent = 'Enter a message between 3 and 600 characters.';
     return;
   }
-  const entry = {
-    id: newId(), name: get('guest-name').value.trim() || 'Anonymous',
-    message, status: 'pending', created: Date.now()
-  };
+  if(send.disabled)return;
   send.disabled = true;
+  status.textContent = 'Sending…';
   try {
-    await writeRecord('guestbook', entry);
-    entries.push(entry);
+    const backend=await guestbookBackend();
+    await backend.submit(get('guest-name').value.trim() || 'Anonymous',message);
     form.reset();
-    status.textContent = 'Your message is waiting for approval.';
-  } catch {
-    status.textContent = 'Could not save your message in this browser.';
+    status.textContent = 'Sent for approval. Thank you!';
+  } catch(err) {
+    status.textContent = err?.message==='Confirm your email first'
+      ? 'Confirm your email first in the NOXIS main Guestbook.'
+      : 'Your message could not be sent. Please wait a moment and try again.';
   } finally {
     send.disabled = false;
   }
