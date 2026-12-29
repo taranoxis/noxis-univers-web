@@ -35,6 +35,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #mutantDragonEncyclopedia img{object-fit:contain}
 @media(max-width:750px){main{padding:24px 18px}.card{min-height:0}#mutantDragonEncyclopedia,#noxisGeneticChronicles{padding:16px!important}}
 </style>
+<style id="noxis-digital-laboratory">
+/* NOXIS DIGITAL: a research laboratory, not a catalog of boxes. */
+body{position:relative;background:radial-gradient(ellipse at 50% 12%,#302041 0%,#171123 42%,#080610 82%);}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(179,151,226,.035) 1px,transparent 1px),linear-gradient(rgba(179,151,226,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(#000 0%,transparent 90%);}
+main{position:relative}
+main::before{content:"NOXIS–DIGITAL";position:absolute;top:38px;right:24px;color:#c1b4d7;font-size:10px;letter-spacing:.24em;font-weight:400}
+header{position:relative;padding:70px 0 42px;isolation:isolate;}
+header::before,header::after{content:"";position:absolute;left:50%;top:46%;width:min(580px,88%);height:150px;transform:translate(-50%,-50%) rotate(-7deg);border:1px solid rgba(192,155,240,.12);border-radius:50%;z-index:-1;pointer-events:none}
+header::after{transform:translate(-50%,-50%) rotate(7deg);border-color:rgba(222,212,239,.08)}
+header>div{letter-spacing:.32em!important}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,67px);margin:22px 0 16px;letter-spacing:.11em;color:#e5e0ee;text-shadow:0 0 34px rgba(181,141,237,.27)}
+.subtitle{color:#c0b9cf}
+.grid{position:relative;gap:32px;margin:12px auto 34px;max-width:1080px;padding:12px 0 24px}
+.grid::before{content:"";position:absolute;left:16.5%;right:16.5%;top:52px;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(180,141,233,.5) 12%,rgba(202,177,242,.5) 88%,transparent);pointer-events:none}
+.grid .card{position:relative;text-align:center;border:0;border-radius:0;padding:8px 18px 24px;min-height:0;background:transparent;outline-offset:6px;box-shadow:none}
+.grid .card:hover,.grid .card:focus-visible{background:radial-gradient(ellipse at 50% 22%,rgba(161,110,233,.15),transparent 68%);transform:translateY(-2px);outline-offset:2px}
+.grid .symbol{position:relative;display:grid;place-items:center;margin:auto auto 22px;width:64px;height:64px;border:1px solid rgba(188,151,241,.40);border-radius:50%;font-size:27px;background:radial-gradient(circle,#382657 0%,#171023 75%);box-shadow:0 0 25px rgba(165,100,232,.16)}
+.grid .symbol::after{content:"";position:absolute;inset:-6px;border:1px dashed rgba(190,154,239,.18);border-radius:50%}
+.grid h2{font-size:19px;letter-spacing:.045em;font-weight:400;margin:8px 0 12px;color:#e3dded}
+.grid .card p{max-width:260px;margin:0 auto;min-height:72px;color:#c3b9d1}
+.grid .tag{font-size:9px;letter-spacing:.19em;color:#c3a6e9}
+.grid .card::after{content:"";position:absolute;left:27%;right:27%;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,rgba(179,145,229,.48),transparent)}
+footer{margin-top:24px}
+#mutantDragonEncyclopedia,#noxisGeneticChronicles{background:transparent!important;border-width:1px 0 0!important;border-radius:0!important;padding:26px 0!important}
+#mutantDragonEncyclopedia article{border-color:rgba(179,151,226,.15)!important;background:rgba(29,20,43,.35)}
+#mutantDragonEncyclopedia h2,#noxisGeneticChronicles h2{font-weight:400;letter-spacing:.05em}
+@media(max-width:750px){
+ main::before{top:26px;right:18px;font-size:8px}
+ header{padding:53px 0 22px}
+ header::before,header::after{height:92px}
+ h1{letter-spacing:.07em;margin:26px 0 14px}
+ .grid{gap:20px;margin-top:8px}
+ .grid::before{display:none}
+ .grid .card{padding:14px 12px 25px}
+ .grid .card p{min-height:0}
+ .grid .symbol{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.grid .card{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <main>
