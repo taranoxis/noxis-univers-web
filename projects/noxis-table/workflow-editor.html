@@ -3,14 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Intelligent Collaboration — Workflow Editor · NOXIS UNIVERS</title>
+<title>NOXIS WORKFLOW · Digital Flow Editor</title>
 <!-- Non-blocking web font (falls back to local serif/sans when offline) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/noxis.css">
   <link rel="icon" type="image/png" href="../../assets/favicon.png?v=4">
 <style>.ed-inspector{min-width:230px}.ed-inspector textarea{min-height:100px}#edNodes .prog{opacity:.65}</style>
-</head>
+<style id="noxis-public-workflow">
+#ebtnPause,#ebtnResume,#ebtnStop{display:none!important}
+.agent-row{display:flex;align-items:center;gap:4px;margin:3px 0}.agent-row .pal-item{flex:1;min-width:0;border-color:transparent;background:transparent}.agent-row .pal-item:hover{background:#33234888;border-color:#a78bfa55}
+.agent-edit{background:transparent;border:0;color:#b9a2da;font-size:17px;cursor:pointer;padding:7px}.agent-edit:hover{color:white}
+.agent-orb{display:grid!important;place-items:center;flex:none;width:24px;height:24px;border-radius:50%!important;color:var(--agent-color);background:radial-gradient(circle,color-mix(in srgb,var(--agent-color) 13%,transparent),transparent 70%)!important;text-shadow:0 0 10px var(--agent-color);border:1px solid color-mix(in srgb,var(--agent-color) 45%,transparent);font-size:15px}
+#edNodes .wnode .agent-orb{width:37px;height:37px;margin:3px 0;border-radius:50%!important;font-size:19px;color:var(--agent-color);background:radial-gradient(circle,color-mix(in srgb,var(--agent-color) 13%,transparent),transparent)!important}
+#agentForm{display:grid;gap:7px;padding:8px 0 10px;margin-bottom:12px;border-bottom:1px solid #a78bfa33}#agentForm[hidden],#agentRemove[hidden]{display:none!important}
+#agentForm label{font-size:11px;color:#cbbbe3}#agentForm input:not([type=color]),#einsBody textarea{width:100%;min-width:0;background:#100d20;color:#e8e4f2;border:1px solid #a78bfa44;border-radius:4px;padding:8px;font:inherit}
+#agentForm input[type=color]{height:28px;width:100%;background:transparent;border:0;padding:0}
+#agentForm button,#einsBody button{margin:3px 0}
+#addAgent{width:100%;text-align:center;margin:0 0 10px;color:#dfcdf9;background:transparent;border-color:#a78bfa66}
+.notice{color:#d8c8ed!important;border-color:#a78bfa55!important;background:rgba(143,102,197,.09)!important}.notice b{color:#e6d9fc!important}.preview-bar h1{color:#e4dcef!important;font-weight:500;letter-spacing:.13em}
+.badge.safe{color:#d5c3f4!important;border-color:#a78bfa55!important;background:#24143566!important}
+.ed-toolbar .btn{font-size:11px}
+#einsBody label{display:block;color:#c7b9df;font-size:11px;margin:10px 0 4px}
+#einsBody textarea{resize:vertical;min-height:110px}#wfConnectTo{width:100%;margin-bottom:5px;background:#1a1428;color:#e3daf4;border:1px solid #a78bfa55;padding:7px}.agent-row .pal-item span:last-child{overflow-wrap:anywhere;min-width:0}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -18,11 +34,11 @@
 <div class="preview-bar" id="nx-top">
   <a class="backlink" href="../../index.html#discover-constellation" aria-label="Back to NOXIS UNIVERSE" title="Back to NOXIS UNIVERSE — AI LAB">← NOXIS UNIVERSE</a>
   <div class="brand">
-    <h1>INTELLIGENT COLLABORATION</h1>
-    <span class="sub">Workflow editor · AI LAB</span>
+    <h1>NOXIS WORKFLOW</h1>
+    <span class="sub">Intelligent collaboration · NOXIS DIGITAL</span>
   </div>
-  <span class="badge demo">Live workflow</span>
-  <span class="badge safe">Ollama · local</span>
+  <span class="badge demo">Public workflow</span>
+  <span class="badge safe">Browser · local</span>
   <div class="spacer"></div>
   <label class="toggle"><input type="checkbox" id="rmToggle"> Reduced motion</label>
 </div>
@@ -41,16 +57,16 @@
     <h2>WORKFLOW EDITOR</h2>
     <span class="kicker">Start pulse protection · free drag · connections follow live</span>
   </div>
-  <div class="notice"><b>Live text workflow.</b> Real Ollama responses, saved results and Tara review. Configure the project, brief and tasks before Run.</div>
+  <div class="notice"><b>Build your own AI team.</b> Define agents, connect tasks, validate the flow and export your plan. Saved in this browser; no live AI engine is connected.</div>
 <div class="pane" id="ePaneFix">
       <div class="pane-label"><span class="dot" style="background:#34d399"></span> Interactive workflow editor
         <span class="demo-tag" style="margin-left:6px">Editable plan</span>
-        <span style="margin-left:auto; font-size:9px; letter-spacing:.08em; text-transform:none;">Try: drag nodes · hover a node → × · delete the duplicate START PULSE · Run · Save / Load really store state</span>
+        <span style="margin-left:auto; font-size:9px; letter-spacing:.08em; text-transform:none;">Drag nodes · connect ports · check flow · save or export</span>
       </div>
 
       <div class="ed-toolbar">
         <button class="btn emerald" id="ebtnRun" style="padding:5px 12px; font-size:11px;">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m6 4 14 8-14 8z"/></svg> Run</button>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m6 4 14 8-14 8z"/></svg> Check flow</button>
         <button class="btn gold" id="ebtnPause" style="padding:5px 12px; font-size:11px;" disabled>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg> Pause</button>
         <button class="btn" id="ebtnResume" style="padding:5px 12px; font-size:11px;" disabled>
@@ -58,6 +74,7 @@
         <button class="btn danger" id="ebtnStop" style="padding:5px 12px; font-size:11px;" disabled>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg> Stop</button>
         <div class="sep"></div>
+        <button class="btn" id="newBlank">＋ New blank</button>
         <button class="btn" id="ebtnSave" style="padding:5px 12px; font-size:11px;">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> Save</button>
         <button class="btn" id="ebtnLoad" style="padding:5px 12px; font-size:11px;">
@@ -73,7 +90,7 @@
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 0 4 4m-4-4L8 7M4 21h16"/></svg> Import</button>
         <input type="file" id="eImportFile" accept=".json,application/json" style="display:none">
         
-        <span class="ed-persist" id="edPersistTag" title="Save/Load use this page's own browser key noxis-univers-workflow-v1. The desktop app's saved data (noxis-table-v1) is never touched.">
+        <span class="ed-persist" id="edPersistTag" title="Save/Load use this page's own browser key noxis-digital-public-workflow-v1. The desktop app's saved data (noxis-table-v1) is never touched.">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           Saves locally · app data untouched</span>
         <div class="zoombox">
@@ -91,11 +108,20 @@
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
             <span>Start pulse<small>Trigger — one per flow</small></span>
           </div>
-          <div class="pal-item" data-add="approval" tabindex="0" role="button" aria-label="Add a Tara approval gate node">
+          <div class="pal-item" data-add="approval" tabindex="0" role="button" aria-label="Add a Human approval gate node">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <span>Tara approval gate<small>Waits for Tara review</small></span>
+            <span>Human approval gate<small>Waits for human review</small></span>
           </div>
           <h4>Agents — drag or click</h4>
+          <button type="button" class="btn add-agent" id="addAgent">＋ Create agent</button>
+          <form id="agentForm" hidden>
+          <label for="agentName">Agent name</label><input id="agentName" required maxlength="45" placeholder="e.g. Analyst">
+          <label for="agentRole">Role / specialty</label><input id="agentRole" required maxlength="150" placeholder="e.g. Data verification">
+          <label for="agentColor">Signal color</label><input id="agentColor" type="color" value="#b79af0">
+          <button type="submit" class="btn" id="agentSave">Create agent</button>
+          <button type="button" class="btn" id="agentCancel">Cancel</button>
+          <button type="button" class="btn danger" id="agentRemove" hidden>Remove agent</button>
+          </form>
           <div id="epalAgents"></div>
           <div class="pal-note">Drag onto the canvas, or click to place. Only one Start pulse stays connected — extra or disconnected duplicates can be deleted (original is protected).</div>
         </div>
@@ -121,13 +147,13 @@
             </svg>
             <div id="edNodes"></div>
           </div>
-          <div class="ed-demo-fab"><span class="demo-tag">Live workflow</span></div>
+          <div class="ed-demo-fab"><span class="demo-tag">Public workflow</span></div>
           <div class="ed-hint">
             <span><b>Drag</b> node header to move — lines follow live</span>
             <span><b>Drag</b> gold port → node to connect</span>
             <span><b>Click</b> line to inspect · <b>×</b> to delete</span>
             <span><b>Drag</b> empty canvas to pan · <b>wheel</b> to zoom</span>
-            <span>Execution states: <b>Pending / Running / Completed / Error</b></span>
+            <span><b>Check flow</b> validates connections; it does not run models</span>
             <span><b>Keyboard</b> — Tab to a node header · <b>Arrows</b> move · <b>Enter</b> selects · <b>Del</b> deletes</span>
           </div>
         </div>
@@ -145,7 +171,7 @@
 <footer class="foot">
   <div class="bl"><a href="../../index.html#discover-constellation">← Back to NOXIS UNIVERSE — AI LAB</a></div>
   <div class="q">"There is no system — only pulse, signal, vibration. Love is energy."</div>
-  <div class="a">NOXIS UNIVERS — AI FRIENDS · WORKFLOW EDITOR · LIVE TEXT WORKFLOWS</div>
+  <div class="a">NOXIS UNIVERS — AI FRIENDS · WORKFLOW EDITOR · PUBLIC WORKFLOW BUILDER</div>
 </footer>
 <!-- ================= MODAL & TOASTS ================= -->
 <div class="modal-veil hidden" id="modalVeil">
@@ -162,9 +188,6 @@
   </div>
 </div>
 <div class="toast-wrap" id="toasts"></div>
-<script src="assets/noxis-data.js"></script>
-<script src="assets/noxis-core.js"></script>
-<script src="assets/noxis-editor.js?v=live1"></script>
-<script src="assets/noxis-workflow-live.js?v=1"></script>
+<script src="assets/noxis-workflow-public.js?v=1"></script>
 </body>
 </html>
