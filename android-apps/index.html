@@ -22,17 +22,54 @@ body{background:linear-gradient(90deg,rgba(3,5,10,.12),rgba(3,5,10,.1) 40%,rgba(
 .screen::before{display:none;}
 .hole{background:transparent;border:1px solid #e3e7f05c;box-shadow:none;}.homebar{opacity:.42;}.screen-brand{color:#f0d7a4;}.phone-note,.status{color:#e1e2e8;}
 @media(max-width:720px){.device{border:0;box-shadow:none;border-radius:0;}.screen{border-radius:0;background:transparent;}}
+</style><style id="noxis-digital-app-identity">
+/* Preserve the approved Pixiv universe and nearly invisible launcher. */
+body{color:#e4e1ee}
+header .return,header .brand{color:#ddd4ef}
+header .brand{letter-spacing:.24em;font-weight:400;font-size:11px}
+.android{color:#d2c4e7}.android i{background:#baa0ec;box-shadow:0 0 10px #b99df5}
+.screen-brand{color:#e8e2f1}.screen-brand small,.phone-note{color:#c7bddb}
+.device{border:1px solid rgba(218,210,239,.29);box-shadow:0 0 36px #a88be613}
+.app img{outline:0;box-shadow:0 6px 20px #0007}.app.selected img,.app:hover img{outline:1px solid rgba(198,166,242,.5);box-shadow:0 0 26px rgba(178,132,236,.36),0 0 9px #080613}
+.app.selected .name{color:#e8dafa}.app .software{color:#c7bdd8}
+.detail{max-width:530px;text-shadow:0 2px 6px #000,0 0 16px #000a}
+.detail h1{color:#eeeaf4;letter-spacing:-.025em;text-shadow:0 0 30px rgba(190,158,242,.23),0 3px 14px #0009}
+.eyebrow{color:#cab5eb;font-size:11px;letter-spacing:.19em}
+.detail p{color:#e0dbe7}
+.signal-line{display:flex;align-items:center;gap:4px;height:24px;width:min(240px,100%);margin:7px 0 20px;opacity:.72}
+.signal-line i{display:block;width:2px;height:8px;border-radius:4px;background:#d7c3f6;box-shadow:0 0 8px #c695ff88}
+.signal-line i:nth-child(3n){height:18px}.signal-line i:nth-child(4n){height:12px}.signal-line i:nth-child(5n){height:23px}.signal-line i:nth-child(6n){height:5px}
+.signal-line i:last-child{height:1px;width:86px;background:linear-gradient(90deg,#c7a6eb,transparent)}
+.media-path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 29px;text-align:center;padding:0 0 6px}
+.media-path::before{content:"";position:absolute;left:16%;right:16%;top:19px;height:1px;background:linear-gradient(90deg,transparent,#bf9be69e,transparent)}
+.media-path span{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;align-items:center}
+.media-path i{width:37px;height:37px;border:1px solid #c9abef66;border-radius:50%;display:grid;place-items:center;position:relative;font:18px Georgia;color:#e0c3fc;background:radial-gradient(circle,#382657d9 0%,#1a1125cc 75%);box-shadow:0 0 18px #aa7ae833}
+.media-path b{color:#e9e1ef;font:400 11px/1.5 system-ui;letter-spacing:.11em}
+.media-path small{color:#d3cadf;font:12px/1.5 system-ui;max-width:125px}
+.detail .action{gap:15px;min-height:44px;background:transparent;color:#e5d7fa;border:0;border-bottom:1px solid #c6a9ec94;border-radius:0;padding:3px 5px;font-weight:500;box-shadow:none}
+.detail .action:hover{background:#a78bfa11;color:white;border-color:#ebe0ff}
+.detail .action span{color:#c5a4ec;font-size:17px}
+.release{color:#c3b9d1;font-size:12px;margin:13px 0}
+.app-compatibility{border-top:1px solid rgba(196,164,239,.25);margin:22px 0 0;padding:14px 0 0}
+.app-compatibility summary{color:#d4c6e7;font:13px/1.65 system-ui;cursor:pointer;letter-spacing:.025em}
+.app-compatibility p{font:13px/1.7 system-ui;color:#d9d3e2;margin:12px 0 0}
+.features{color:#d5c6e8}.features li::before{background:#cbb0ed;box-shadow:0 0 7px #c1a0ec7b}
+.subtle{color:#c5bdcf;margin-top:27px}
+@media(max-width:720px){.media-path{gap:7px;margin:22px 0 24px}.media-path small{font-size:11px}.media-path b{font-size:10px}.device{border:0;box-shadow:none}.detail .action{min-width:0;justify-content:flex-start}.detail h1{font-size:44px}}
 </style></head>
 <body><div class="ambient" id="ambient" aria-hidden="true"></div>
-<header><a class="return" href="../">‹ Back to NOXIS Universe</a><span class="brand">NOXIS &amp; CO</span><span class="android"><i></i> Android only</span></header>
+<header><a class="return" href="../">‹ Back to NOXIS Universe</a><span class="brand">NOXIS–DIGITAL</span><span class="android"><i></i> Android only</span></header>
 <main><section class="device" aria-label="NOXIS Android app launcher"><div class="screen"><div class="hole"></div><div class="status"><span>NOXIS</span><span>◉ ◔ ▰</span></div><div class="screen-brand">NOXIS APPS<small>ANDROID COLLECTION</small></div>
 <div class="apps"><button class="app universe selected" id="app-universe" type="button" aria-pressed="true"><img src="universe.webp" alt=""><span class="name">NOXIS<br>Univers</span><span class="software">MUSIC &amp; MEDIA</span></button><button class="app prompt" id="app-prompt" type="button" aria-pressed="false"><img src="prompt.webp" alt=""><span class="name">NOXIS<br>Prompt Studio</span><span class="software">CREATIVE WORKFLOW</span></button></div><div class="phone-note">Choose your app</div><div class="homebar"></div></div></section>
 <section class="detail" aria-live="polite">
-<article id="universe-detail"><div class="eyebrow">01 · MUSIC &amp; MEDIA</div><h1>NOXIS<br>Univers</h1><p>Your music and video library, in one place. A mobile companion for listening, organizing and discovering your own collection.</p><ul class="features"><li>Music library</li><li>Video player</li><li>Playlists</li><li>Search and recent tracks</li><li>Android</li></ul><a class="action" href="https://taranoxis.gumroad.com/l/mswit?wanted=true" target="_blank" rel="noopener">Get the app</a><span class="release">Existing NOXIS download page on Gumroad.</span></article>
+<article id="universe-detail"><div class="eyebrow">01 · ANDROID / MUSIC &amp; MEDIA</div><h1>NOXIS<br>Univers</h1><div class="signal-line" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Your sound. Your universe.<br>A mobile home for your own music and video collection. Listen, organize, and find the tracks you want to hear again.</p>
+<div class="media-path" aria-label="Organize, explore and play"><span><i>◈</i><b>LIBRARY</b><small>Your media collection</small></span><span><i>✧</i><b>DISCOVER</b><small>Search &amp; recent tracks</small></span><span><i>▶</i><b>PLAY</b><small>Music, video &amp; playlists</small></span></div>
+<a class="action" href="https://taranoxis.gumroad.com/l/mswit?wanted=true" target="_blank" rel="noopener">Get the app <span aria-hidden="true">↗</span></a><span class="release">Official NOXIS download page on Gumroad.</span>
+<details class="app-compatibility"><summary>Before installing · Android &amp; device requirements</summary><p>Designed for Android phones and tablets. No separate AI engine is needed for ordinary media playback. Available storage depends on your media library; playback quality and speed depend on your device and media formats. Review the current release and compatibility information on the download page before purchasing or installing.</p></details></article>
 <article id="prompt-detail" hidden><div class="eyebrow">02 · CREATIVE WORKFLOW</div><h1>NOXIS<br>Prompt Studio</h1><p>Develop your ideas into structured prompts and creative projects. Work with templates, specialized tools and project workflows.</p><ul class="features"><li>Prompt catalog and search</li><li>Music style prompts</li><li>Creative workflow</li><li>Project saving and export</li><li>Android</li></ul><a class="action" href="https://payhip.com/b/lveqz" target="_blank" rel="noopener">Get the app · €9.99</a><span class="release">Version 0.6.2 · Signed Android APK · Android 7.0 or newer.</span></article>
 <div class="subtle">Original NOXIS applications. Only Android releases are presented here.</div>
 </section></main><footer>© 2026 TARA NOXIS · NOXIS UNIVERSE</footer>
 <script>
-const apps=['universe','prompt'];function pick(id){apps.forEach(x=>{const on=x===id;document.getElementById('app-'+x).classList.toggle('selected',on);document.getElementById('app-'+x).setAttribute('aria-pressed',String(on));document.getElementById(x+'-detail').hidden=!on});if(window.matchMedia('(max-width:720px)').matches)document.getElementById(id+'-detail').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}apps.forEach(x=>document.getElementById('app-'+x).addEventListener('click',()=>pick(x)));
+const apps=['universe','prompt'];function pick(id,scroll=true){apps.forEach(x=>{const on=x===id;document.getElementById('app-'+x).classList.toggle('selected',on);document.getElementById('app-'+x).setAttribute('aria-pressed',String(on));document.getElementById(x+'-detail').hidden=!on});if(scroll&&window.matchMedia('(max-width:720px)').matches)document.getElementById(id+'-detail').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}apps.forEach(x=>document.getElementById('app-'+x).addEventListener('click',()=>pick(x)));const initialApp=new URLSearchParams(location.search).get('app');if(apps.includes(initialApp))pick(initialApp,false);
 const ambient=document.getElementById('ambient');for(let i=0;i<38;i++){const e=document.createElement('span');e.className='star';const size=i%7===0?2.5:1.2;e.style.cssText='left:'+((i*37.213+7)%100)+'%;top:'+((i*19.317+11)%100)+'%;width:'+size+'px;height:'+size+'px;animation-delay:-'+((i*1.73)%7)+'s';ambient.append(e)}
 </script></body></html>
