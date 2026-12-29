@@ -2771,6 +2771,12 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 .scene .kabarett-album-entry:hover img,.scene .kabarett-album-entry:focus-visible img{box-shadow:0 0 0 2px #ffd17a,0 0 22px #f4bc6d}
 @media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px){.scene .kabarett-album-entry{display:none!important}}
 </style>
+<style id="noxis-phone-entry">
+/* The illustrated phone itself is an invisible active entrance. */
+.scene .noxis-phone-entry{position:absolute;left:67.4%;top:5.5%;width:20.3%;height:53.4%;z-index:31;display:block;padding:0;border:0;background:transparent!important;clip-path:polygon(25% 0%,94% 5%,100% 10%,80% 97%,72% 100%,4% 91%,0% 85%,20% 5%);-webkit-tap-highlight-color:transparent}
+.scene .noxis-phone-entry:focus-visible{background:rgba(255,215,122,.12)!important}
+@media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px){.scene .noxis-phone-entry{display:none!important}}
+</style>
 </head>
 
 <body>
@@ -2859,6 +2865,8 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
       class="hotspot big-get"
       href="android-apps/" aria-label="NOXIS Android Apps" title="NOXIS Android Apps">
     </a>
+
+    <a class="hotspot noxis-phone-entry" href="android-apps/" aria-label="Open Android Apps from the phone" title="NOXIS Android Apps"></a>
 
     <a class="hotspot explore noxis-atelier-entry" id="exploreButton"
        href="atelier/"><span aria-hidden="true">✦</span>NOXIS Atelier</a>
