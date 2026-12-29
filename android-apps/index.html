@@ -14,6 +14,14 @@ footer{padding:10px 24px 24px;position:relative;text-align:center;z-index:1;font
 body{background:linear-gradient(90deg,rgba(3,5,10,.12),rgba(3,5,10,.1) 40%,rgba(3,5,10,.24) 70%,rgba(3,5,10,.08)),url('pixiv-universe.png') center center / cover no-repeat fixed;background-color:#08090d;color:#ede9e0}
 .ambient::before,.ambient::after{display:none}.ambient .star{opacity:.12}.detail{max-width:480px;text-shadow:0 2px 6px #000,0 0 15px #000b}.detail h1{color:#f9e6c6;text-shadow:0 2px 8px #000,0 0 24px #000a}.detail p,.subtle{color:#dedee5}.eyebrow{color:#d5deed}header,footer{text-shadow:0 2px 5px #000,0 0 12px #000}.device{box-shadow:0 25px 90px #000b,0 0 45px #dde5ff18,inset 0 0 1px 1px #e0cba3a0}
 @media(max-width:720px){body{background:linear-gradient(180deg,#05081180,#050811aa 45%,#050811d9),url('pixiv-universe.png') 72% center / cover no-repeat fixed}.detail{max-width:none}.screen{background:transparent}}
+
+/* A nearly invisible phone, with only a refined silver silhouette. */
+.device{padding:0;background:transparent;border:1px solid rgba(226,230,240,.37);border-radius:46px;box-shadow:0 0 23px rgba(219,232,255,.07);}
+.device::before{width:1px;right:-2px;background:#d9e0ec;opacity:.24;}
+.screen{background:transparent;border-radius:46px;text-shadow:0 2px 6px #000,0 0 10px #0008;}
+.screen::before{display:none;}
+.hole{background:transparent;border:1px solid #e3e7f05c;box-shadow:none;}.homebar{opacity:.42;}.screen-brand{color:#f0d7a4;}.phone-note,.status{color:#e1e2e8;}
+@media(max-width:720px){.device{border:0;box-shadow:none;border-radius:0;}.screen{border-radius:0;background:transparent;}}
 </style></head>
 <body><div class="ambient" id="ambient" aria-hidden="true"></div>
 <header><a class="return" href="../">‹ Back to NOXIS Universe</a><span class="brand">NOXIS &amp; CO</span><span class="android"><i></i> Android only</span></header>
