@@ -61,6 +61,24 @@ header .brand{letter-spacing:.24em;font-weight:400;font-size:11px}
 .digital-mark img{width:clamp(100px,12vw,145px);height:auto;display:block;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000 72%,transparent 100%);filter:drop-shadow(0 0 15px #8f53d844);opacity:.91}
 .digital-mark small{font:9px/1.3 system-ui;letter-spacing:.24em;color:#d4c3ed}
 @media(max-width:720px){.digital-mark{margin:18px auto 0;gap:5px}.digital-mark img{width:76px}.digital-mark small{font-size:8px}.phone-note{margin-top:12px}}
+</style><style id="noxis-prompt-studio-identity">
+#prompt-detail h1{font-size:clamp(37px,5.2vw,68px);line-height:1.04;margin-bottom:16px}
+#prompt-detail p{margin-bottom:20px}
+.prompt-signal{display:flex;align-items:center;gap:12px;margin:17px 0 17px;color:#dfc5ff;font:10px/1.2 system-ui;letter-spacing:.13em}
+.prompt-signal .spark{font:20px Georgia;color:#e3c9ff;text-shadow:0 0 14px #b796ff}
+.prompt-signal i{height:1px;width:clamp(14px,4vw,48px);background:linear-gradient(90deg,transparent,#bf9be69e,transparent)}
+.prompt-example{padding:9px 0 12px 16px;margin:0 0 18px;border-left:1px solid rgba(201,165,245,.5);background:linear-gradient(90deg,rgba(18,12,30,.63),transparent)}
+.example-label{display:block;color:#bfa5e5;font:9px system-ui;letter-spacing:.18em;margin-bottom:8px}
+.prompt-example code{color:#e3ddeb;font:13px/1.75 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.prompt-example code span{color:#c6a9ec}
+.prompt-features{font:13px/1.6 system-ui;color:#ddd5e6;list-style:none;padding:0;margin:0 0 22px}
+.prompt-features li{padding-left:17px;position:relative;margin:7px 0}
+.prompt-features li::before{content:'·';position:absolute;left:2px;color:#d4a9ff;font:bold 17px system-ui;line-height:18px;text-shadow:0 0 12px #a95af9}
+.prompt-compatibility dl{font:13px/1.6 system-ui;margin:13px 0;color:#ddd5e7}
+.prompt-compatibility dl div{display:grid;grid-template-columns:95px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid #c6a9ec20}
+.prompt-compatibility dt{color:#cdb5ea}.prompt-compatibility dd{margin:0}
+.prompt-compatibility .checksum{font:10px/1.55 ui-monospace,Consolas,monospace;color:#c5b7d5;overflow-wrap:anywhere}
+@media(max-width:720px){#prompt-detail h1{font-size:40px}.prompt-signal{gap:7px}.prompt-compatibility dl div{grid-template-columns:74px minmax(0,1fr);gap:8px}}
 </style></head>
 <body><div class="ambient" id="ambient" aria-hidden="true"></div>
 <header><a class="return" href="../">‹ Back to NOXIS Universe</a><span class="brand">NOXIS–DIGITAL</span><span class="android"><i></i> Android only</span></header>
@@ -71,7 +89,13 @@ header .brand{letter-spacing:.24em;font-weight:400;font-size:11px}
 <div class="media-path" aria-label="Organize, explore and play"><span><i>◈</i><b>LIBRARY</b><small>Your media collection</small></span><span><i>✧</i><b>DISCOVER</b><small>Search &amp; recent tracks</small></span><span><i>▶</i><b>PLAY</b><small>Music, video &amp; playlists</small></span></div>
 <a class="action" href="https://taranoxis.gumroad.com/l/mswit?wanted=true" target="_blank" rel="noopener">Get the app <span aria-hidden="true">↗</span></a><span class="release">Official NOXIS download page on Gumroad.</span>
 <details class="app-compatibility"><summary>Before installing · Android &amp; device requirements</summary><p>Designed for Android phones and tablets. No separate AI engine is needed for ordinary media playback. Available storage depends on your media library; playback quality and speed depend on your device and media formats. Review the current release and compatibility information on the download page before purchasing or installing.</p></details></article>
-<article id="prompt-detail" hidden><div class="eyebrow">02 · CREATIVE WORKFLOW</div><h1>NOXIS<br>Prompt Studio</h1><p>Develop your ideas into structured prompts and creative projects. Work with templates, specialized tools and project workflows.</p><ul class="features"><li>Prompt catalog and search</li><li>Music style prompts</li><li>Creative workflow</li><li>Project saving and export</li><li>Android</li></ul><a class="action" href="https://payhip.com/b/lveqz" target="_blank" rel="noopener">Get the app · €9.99</a><span class="release">Version 0.6.2 · Signed Android APK · Android 7.0 or newer.</span></article>
+<article id="prompt-detail" hidden><div class="eyebrow">02 · ANDROID / CREATIVE WORKFLOW</div><h1>NOXIS<br>Prompt Studio</h1>
+<p>From a spark to a structured prompt.<br>Organize your ideas, use specialized templates and prepare reusable creative workflows without losing your project thread.</p>
+<div class="prompt-signal" aria-label="Idea becomes structured prompt and then project"><span class="spark">✧</span><span>IDEA</span><i></i><span>STRUCTURE</span><i></i><span>EXPORT</span></div>
+<div class="prompt-example"><span class="example-label">MUSIC STYLE · EXAMPLE</span><code><span>genre</span> : cinematic rock<br><span>mood</span> : mysterious · powerful<br><span>instruments</span> : guitar · violin</code></div>
+<ul class="prompt-features"><li>Searchable prompt catalog and templates</li><li>Music-style prompt builder</li><li>Creative workflows, saved projects and backup/export</li></ul>
+<a class="action" href="https://payhip.com/b/lveqz" target="_blank" rel="noopener">Get the app · €9.99 <span aria-hidden="true">↗</span></a><span class="release">Version 0.6.2 · Signed Android APK · Android 7.0 / API 24 or newer.</span>
+<details class="app-compatibility prompt-compatibility"><summary>Before installing · Requirements &amp; what is included</summary><dl><div><dt>Platform</dt><dd>Android 7.0+ (API 24), phones and tablets. No iOS or Windows edition included.</dd></div><div><dt>Download</dt><dd>ZIP ~38.5 MB; APK inside ~78.2 MB. Allow additional space for installation and projects.</dd></div><div><dt>AI hardware</dt><dd>Dedicated VRAM is not required for writing or organizing prompts. Actual generation runs in a separate service or engine selected by you.</dd></div><div><dt>Internet &amp; credits</dt><dd>No AI models, external credits or paid subscriptions are bundled. Some features that open external websites require internet; other services may have their own charges.</dd></div><div><dt>Installation</dt><dd>The package includes the signed APK, installation guide, checksum and available third-party notices. Download only from the official listing.</dd></div></dl><p class="checksum"><b>APK SHA-256</b><br><code>2c410cc684b9fe7825acec86f290dbcc403af0285d9c1972b1717870273aeabc</code></p></details></article>
 <div class="subtle">Original NOXIS applications. Only Android releases are presented here.</div>
 </section></main><footer>© 2026 TARA NOXIS · NOXIS UNIVERSE</footer>
 <script>
