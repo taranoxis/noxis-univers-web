@@ -5,6 +5,7 @@ const action = (title, detail, icon, target, openUniverse = false, image) => ({t
 const albums = [
   link('The Whisper of My Soul', 'Tara Noxis · Two volumes · 18 tracks', '♫', 'https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/', 'https://whisper-of-my-soul-vortex.taranoxis-author.chatgpt.site/aproape/01-butterfly-original.png'),
   link('The Heart Remembers', 'Tara Noxis · 8 tracks', '♫', 'https://the-heart-remembers-noxis-stage.taranoxis-author.chatgpt.site/', 'https://the-heart-remembers-noxis-stage.taranoxis-author.chatgpt.site/assets/album.webp'),
+  link('Nebunia inimii', 'Tara Noxis · 8 tracks + bonus · 52 min', '♫', 'nebunia-inimii/', 'nebunia-inimii/portal.webp'),
   link('Jenseits der Worte', 'Tara Noxis · Listen to the album', '♫', 'jenseits-der-worte/', 'https://jenseits-der-worte.taranoxis-author.chatgpt.site/cover.png'),
   link('The Voice Behind the Shadows', 'Tara Noxis · Listen to the EP', '♫', 'tara-noxis/', 'tara-noxis/assets/shadows/album-cover.webp'),
   action('Questions to the Universe', 'Explore the album', '✧', 'questionsGalaxyButton', false, 'projects/questions-to-the-universe/assets/entrance-cover.webp'),
