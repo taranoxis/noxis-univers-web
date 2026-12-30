@@ -1,7 +1,7 @@
 /* NOXIS SOUND LAB LINK V1 — existing card navigation only */
 (()=>{
  'use strict';
- const target=new URL('../projects/sound-lab/',document.currentScript.src).href;
+ const target='https://taranoxis.github.io/noxis-digital/projects/sound-lab/';
  const seenDocs=new WeakSet(),seenFrames=new WeakSet();
  const title=text=>/^(?:the\s+)?sound\s*lab$/i.test(String(text||'').trim());
  function click(event){
