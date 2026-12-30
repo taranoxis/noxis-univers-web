@@ -2777,7 +2777,15 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 .scene .noxis-phone-entry:focus-visible{background:rgba(255,215,122,.12)!important}
 @media (max-width:1024px), (hover:none) and (pointer:coarse) and (max-width:1366px){.scene .noxis-phone-entry{display:none!important}}
 </style>
-</head>
+<style id="noxis-digital-entrance">
+#scene .digital-world-entry{position:absolute;top:1.55%;right:2%;left:auto;z-index:39;display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;padding:2px 6px;color:#e8ddff;font:400 clamp(10px,1vw,15px)/1.1 Georgia,serif;letter-spacing:.13em;text-shadow:0 1px 5px #090713,0 0 12px #9f72ec;white-space:nowrap;filter:drop-shadow(0 0 8px #caa6f9aa)}
+#scene .digital-world-entry svg{display:block;width:clamp(28px,3.8vw,48px);height:auto;overflow:visible;flex-shrink:0;transform-origin:center;animation:digital-wing 3.8s ease-in-out infinite}
+#scene .digital-world-entry:hover{color:white;filter:drop-shadow(0 0 12px #ddc2ff)}#scene .digital-world-entry:focus-visible{outline:2px solid #e1ccff;outline-offset:3px}
+@keyframes digital-wing{0%,100%{transform:translateY(0) scaleX(.95)}50%{transform:translateY(-3px) scaleX(1.05)}}
+.digital-path-link{display:inline-flex;align-items:center;gap:.45em;color:#e4ccff!important;text-decoration:none!important;letter-spacing:.12em;font:400 14px Georgia,serif;margin:12px 0;padding:8px 0;text-shadow:0 0 11px #b58aff99}.digital-path-link:hover{text-decoration:underline!important}
+@media(max-width:1024px),(hover:none) and (pointer:coarse) and (max-width:1366px){#scene .digital-world-entry{position:fixed;top:max(7px,env(safe-area-inset-top));right:8px;font-size:10px;gap:5px;min-height:44px;padding:4px 5px;background:radial-gradient(ellipse,#0c071bba,transparent 76%)}#scene .digital-world-entry svg{width:32px}}
+@media(prefers-reduced-motion:reduce){#scene .digital-world-entry svg{animation:none}}
+</style></head>
 
 <body>
 
@@ -2789,6 +2797,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 <div class="world">
 
   <div class="scene" id="scene">
+<a class="digital-world-entry" href="digital/" aria-label="Enter NOXIS DIGITAL"><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><defs><linearGradient id="digitalWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8eeff"/><stop offset="1" stop-color="#ad78ff"/></linearGradient></defs><g stroke="url(#digitalWing)" fill="#b486f322" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 29C17 3 2 0 4 14c2 14 12 20 24 18C18 40 14 47 24 45c5-1 7-7 8-16Z"/><path d="M32 29C47 3 62 0 60 14c-2 14-12 20-24 18 10 8 14 15 4 13-5-1-7-7-8-16Z"/><path d="M32 29C20 22 12 18 6 12m26 17c12-7 20-11 26-17M32 29l-9-13m9 13 9-13M32 29v12m0-14c-1-9-4-10-6-12m6 12c1-9 4-10 6-12" fill="none"/></g><circle cx="32" cy="29" r="2" fill="#fff"/></svg><span>NOXIS DIGITAL</span></a>
 
     <img
       class="scene-bg" id="noxisHeroArtwork"
@@ -3265,6 +3274,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 
     <div class="universe-head">
       <div class="small">THE UNIVERSE EXPANDS</div>
+<a class="digital-path-link" href="digital/">✧ NOXIS DIGITAL →</a>
 
       <h2>
         CHOOSE YOUR <span>PATH</span>
