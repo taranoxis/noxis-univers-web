@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="NOXIS CREATE — The Creative Universe. An explorable universe of AI generators: images, music, video, voice, avatars, text, apps, 3D worlds, AI models and local AI cores.">
 <title>NOXIS ✳ CREATE — The Creative Universe</title>
-<link rel="icon" href="../noxis-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/noxis-digital-sigil.webp" type="image/webp">
 <style>
   :root{
     --gold:#f5c451; --gold-soft:rgba(245,196,81,.55);
@@ -230,6 +230,66 @@ body{justify-content:flex-start;padding-top:64px;padding-bottom:24px}
 .sheet-body{min-height:0;padding:16px;overflow-wrap:anywhere}
 }
 @media(max-width:420px){.create-mobile-grid{grid-template-columns:1fr}.sheet-head .glyph{display:none}}
+
+
+/* NOXIS DIGITAL · a frameless creative universe. Artwork and all galleries stay unchanged. */
+:root{--gold:#cab2f5;--gold-soft:#bda4e57a;--cyan:#d4c9ed;--violet:#c3a7f5;--ink:#090d19;--panel-bg1:#17162ced;--panel-bg2:#090d19f7;--line:#c3abe527;--text:#e9e5f3;--muted:#b3abc9}
+body{background:radial-gradient(ellipse at 70% 22%,#25223a 0%,transparent 52%),#090d19}
+.stage{border-radius:0;box-shadow:none;background:transparent}
+.hotspot:hover::before,.hotspot:focus-visible::before,.hotspot.reveal::before{background:radial-gradient(ellipse,#caa8f52b,transparent 70%);box-shadow:none}
+.hotspot:focus-visible,.portal-return:focus-visible,#skyToggle:focus-visible,#closeBtn:focus-visible,.sheet a:focus-visible,.sheet button:focus-visible,.sheet summary:focus-visible{outline:2px solid #d5bcfa;outline-offset:3px}
+#skyToggle,.portal-return{border:0;border-radius:0;color:#e3d6fa;background:transparent;backdrop-filter:none;text-shadow:0 1px 9px #080915;padding:9px 5px}
+#skyToggle:hover,#skyToggle[aria-pressed=true],.portal-return:hover{color:#fff;box-shadow:none;text-decoration:underline;text-underline-offset:.32em}
+#hint{color:#ded0f5;text-shadow:0 0 12px #9f7fe8}
+#backdrop{background:#0b0d1cb3;backdrop-filter:blur(8px)}
+.sheet{border:0;box-shadow:none;background:radial-gradient(ellipse at 75% 15%,#2d2546 0%,transparent 55%),linear-gradient(180deg,var(--panel-bg1),var(--panel-bg2))}
+.sheet-head{border:0;background:transparent;padding:24px clamp(18px,4vw,36px) 16px}
+.sheet-head h2{color:#ece5f8;font-weight:400;text-shadow:0 0 22px #a88be555}
+.sheet-head .sub{color:#c1b4df}
+.glyph{border:0;background:none;box-shadow:none;color:#cdb4fa}
+#closeBtn{border:0;border-radius:0;background:transparent;color:#d8bfff}
+#closeBtn:hover,#closeBtn:focus-visible{box-shadow:none;text-shadow:0 0 14px #c6a9f5}
+.sheet-body{padding:16px clamp(18px,4vw,36px) 32px;scrollbar-color:#6d5988 transparent}
+.blurb,.prog p,.fam-body{color:#d8d1e4;font-size:15px;line-height:1.75}
+.kicker{color:#bfa5ed;font-size:12px}
+.prog{padding:18px 0 20px}
+.prog::after{content:none}
+.prog h3{font-size:20px;font-weight:500;letter-spacing:0}
+.prog h3 a,.foot a{color:#e3d1fa;border:0;text-decoration:none}
+.prog h3 a:hover,.foot a:hover{color:white;text-decoration:underline;text-underline-offset:.25em}
+.chips{gap:.7rem 1rem;margin:7px 0 9px}
+.chip{padding:0;border:0;border-radius:0;background:transparent;font-size:11px;letter-spacing:.07em;color:#baa6da}
+.c-local,.c-free,.c-oss{color:#b7d7c7}
+.c-online,.c-both{color:#c7b9ef}
+.c-freemium{color:#e0ca9e}
+.c-paid{color:#ecc0d4}
+.prog .req{border:0;padding:0;color:#b8abc9}
+.prog .req b{color:#dbc9f5}
+details.family{border:0;border-radius:0;background:transparent;margin:0 0 15px}
+details.family summary{padding:9px 0;background:transparent!important}
+details.family summary:hover{color:white}
+details.family .fam{color:#e3d3f6;font-weight:400;font-size:19px}
+details.family .cnt{border:0;padding:0;color:#c8b3ee}
+details.family summary::after{color:#d3b9fa}
+details.family[open] summary{border:0}
+.fam-body{padding:7px 0 17px}
+.models{gap:10px 14px}
+.model{border:0;border-radius:0;background:transparent;padding:0;color:#d6c3ef}
+a.model:hover,a.model:focus-visible{color:white;text-decoration:underline}
+code.cmd{border:0;border-radius:0;background:#0a0c1a55;color:#d7c4f5;padding:10px 0}
+.kw{color:#dec6ff}
+.note{border:0;border-radius:0;padding:5px 0;color:#c4b5d7;background:none}
+.crumbs button{border:0;border-radius:0;background:transparent;color:#cdb8f5;padding:5px 0;margin-right:10px}
+.crumbs button:hover{color:#fff;text-decoration:underline}
+@media(max-width:1024px),(hover:none) and (pointer:coarse) and (max-width:1366px){
+.create-mobile-nav{padding:22px clamp(20px,5vw,56px)}
+.create-mobile-nav h2{font-family:Georgia,serif;font-weight:400;color:#e1d1f6}
+.create-mobile-grid{gap:12px 24px}
+.create-mobile-grid button{border:0;border-radius:0;background:transparent;color:#e1d1f5;text-align:left;padding:8px 0;min-height:44px;font-weight:400}
+.create-mobile-grid button:hover{color:#fff;text-shadow:0 0 14px #b19cf599}
+.sheet-head{padding:14px 18px}
+.sheet-body{padding:10px 18px 30px}
+}
 
 </style>
 </head>
