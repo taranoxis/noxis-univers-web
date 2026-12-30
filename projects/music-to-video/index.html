@@ -32,13 +32,13 @@
   const $=id=>document.getElementById(id);
   const canvas=$('canvas'), g=canvas.getContext('2d',{alpha:false});
   const AudioCtor=window.AudioContext||window.webkitAudioContext;
-  let context=null, buffer=null, picture=null, backgroundVideo=null, backgroundUrl=null, active=null, audioVersion=0, coverVersion=0, outUrl=null;
+  let context=null, buffer=null, picture=null, backgroundVideo=null, backgroundUrl=null, visualLoading=false, active=null, audioVersion=0, coverVersion=0, outUrl=null;
   const inputs=['audio','cover','titleText','format','effect','start','length'].map($);
   const status=s=>$('status').textContent=s;
   const hasExport=!!(window.MediaRecorder&&canvas.captureStream&&AudioCtor);
   const supported=()=>{if(!hasExport)return null;return ['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||null};
   function ensureContext(){if(!context){if(!AudioCtor)throw Error('This browser does not support Web Audio. Try an updated Chrome or Edge.');context=new AudioCtor()}return context}
-  function updateButtons(){const ready=!!buffer&&!active;$('play').disabled=!ready;$('export').disabled=!ready||!supported();$('stop').disabled=!active;inputs.forEach(el=>el.disabled=!!active)}
+  function updateButtons(){const ready=!!buffer&&!active&&!visualLoading;$('play').disabled=!ready;$('export').disabled=!ready||!supported();$('stop').disabled=!active;inputs.forEach(el=>el.disabled=!!active)}
   function resetResult(){if(outUrl){URL.revokeObjectURL(outUrl);outUrl=null}$('download').hidden=true;$('download').removeAttribute('href')}
   function dimensions(){const sizes={vertical:[720,1280],landscape:[1280,720],square:[720,720]};const [w,h]=sizes[$('format').value]||sizes.vertical;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}}
   function coverFill(media,w,h,zoom){const mw=media.videoWidth||media.naturalWidth,mh=media.videoHeight||media.naturalHeight;if(!mw||!mh)return;const scale=Math.max(w/mw,h/mh)*zoom,iw=mw*scale,ih=mh*scale;g.drawImage(media,(w-iw)/2,(h-ih)/2,iw,ih)}
@@ -64,13 +64,13 @@
   });
   function clearVisual(){picture=null;if(backgroundVideo){backgroundVideo.pause();backgroundVideo.removeAttribute('src');backgroundVideo.load();backgroundVideo=null}if(backgroundUrl){URL.revokeObjectURL(backgroundUrl);backgroundUrl=null}}
   function videoReady(vid,url){return new Promise((resolve,reject)=>{let timer;const clean=()=>{clearTimeout(timer);vid.removeEventListener('loadeddata',ok);vid.removeEventListener('error',bad)};const ok=()=>{clean();resolve()};const bad=()=>{clean();reject(Error('Video could not be decoded by this browser.'))};vid.addEventListener('loadeddata',ok,{once:true});vid.addEventListener('error',bad,{once:true});timer=setTimeout(bad,15000);vid.src=url;vid.load()})}
-  $('cover').addEventListener('change',async()=>{const f=$('cover').files[0],v=++coverVersion;clearVisual();draw();resetResult();if(!f){$('visualInfo').textContent='Optional image or video background.';return}
+  $('cover').addEventListener('change',async()=>{const f=$('cover').files[0],v=++coverVersion;visualLoading=false;clearVisual();draw();resetResult();updateButtons();if(!f){$('visualInfo').textContent='Optional image or video background.';return}
     const isVideo=f.type.startsWith('video/')||/\.(mp4|webm|mov)$/i.test(f.name);
     if(f.size>(isVideo?150:20)*1024*1024){status(isVideo?'Video exceeds the 150 MB limit.':'Image exceeds the 20 MB limit.');return}
-    const url=URL.createObjectURL(f);let keep=false;status('Reading your visual file locally…');
+    const url=URL.createObjectURL(f);let keep=false;visualLoading=true;updateButtons();status('Reading your visual file locally…');
     try{if(isVideo){const vid=document.createElement('video');vid.preload='auto';vid.muted=true;vid.defaultMuted=true;vid.volume=0;vid.loop=true;vid.playsInline=true;await videoReady(vid,url);if(v!==coverVersion){vid.removeAttribute('src');vid.load();return}if(!Number.isFinite(vid.duration)||vid.duration<=0)throw Error('Invalid video duration.');backgroundVideo=vid;backgroundUrl=url;keep=true;$('visualInfo').textContent=f.name+' · '+vid.duration.toFixed(1)+' seconds · original soundtrack muted';status(buffer?'Video ready. Your selected song will be the soundtrack.':'Video ready. Choose your soundtrack.')}
       else{const img=new Image();img.src=url;await img.decode();if(v!==coverVersion)return;picture=img;$('visualInfo').textContent=f.name+' · '+img.naturalWidth+' × '+img.naturalHeight;status(buffer?'Cover ready. Preview or export.':'Cover ready. Choose audio.')}draw()}
-    catch(e){if(v===coverVersion){clearVisual();status('Visual file could not be opened: '+e.message);$('visualInfo').textContent='Try a PNG, JPG, WebP, MP4 or WebM file.'}}finally{if(!keep)URL.revokeObjectURL(url)}});
+    catch(e){if(v===coverVersion){clearVisual();status('Visual file could not be opened: '+e.message);$('visualInfo').textContent='Try a PNG, JPG, WebP, MP4 or WebM file.'}}finally{if(!keep)URL.revokeObjectURL(url);if(v===coverVersion){visualLoading=false;updateButtons()}}});
 
   ['format','effect','titleText'].forEach(id=>$(id).addEventListener('input',()=>{if(!active)draw()}));
   function segment(){let start=Number($('start').value),length=Number($('length').value);if(!Number.isFinite(start)||!Number.isFinite(length)||start<0||start>=buffer.duration-.03||length<1||length>60)throw Error('Choose a valid start and a clip length from 1 to 60 seconds.');return {start,duration:Math.min(length,buffer.duration-start)}}
