@@ -20,7 +20,7 @@ const areas = [
   action('Choose your path', 'Explore the Universe', '✦', 'biggerButton', false, 'assets/choose-your-path-final.png'),
   link('NOXIS Atelier', 'Explore the looks', '✦', 'atelier/', 'atelier/entrance.webp'),
   action('NOXIS Entities', 'Meet the NOXIS family', '✧', 'galleryButton', false, 'assets/noxis-entities-entrance.webp'),
-  link('NOXIS TV', 'Play music with a video or cover', '▸', 'noxis-tv/', 'assets/mobile-card-covers/tv.svg'),
+
   link('Music & Video Studio', 'Open the studio', '♫', 'music-video/', 'assets/mobile-card-covers/studio.svg'),
   link('Playlists', 'Open your music library', '♫', 'playlists/', 'assets/mobile-card-covers/playlists.svg'),
   action('Sleep Timer', 'Set a time to stop playback', '◷', 'noxisSleepCard', false, 'assets/noxis-sleep-cover.webp'),
