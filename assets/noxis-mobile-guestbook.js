@@ -30,14 +30,12 @@ const areas = [
   link('NOXIS Legal Academy · AR_ON', 'Legal education · Presentation', '⚖', 'academy/legal/', 'academy/legal/assets/entrance.webp'),
 
   link('NOXIS DIGITAL', 'Apps · AI · Creative laboratories', '🦋', 'https://taranoxis.github.io/noxis-digital/', 'https://taranoxis.github.io/noxis-digital/assets/noxis-digital-sigil.webp'),
-  action('Discover', 'Find NOXIS projects', '✷', 'discoverHotspot', false, 'assets/mobile-card-covers/discover.svg'),
   action('Guestbook', 'Read or leave a message', '✉', 'learnButton', false, 'assets/mobile-card-covers/guestbook.svg'),
 
 ];
 const paths = [
   areas.find(item => item.href === 'books/'),
   areas.find(item => item.href === 'https://taranoxis.github.io/noxis-digital/'),
-  action('Discover', 'Find NOXIS projects', '✷', 'discoverHotspot', false, 'assets/mobile-card-covers/discover.svg'),
   action('Back', 'Return to the homepage', '‹', 'universeClose'),
 ];
 function card(item) {
