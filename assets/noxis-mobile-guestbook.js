@@ -21,7 +21,6 @@ const areas = [
   link('NOXIS Atelier', 'Explore the looks', '✦', 'atelier/', 'atelier/entrance.webp'),
   action('NOXIS Entities', 'Meet the NOXIS family', '✧', 'galleryButton', false, 'assets/noxis-entities-entrance.webp'),
 
-  link('Music & Video Studio', 'Open the studio', '♫', 'music-video/', 'assets/mobile-card-covers/studio.svg'),
   link('Playlists', 'Open your music library', '♫', 'playlists/', 'assets/mobile-card-covers/playlists.svg'),
   action('Sleep Timer', 'Set a time to stop playback', '◷', 'noxisSleepCard', false, 'assets/noxis-sleep-cover.webp'),
   action('Equalizer', 'Shape your listening sound', '≋', 'noxisEqCard', false, 'assets/mobile-card-covers/equalizer.svg'),
