@@ -22,14 +22,14 @@ function paint(){
  const canvas=$('wave'),rect=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,1.5),width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
  const g=canvas.getContext('2d');if(!g)return;g.clearRect(0,0,width,height);
- g.strokeStyle='#223b48';g.lineWidth=1;for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,height*i/4);g.lineTo(width,height*i/4);g.stroke();}
- if(!state.buffer){g.fillStyle='#6f8998';g.font=`${11*ratio}px Segoe UI`;g.textAlign='center';g.fillText('A waveform will appear here',width/2,height/2);return;}
+ g.strokeStyle='#3a304f';g.lineWidth=1;for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,height*i/4);g.lineTo(width,height*i/4);g.stroke();}
+ if(!state.buffer){g.fillStyle='#b9acd2';g.font=`${11*ratio}px Segoe UI`;g.textAlign='center';g.fillText('A waveform will appear here',width/2,height/2);return;}
  const r=range(),a=r.start/state.buffer.duration*width,b=r.end/state.buffer.duration*width;
- g.fillStyle='#edc86d0f';g.fillRect(a,0,b-a,height);
+ g.fillStyle='#c5a3f21c';g.fillRect(a,0,b-a,height);
  const middle=height*.46,scale=height*.36;
- for(let i=0;i<state.peaks.length;i++){const x=i/(state.peaks.length-1)*width,p=state.peaks[i];g.strokeStyle=x>=a&&x<=b?'#e1be6d':'#526f7e';g.beginPath();g.moveTo(x,middle-Math.max(1,p*scale));g.lineTo(x,middle+Math.max(1,p*scale));g.stroke();}
- g.strokeStyle='#bda061';g.setLineDash([4*ratio,4*ratio]);for(const x of [a,b]){g.beginPath();g.moveTo(x,0);g.lineTo(x,height);g.stroke();}g.setLineDash([]);
- const cursor=(r.start+position())/state.buffer.duration*width;g.strokeStyle='#88e4e1';g.lineWidth=2*ratio;g.beginPath();g.moveTo(cursor,0);g.lineTo(cursor,height);g.stroke();
+ for(let i=0;i<state.peaks.length;i++){const x=i/(state.peaks.length-1)*width,p=state.peaks[i];g.strokeStyle=x>=a&&x<=b?'#d4bbff':'#73658e';g.beginPath();g.moveTo(x,middle-Math.max(1,p*scale));g.lineTo(x,middle+Math.max(1,p*scale));g.stroke();}
+ g.strokeStyle='#a88bd6';g.setLineDash([4*ratio,4*ratio]);for(const x of [a,b]){g.beginPath();g.moveTo(x,0);g.lineTo(x,height);g.stroke();}g.setLineDash([]);
+ const cursor=(r.start+position())/state.buffer.duration*width;g.strokeStyle='#e7e0ff';g.lineWidth=2*ratio;g.beginPath();g.moveTo(cursor,0);g.lineTo(cursor,height);g.stroke();
 }
 function tick(){labels();$('seek').value=position();paint();if(state.playing)state.raf=requestAnimationFrame(tick);}
 function halt(reset=true){
