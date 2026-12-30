@@ -3025,6 +3025,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
         The voices, identities and creative forces
         connected inside the expanding Noxis universe.
       </p>
+      <p style="margin-top:16px"><a href="projects/noxis-bbq/" style="display:inline-flex;align-items:center;min-height:44px;color:#e5c27b;text-decoration:none;letter-spacing:.08em">✦ NOXIS BBQ · Where’s the Mustard?! →</a></p>
 
     </div>
 
@@ -3471,6 +3472,10 @@ galleryButton.addEventListener(
   "click",
   openGallery
 );
+
+function returnToNoxisEntities(){if(location.hash==="#noxis-entities")openGallery();}
+returnToNoxisEntities();
+window.addEventListener("hashchange",returnToNoxisEntities);
 
 galleryClose.addEventListener(
   "click",
