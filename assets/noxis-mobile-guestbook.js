@@ -25,21 +25,19 @@ const areas = [
   link('Playlists', 'Open your music library', '♫', 'playlists/', 'assets/mobile-card-covers/playlists.svg'),
   action('Sleep Timer', 'Set a time to stop playback', '◷', 'noxisSleepCard', false, 'assets/noxis-sleep-cover.webp'),
   action('Equalizer', 'Shape your listening sound', '≋', 'noxisEqCard', false, 'assets/mobile-card-covers/equalizer.svg'),
-  link('AI Friends', 'Meet the AI companions', '✦', 'ai-friends/', 'assets/mobile-card-covers/friends.svg'),
+
   link('Books / Archive', 'Browse the books', '▤', 'books/', 'assets/mobile-card-covers/books.svg'),
   link('NOXIS Academy', 'Explore the lessons', '✎', 'academy/', 'academy/assets/entrance.webp'),
   link('NOXIS Legal Academy · AR_ON', 'Legal education · Presentation', '⚖', 'academy/legal/', 'academy/legal/assets/entrance.webp'),
-  link('NYXAR SENTINEL', 'Windows security monitor · Private beta presentation', '◉', 'https://nyxar-sentinel.taranoxis-author.chatgpt.site/', 'https://nyxar-sentinel.taranoxis-author.chatgpt.site/nyxar-icon.png'),
-  link('Create', 'Open the creative space', '✎', 'create/', 'create/universe.webp'),
-  link('AI Tools', 'Open the AI Release Assistant', '✧', 'ai-tools/', 'assets/mobile-card-covers/tools.svg'),
+
+  link('NOXIS DIGITAL', 'Apps · AI · Creative laboratories', '🦋', 'https://taranoxis.github.io/noxis-digital/', 'https://taranoxis.github.io/noxis-digital/assets/noxis-digital-sigil.webp'),
   action('Discover', 'Find NOXIS projects', '✷', 'discoverHotspot', false, 'assets/mobile-card-covers/discover.svg'),
   action('Guestbook', 'Read or leave a message', '✉', 'learnButton', false, 'assets/mobile-card-covers/guestbook.svg'),
-  link('NOXIS Android Apps', 'Explore the Android collection', '↓', 'android-apps/', 'assets/mobile-card-covers/app.svg'),
+
 ];
 const paths = [
   areas.find(item => item.href === 'books/'),
-  areas.find(item => item.href === 'ai-friends/'),
-  areas.find(item => item.href === 'create/'),
+  areas.find(item => item.href === 'https://taranoxis.github.io/noxis-digital/'),
   action('Discover', 'Find NOXIS projects', '✷', 'discoverHotspot', false, 'assets/mobile-card-covers/discover.svg'),
   action('Back', 'Return to the homepage', '‹', 'universeClose'),
 ];
@@ -48,7 +46,7 @@ function card(item) {
   el.className = 'noxis-touch-card';
   if (item.href) {
     el.href = item.href;
-    if (item.href.startsWith('https:')) { el.target = '_blank'; el.rel = 'noopener'; }
+    if (item.href.startsWith('https:') && !item.href.startsWith('https://taranoxis.github.io/noxis-digital/')) { el.target = '_blank'; el.rel = 'noopener'; }
   } else {
     el.type = 'button';
     const target = document.getElementById(item.target);

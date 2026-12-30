@@ -2394,7 +2394,7 @@ button.discover-project:hover,button.discover-project:focus-visible{
 .nyra-id-button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
 .nyra-id-button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 </style>
-<link rel="stylesheet" href="ai-friends/chat.css">
+<link rel="stylesheet" href="https://taranoxis.github.io/noxis-digital/ai-friends/chat.css">
 <style>.scene .wild-wels-west-hotspot{left:81%;top:73%;width:9%;height:17%;border-radius:48% 48% 12% 12%;z-index:25}.scene .wild-wels-west-hotspot:focus-visible{outline:2px solid #F0C76D;outline-offset:3px}@media(max-aspect-ratio:4/5){.scene .wild-wels-west-hotspot{position:fixed;left:auto;right:12px;top:auto;bottom:12px;width:auto;height:auto;padding:10px 12px;border:1px solid #73D9DE;border-radius:20px;background:#071522!important;color:#F4FBFC}.scene .wild-wels-west-hotspot:after{content:"WILD WELS WEST";font-size:11px}}</style>
 <link rel="stylesheet" href="assets/noxis-guestbook.css?v=2">
 <style>
@@ -2785,7 +2785,7 @@ a.discover-project.discover-book:focus-visible{outline:2px solid #f0c76d;outline
 .digital-path-link{display:inline-flex;align-items:center;gap:.45em;color:#e4ccff!important;text-decoration:none!important;letter-spacing:.12em;font:400 14px Georgia,serif;margin:12px 0;padding:8px 0;text-shadow:0 0 11px #b58aff99}.digital-path-link:hover{text-decoration:underline!important}
 @media(max-width:1024px),(hover:none) and (pointer:coarse) and (max-width:1366px){#scene .digital-world-entry{position:fixed;top:max(7px,env(safe-area-inset-top));right:8px;font-size:10px;gap:5px;min-height:44px;padding:4px 5px;background:radial-gradient(ellipse,#0c071bba,transparent 76%)}#scene .digital-world-entry svg{width:32px}}
 @media(prefers-reduced-motion:reduce){#scene .digital-world-entry svg{animation:none}}
-</style></head>
+</style><script id="digital-legacy-route-redirect">(()=>{const q=new URLSearchParams(location.search);if(['experiments','ai','future'].includes(q.get('discover'))||location.hash==='#discover-ai'){location.replace('https://taranoxis.github.io/noxis-digital/#projects');}})();</script></head>
 
 <body>
 
@@ -3871,13 +3871,13 @@ document.addEventListener(
 
     
 <div class="discover-cards" id="discoverCards">
-      <button class="discover-card" data-section="experiments">
-        <span>✦</span><strong>EXPERIMENTS</strong>
-        <small>Explore new possibilities</small>
+      <button class="discover-card" data-section="experiments" data-digital-gateway>
+        <span>✦</span><strong>NOXIS DIGITAL</strong>
+        <small>Apps · AI · Creative laboratories</small>
       </button>
-      <button class="discover-card" data-section="ai">
-        <span>◇</span><strong>AI LAB</strong>
-        <small>Intelligent entities and systems</small>
+      <button class="discover-card" data-section="ai" data-family-gateway>
+        <span>◇</span><strong>NOXIS ENTITIES</strong>
+        <small>The family and its stories</small>
       </button>
       <button class="discover-card" data-section="library">
         <span>✧</span><strong>NOXIS LIBRARY</strong>
@@ -4125,7 +4125,7 @@ document.addEventListener(
         }
 
         const aiLabDestinations = {
-          "NOXISUNIVERS MOBILE": "projects/noxisunivers-mobile/",
+          "NOXISUNIVERS MOBILE": "https://taranoxis.github.io/noxis-digital/android-apps/?app=universe",
           "NOXISUNIVERS DESKTOP": "https://taranoxis.github.io/noxis-digital/projects/noxisunivers-desktop/",
           "NOXIS ENTITIES": "projects/noxis-bbq/",
           "NOXIS TABLE": "https://taranoxis.github.io/noxis-digital/projects/noxis-table/universe-view.html",
@@ -4222,6 +4222,8 @@ document.addEventListener(
 
   cards.querySelectorAll(".discover-card").forEach(card => {
     card.addEventListener("click", () => {
+      if(card.hasAttribute('data-digital-gateway')){location.assign('https://taranoxis.github.io/noxis-digital/');return;}
+      if(card.hasAttribute('data-family-gateway')){location.assign('projects/noxis-bbq/');return;}
       sectionTrigger = card;
       showSection(card.dataset.section);
     });
@@ -5541,7 +5543,7 @@ if (returnPortal) {
 <script src="assets/noxis-soundlab-link.js?v=2"></script>
 
 <link rel="stylesheet" href="assets/noxis-mobile.css?v=4">
-<script src="assets/noxis-mobile-guestbook.js?v=24"></script>
+<script src="assets/noxis-mobile-guestbook.js?v=25"></script>
 <script defer src="assets/noxis-eq.js?v=1"></script>
 <dialog id="noxisSleepDialog" aria-labelledby="noxisSleepTitle">
   <button class="sleep-close" type="button" aria-label="Close Sleep Timer">×</button>
