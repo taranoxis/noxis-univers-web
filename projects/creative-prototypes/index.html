@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/svg+xml" href="/noxis-favicon.svg">
+<link rel="icon" type="image/webp" href="../../assets/noxis-digital-sigil.webp">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOXIS IDEA FORGE</title>
@@ -79,6 +79,7 @@ footer{margin-top:24px}
 <main>
 <a class="back" href="../../index.html?discover=experiments">← BACK</a>
 <header>
+<img class="digital-sigil" src="../../assets/noxis-digital-sigil.webp" alt="NOXIS DIGITAL">
 <div style="color:#ba9ce7;letter-spacing:5px">NOXIS CREATIVE PROTOTYPES</div>
 <h1>IDEA FORGE</h1>
 <p class="subtitle">Where imagination becomes an experiment.<br>
@@ -2021,5 +2022,21 @@ WE PAY WITH IDEAS, NOT MONEY!
 }
 @media(prefers-reduced-motion:reduce){#mutantDragonEncyclopedia article img{transition:none!important;transform:none!important}}
 </style>
-</body>
+<style id="digital-frameless-workspaces">
+.digital-sigil{width:53px;height:53px;object-fit:contain;display:block;margin:0 auto 15px;filter:drop-shadow(0 0 23px #b38af06b)}
+#ideaWorkshop,#projectBuilder,#prototypeGallery,#visualPlayground,#miniaturePanel,#vortexDirectionPanel,#videoRecorder,.prototype-entry{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:clamp(5px,2vw,20px) 0!important}
+#ideaWorkshop button,#prototypeGallery button,#visualPlayground button,#projectBuilder button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#d4bbf7;padding:12px 8px;cursor:pointer}
+#ideaWorkshop button:hover,#prototypeGallery button:hover,#visualPlayground button:hover,#projectBuilder button:hover{color:#fff;text-decoration:underline;text-underline-offset:.35em}
+#visualPlayground button:disabled,#prototypeGallery button:disabled,#ideaWorkshop button:disabled{opacity:.42;cursor:default}
+#ideaWorkshop input:not([type=range]),#ideaWorkshop textarea,#prototypeGallery select,#visualPlayground select{background:linear-gradient(90deg,#30244888,transparent)!important;border:0!important;border-radius:0!important;color:#eee9f6!important;min-height:42px}
+#ideaWorkshop input::placeholder,#ideaWorkshop textarea::placeholder{color:#b9abc9}
+#visualPlayground select option,#prototypeGallery select option{background:#211831;color:#eee9f6}
+#particleCanvas{border:0!important;border-radius:0!important;box-shadow:none!important}
+#miniaturePanel>div:has(#miniCanvas){background:transparent!important;border-radius:0!important;padding:14px 0!important}
+.idea-entry{border:0;padding:12px 0;flex-wrap:wrap}
+#ideaWorkshop h2,#prototypeGallery h2,#visualPlayground h2,#projectBuilder h2{font-weight:400;letter-spacing:.045em;font-size:clamp(22px,3vw,30px)}
+#visualPlayground input[type=range]{accent-color:#c5a3f2}
+#ideaWorkshop label,#projectBuilder label{font-size:12px;letter-spacing:.08em;color:#d2b7f4}
+@media(max-width:750px){#visualPlayground button,#ideaWorkshop button,#prototypeGallery button{font-size:12px}.visual-controls{gap:15px}.digital-sigil{width:42px;height:42px}}
+</style></body>
 </html>
