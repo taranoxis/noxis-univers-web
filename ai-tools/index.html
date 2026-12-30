@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Prepare a prompt for your book or music release on Payhip, Facebook or X.">
-  <title>AI Release Assistant · NOXIS Univers</title>
-  <link rel="icon" href="../assets/favicon.png?v=2">
+  <title>AI Release Assistant · NOXIS DIGITAL</title>
+  <link rel="icon" href="../assets/noxis-digital-sigil.webp" type="image/webp">
   <style>
     :root{color-scheme:dark;--ink:#f7efe6;--muted:#c2c4d2;--gold:#edc582;--line:#625143;--panel:#111a26}
     *{box-sizing:border-box}
@@ -36,6 +36,38 @@
   
 /* NOXIS mobile responsive v1 */
 @media(max-width:64rem){nav,main{width:calc(100% - 1.5rem)}.columns{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields label{min-width:0}input,textarea,select{font-size:16px;min-height:48px}button,.action{min-height:48px}nav a{display:inline-flex;align-items:center;min-height:44px}.panel{overflow-wrap:anywhere}} @media(max-width:36rem){.fields{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:1fr}.actions>*{text-align:center}button[type=submit]{width:100%}#prompt{min-height:14rem}}
+
+/* NOXIS DIGITAL · a quiet, frameless writing desk */
+:root{--ink:#eeebf7;--muted:#c0b9cf;--gold:#cab2f5;--line:#c5abed24;--panel:transparent}
+body{background:radial-gradient(ellipse at 82% 18%,#28233d 0%,transparent 52%),radial-gradient(ellipse at 10% 85%,#141f35 0%,transparent 58%),#090d19}
+nav,main{width:min(74rem,calc(100% - clamp(2rem,10vw,8rem)))}
+nav{border:0;padding:1.55rem 0 1.2rem}
+nav a{display:inline-flex;align-items:center;gap:.75rem;color:#c7b5e3;text-decoration:none;font-size:.9rem}
+nav a::before{content:"";width:38px;aspect-ratio:1;background:url('../assets/noxis-digital-sigil.webp') center/contain no-repeat}
+nav a:hover{text-decoration:underline}
+header{margin:2rem 0 3rem}
+h1{font-weight:400;color:#eae0f8;text-shadow:0 0 32px #c29df33b;letter-spacing:-.03em}
+header p{font-size:1.1rem;max-width:45ch;margin:.7rem 0;color:#d4cbeb}
+.columns{gap:clamp(2rem,6vw,5rem)}
+.panel{border:0;border-radius:0;background:transparent;padding:0;box-shadow:none}
+h2{font-weight:400;font-size:1.9rem;color:#e4d8f6;margin:0 0 1.35rem}
+label{color:#c7b7e0;font-weight:450;font-size:.9rem;letter-spacing:.025em;margin-top:1rem}
+input,textarea,select{border:0;border-radius:0;background:linear-gradient(100deg,#26213d78,transparent 95%);color:#ede8f7;padding:.7rem .4rem}
+input::placeholder,textarea::placeholder{color:#a7a0b9}
+select option{background:#1b1830;color:#f0e9fb}
+input:focus,textarea:focus,select:focus{background:linear-gradient(100deg,#37295088,transparent)}
+textarea{line-height:1.6}
+#prompt{min-height:23rem;background:linear-gradient(100deg,#241d365c,transparent 95%);font-size:.95rem}
+button,.action,button[type=submit]{border:0;border-radius:0;background:transparent;padding:.65rem .1rem;color:#d4bdf8}
+button:hover:enabled,.action:hover{color:#fff;text-decoration:underline;text-underline-offset:.25em;text-shadow:0 0 12px #b19cf599}
+button[type=submit]{font-weight:500;letter-spacing:.035em;color:#e2caff;margin-top:1.35rem}
+button:disabled{opacity:.42}
+.actions{gap:.65rem 1.8rem}
+:focus-visible{outline:2px solid #d5bcfa;outline-offset:3px}
+.hint,.status{line-height:1.65;color:#b9aecb}
+@media(max-width:64rem){nav,main{width:calc(100% - 2.4rem)}.columns{gap:3rem}header{margin:1.5rem 0 2.2rem}}
+@media(max-width:36rem){nav,main{width:calc(100% - 2rem)}.actions{display:flex;flex-wrap:wrap;gap:1rem}button[type=submit]{width:auto}#prompt{min-height:15rem}}
+
 </style>
   <script src="release.js" defer></script>
 </head>
