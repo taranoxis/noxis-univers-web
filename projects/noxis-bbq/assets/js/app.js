@@ -9,7 +9,7 @@
 (() => {
   "use strict";
 
-  var BACK_URL = "../../index.html#discover-ai";
+  var BACK_URL = "../../#noxis-entities";
   var D = window.NOXIS_I18N;
   var LANGS = [
     { code: "ro", label: "Română", flag: "🇷🇴" },
