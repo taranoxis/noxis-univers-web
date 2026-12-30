@@ -253,3 +253,121 @@
 @media (max-height: 480px) and (pointer:coarse) {
   #friendsMessages { max-height:45dvh; }
 }
+
+/* NOXIS DIGITAL · open space, violet & silver; no framed conversations. */
+.friends-page{
+  display:block;
+  min-height:100dvh;
+  background-color:#090d19;
+  background-image:
+    radial-gradient(circle at 12px 19px,#d2cced68 0 1px,transparent 1.6px),
+    radial-gradient(circle at 53px 37px,#b6a1e660 0 .7px,transparent 1.3px),
+    radial-gradient(ellipse at 82% 18%,#282442 0%,transparent 55%),
+    radial-gradient(ellipse at 13% 88%,#171d36 0%,transparent 60%);
+  background-size:137px 149px,211px 167px,100% 100%,100% 100%;
+  color:#eae6f5;
+}
+#ai-friends{
+  width:min(72rem,100%);
+  height:100dvh;
+  min-height:100dvh;
+  max-height:100dvh;
+  margin:auto;
+  padding:clamp(1.25rem,4vw,3rem) clamp(1.5rem,6vw,4.75rem);
+  box-shadow:none;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#eae6f5;
+}
+#ai-friends .friends-header{align-items:center;gap:1.4rem;margin-bottom:clamp(2rem,4.5vh,3.8rem)}
+#friendsTitle{
+  display:flex;
+  align-items:center;
+  gap:.95rem;
+  color:#e5ddf3;
+  font:400 clamp(2.15rem,4.6vw,3.5rem)/1.1 Georgia,serif;
+  letter-spacing:-.025em;
+  text-shadow:0 0 35px #ae8dde30;
+}
+#friendsTitle::before{
+  content:"";
+  display:inline-block;
+  flex:0 0 auto;
+  width:clamp(38px,5vw,55px);
+  aspect-ratio:1;
+  background:url('../assets/noxis-digital-sigil.webp') center/contain no-repeat;
+}
+#ai-friends .friends-back{font-size:.875rem;letter-spacing:.025em;color:#c5b4df;text-decoration:none}
+#ai-friends .friends-back:hover{text-decoration:underline}
+#ai-friends .friends-picker{margin:.5rem 0 1.25rem;max-width:42rem;gap:1rem}
+#ai-friends .friends-picker label{font-size:.87rem;letter-spacing:.07em;color:#baa9d8}
+#ai-friends select{
+  border:none;
+  border-radius:0;
+  background:transparent;
+  color:#ece6f7;
+  font:500 1.08rem/1.5 system-ui,sans-serif;
+  padding:.65rem .15rem;
+  min-height:44px;
+}
+#ai-friends select option{background:#161b2c;color:#eee8f9}
+#ai-friends #friendsMessages{
+  padding:.8rem 0 1rem;
+  scrollbar-color:#655577 transparent;
+}
+#friendsMessages .friends-message,
+#friendsMessages .friends-message-user{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:.55rem .1rem;
+  margin:0 0 1.3rem;
+}
+#friendsMessages .friends-message-user{margin-inline-start:clamp(.65rem,5vw,3rem)}
+#friendsMessages strong{color:#cdb4fa}
+#friendsMessages .friends-message-user strong{color:#f1e7fa}
+#friendsMessages .friends-message p{color:#e2dcea;line-height:1.65}
+#ai-friends .friends-code{border:0;border-radius:0;background:#0b0f1c66}
+#ai-friends .friends-code-toolbar{background:transparent;color:#cab6ee;padding:.3rem 0}
+#ai-friends .friends-code pre{background:#0b0f1c55;color:#e3daf4}
+#ai-friends button{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#c8b7e5;
+  padding:.55rem .65rem;
+}
+#ai-friends button:hover:enabled{background:transparent;color:#f6eeff;text-shadow:0 0 14px #b19cf599}
+#ai-friends #friendsSend{
+  border:0;
+  background:transparent;
+  color:#e6d3ff;
+  font-weight:600;
+  padding-inline:0 .9rem;
+  text-shadow:0 0 14px #a88be566;
+}
+#ai-friends #friendsSend:hover:enabled{background:transparent;color:#fff;text-shadow:0 0 18px #d4b8ff}
+#ai-friends textarea{
+  border:0;
+  border-radius:0;
+  background:linear-gradient(100deg,#221b3860,transparent 94%);
+  color:#f1e9fa;
+  padding:.8rem .35rem;
+  min-height:4rem;
+}
+#ai-friends textarea:focus{background:linear-gradient(100deg,#2c244a66,transparent 94%)}
+#ai-friends :focus-visible{outline:2px solid #cbb0ff;outline-offset:3px}
+#ai-friends .friends-note,#friendsStatus{color:#b6adc7;line-height:1.6}
+#ai-friends .friends-attachment,#ai-friends .friends-file-status{color:#cbb6ee}
+#friendsMessages .friends-image{border-radius:0}
+#friendsForm>label{color:#d1bee9;letter-spacing:.03em}
+@media(max-width:64rem),(hover:none) and (pointer:coarse) and (max-width:85.375rem){
+  #ai-friends{height:auto;max-height:none;min-height:100dvh;padding:1.25rem 1.15rem max(1.25rem,env(safe-area-inset-bottom));overflow:visible}
+  #ai-friends .friends-header{margin-bottom:1.4rem}
+  #ai-friends .friends-picker{margin-bottom:.8rem}
+  #ai-friends .friends-actions{display:flex;flex-wrap:wrap;gap:.3rem .6rem}
+  #ai-friends .friends-actions button{min-height:44px}
+  #ai-friends select{font-size:1rem}
+}
+@media(max-width:380px){#friendsTitle{font-size:1.9rem;gap:.5rem}#ai-friends .friends-header{gap:.65rem}}
