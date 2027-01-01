@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- NOXIS: new public Universe entrance; legacy content stays below for deep links. -->
+<script id="noxis-public-origin-v36">
+(function(){
+  var q = new URLSearchParams(location.search);
+  var legacy = q.has("legacy") || Array.from(q.keys()).some(function(k){return k !== "v" && k.indexOf("utm_") !== 0;});
+  var hash = location.hash;
+  if (!legacy && (!hash || hash === "#choose-your-path")) {
+    var target = new URL("https://noxis-univers-origin-preview.taranoxis-author.chatgpt.site/");
+    q.forEach(function(value,key){if(key.indexOf("utm_")===0)target.searchParams.append(key,value);});
+    location.replace(target.href);
+  }
+})();
+</script>
+
 <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
