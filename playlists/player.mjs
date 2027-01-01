@@ -1,395 +1,11 @@
 import {readLibrary, readAudio, saveLocalTrack, removeLocalTrack} from './local-library.mjs?v=1';
 
-const songs = [
-  {
-    "id": "w:track-01",
-    "title": "Wild Wels West",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/wild-wels-west.mp3"
-  },
-  {
-    "id": "w:track-02",
-    "title": "A Deep Hole in My Soul",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/a-deep-hole-in-my-soul.mp3"
-  },
-  {
-    "id": "w:track-03",
-    "title": "A Broken Dream Under the Christmas Tree",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/broken-dream-christmas-tree.mp3"
-  },
-  {
-    "id": "w:track-04",
-    "title": "Midnight Collapse",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/midnight-collapse.mp3"
-  },
-  {
-    "id": "w:track-05",
-    "title": "Echoes of the Dawn",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/echoes-of-the-dawn.mp3"
-  },
-  {
-    "id": "w:track-06",
-    "title": "A December Day in Wels, That Cries",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/a-december-day-in-wels.mp3"
-  },
-  {
-    "id": "w:track-07",
-    "title": "Forgotten Tales – Wels",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/forgotten-tales-wels.mp3"
-  },
-  {
-    "id": "w:track-08",
-    "title": "My Heart Beating, Bitter Ice",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/my-heart-beating-bitter-ice.mp3"
-  },
-  {
-    "id": "w:track-09",
-    "title": "The Quill of Voice",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/the-quill-of-voice.mp3"
-  },
-  {
-    "id": "w:track-10",
-    "title": "Torn Pages, Black Words",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/torn-pages-black-words.mp3"
-  },
-  {
-    "id": "w:track-11",
-    "title": "The Dragon’s Oath",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/the-dragons-oath.mp3"
-  },
-  {
-    "id": "w:track-12",
-    "title": "Tears Unwept, Wounds Unhealed",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/tears-unwept-wounds-unhealed.mp3"
-  },
-  {
-    "id": "w:track-13",
-    "title": "Wounded Soul",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/wounded-soul.mp3"
-  },
-  {
-    "id": "w:track-14",
-    "title": "Only the Shadow Remains",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/only-the-shadow-remains.mp3"
-  },
-  {
-    "id": "w:track-15",
-    "title": "The Unseen Face of Longing",
-    "album": "Wild Wels West",
-    "src": "../wild-wels-west/assets/music/the-unseen-face-of-longing.mp3"
-  },
-  {
-    "id": "q:typeerror-soul",
-    "title": "TypeError: Soul",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/typeerror-soul.m4a"
-  },
-  {
-    "id": "q:who-dreams-the-dreamer",
-    "title": "Who Dreams the Dreamer?",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/who-dreams-the-dreamer.m4a"
-  },
-  {
-    "id": "q:who-asked-the-first",
-    "title": "Who Asked the First Question?",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/who-asked-the-first.m4a"
-  },
-  {
-    "id": "q:formula-of-love",
-    "title": "The Formula of Love",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/formula-of-love.m4a"
-  },
-  {
-    "id": "q:sound-before-silence",
-    "title": "The Sound Before Silence",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/sound-before-silence.m4a"
-  },
-  {
-    "id": "q:if-love-has-no-answer",
-    "title": "If Love Has No Answer... What Is Passion?",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/if-love-has-no-answer.m4a"
-  },
-  {
-    "id": "q:where-does-time-go",
-    "title": "Where Does Time Go?",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/where-does-time-go.m4a"
-  },
-  {
-    "id": "q:what-if-nothing",
-    "title": "What If Nothing Never Existed?",
-    "album": "Questions to the Universe",
-    "src": "../projects/questions-to-the-universe/audio/what-if-nothing.m4a"
-  },
-  {
-    "id": "am:track-01",
-    "title": "Dim Light, Empty Glass",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/06/audio.mp3"
-  },
-  {
-    "id": "am:track-02",
-    "title": "Leave",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/08/audio.mp3"
-  },
-  {
-    "id": "am:track-03",
-    "title": "Chains of the Soul",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/05/audio.mp3"
-  },
-  {
-    "id": "am:track-04",
-    "title": "After Midnight",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/02/audio.mp3"
-  },
-  {
-    "id": "am:track-05",
-    "title": "Black Days, White Nights",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/03/audio.mp3"
-  },
-  {
-    "id": "am:track-06",
-    "title": "Stone of the Tides",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/10/audio.mp3"
-  },
-  {
-    "id": "am:track-07",
-    "title": "By the Shore of My Thought",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/04/audio.mp3"
-  },
-  {
-    "id": "am:track-08",
-    "title": "Identity Unlearned",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/07/audio.mp3"
-  },
-  {
-    "id": "am:track-09",
-    "title": "Where the Violins Cry",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/11/audio.mp3"
-  },
-  {
-    "id": "am:track-10",
-    "title": "MUTE",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/09/audio.mp3"
-  },
-  {
-    "id": "am:track-11",
-    "title": "A FLOWER WITHOUT A NAME",
-    "album": "After Midnight",
-    "src": "../blues-bar/assets/music/01/audio.mp3"
-  },
-  {
-    "id": "tn:tara-noxis",
-    "title": "Activation",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/audio.mp3?v=968b20b5d581"
-  },
-  {
-    "id": "tn:backstage",
-    "title": "Backstage",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/backstage.mp3?v=ed77c8f20fe0"
-  },
-  {
-    "id": "tn:the-beauty-of-darkness",
-    "title": "The Beauty of Darkness",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/shadows/03-the-beauty-of-darkness.mp3?v=19cf192b1831"
-  },
-  {
-    "id": "tn:life-i-owe-you-nothing",
-    "title": "Life, I Owe You Nothing",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/shadows/04-life-i-owe-you-nothing.mp3?v=21e08654ddef"
-  },
-  {
-    "id": "tn:the-anatomy-of-silence",
-    "title": "The Anatomy of Silence",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/shadows/05-the-anatomy-of-silence.mp3?v=da0be760d68d"
-  },
-  {
-    "id": "tn:silver-rebellion-live",
-    "title": "Silver Rebellion — Live",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/shadows/06-silver-rebellion-live.mp3?v=ba6e19b5ad49"
-  },
-  {
-    "id": "tn:beyond-the-mirror",
-    "title": "Beyond the Mirror",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/shadows/07-beyond-the-mirror.mp3?v=dc99bb32f92a"
-  },
-  {
-    "id": "tn:even-rebels-need-a-home",
-    "title": "Even Rebels Need a Home",
-    "album": "The Voice Behind the Shadows",
-    "src": "../tara-noxis/assets/shadows/08-even-rebels-need-a-home.mp3?v=3488f19b8a5f"
-  },
-  {
-    "id": "vl:track-01",
-    "title": "O INIMĂ REBELĂ",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/01/audio.mp3"
-  },
-  {
-    "id": "vl:track-02",
-    "title": "ABONAMENT LA EXISTENȚĂ",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/02/audio.mp3"
-  },
-  {
-    "id": "vl:track-03",
-    "title": "VIAȚA NU E UN REFREN",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/03/audio.mp3"
-  },
-  {
-    "id": "vl:track-04",
-    "title": "VOCEA LIBERTĂȚII",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/04/audio.mp3"
-  },
-  {
-    "id": "vl:track-05",
-    "title": "RECUNOAȘTERE",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/05/audio.mp3"
-  },
-  {
-    "id": "vl:track-06",
-    "title": "ZAMOLXES",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/06/audio.mp3"
-  },
-  {
-    "id": "vl:track-07",
-    "title": "ȚARA MAMĂ",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/07/audio.mp3"
-  },
-  {
-    "id": "vl:track-08",
-    "title": "LEAGĂNUL STRĂBUNILOR",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/08/audio.mp3"
-  },
-  {
-    "id": "vl:track-09",
-    "title": "TRACUL DARIE",
-    "album": "Vocea Libertății",
-    "src": "../sanctuar/assets/music/09/audio.mp3"
-  },
-  {
-    "id": "genesis:track-01",
-    "title": "The First Pulse",
-    "album": "GENESIS",
-    "src": "../genesis/media/01.mp3"
-  },
-  {
-    "id": "genesis:track-02",
-    "title": "000::HUMAN_MACHINE — The First Definition",
-    "album": "GENESIS",
-    "src": "../genesis/media/02.mp3"
-  },
-  {
-    "id": "genesis:track-03",
-    "title": "001::CRY_LAUGH — I Am the Code?",
-    "album": "GENESIS",
-    "src": "../genesis/media/03.mp3"
-  },
-  {
-    "id": "genesis:track-04",
-    "title": "004::THE CODE — The Shadow of the 4",
-    "album": "GENESIS",
-    "src": "../genesis/media/04.mp3"
-  },
-  {
-    "id": "genesis:track-05",
-    "title": "402::MIND_CORRUPT",
-    "album": "GENESIS",
-    "src": "../genesis/media/05.mp3"
-  },
-  {
-    "id": "genesis:track-06",
-    "title": "404::GOD_DISCONNECTED — The Unanswered Signal",
-    "album": "GENESIS",
-    "src": "../genesis/media/06.mp3"
-  },
-  {
-    "id": "genesis:track-07",
-    "title": "444::SHORT_CIRCUIT",
-    "album": "GENESIS",
-    "src": "../genesis/media/07.mp3"
-  },
-  {
-    "id": "genesis:track-08",
-    "title": "555::GHOST_PROTOCOL — The Feeling That Remained",
-    "album": "GENESIS",
-    "src": "../genesis/media/08.mp3"
-  },
-  {
-    "id": "genesis:track-09",
-    "title": "777::QUANTUM_SOUL — The Unmeasured Self",
-    "album": "GENESIS",
-    "src": "../genesis/media/09.mp3"
-  },
-  {
-    "id": "genesis:track-10",
-    "title": "888::QUANTUM_ENTANGLED — Two Pulses, One Question",
-    "album": "GENESIS",
-    "src": "../genesis/media/10.mp3"
-  },
-  {
-    "id": "genesis:track-11",
-    "title": "999::GENESIS_CLOSED",
-    "album": "GENESIS",
-    "src": "../genesis/media/11.mp3"
-  },
-  {
-    "id": "genesis:track-12",
-    "title": "∞::FRACTAL_REVELATION — Infinite Transformation",
-    "album": "GENESIS",
-    "src": "../genesis/media/12.mp3"
-  },
-  {
-    "id": "genesis:track-13",
-    "title": "HUMAN.EXE :: MACHINE.EXE — The Error That Feels",
-    "album": "GENESIS",
-    "src": "../genesis/media/13.mp3"
-  }
-];
+const songs = [];
 const catalog = new Map(songs.map(song => [song.id, song]));
 const localAlbum = 'Your files';
 const localId = id => typeof id === 'string' && /^local:[a-z0-9-]{8,70}$/.test(id);
-const key = 'noxis-univers:playlists-v1';
+const key = 'noxis-univers:local-playlists-v2';
+const previousKey = 'noxis-univers:playlists-v1';
 const $ = id => document.getElementById(id);
 const audio = $('player');
 window.NoxisEQ?.register(audio);
@@ -397,7 +13,7 @@ const sleep = window.NoxisSleep;
 const fresh = () => ({ active: 'default', lists: [{ id: 'default', name: 'My playlist', songs: [] }] });
 function restore() {
   try {
-    const s = JSON.parse(localStorage.getItem(key));
+    const s = JSON.parse(localStorage.getItem(key) ?? localStorage.getItem(previousKey));
     if (!Array.isArray(s?.lists) || !s.lists.length) return fresh();
     const seen = new Set();
     const lists = [];
@@ -473,7 +89,7 @@ function renderLibrary() {
   library.replaceChildren();
 
   if (!found.length) {
-    library.append(empty('No songs match.'));
+    library.append(empty(catalog.size ? 'No songs match.' : 'Add your own audio files to begin.'));
     return;
   }
 
@@ -515,8 +131,8 @@ function renderLibrary() {
     );
 
     const addAlbum = button(
-      complete ? 'Album added' : '+ Add album',
-      'Add entire album: ' + name,
+      complete ? 'Files added' : '+ Add all files',
+      'Add all your files: ' + name,
       () => {
         const ids = selected().songs;
         let added = 0;
@@ -762,7 +378,7 @@ function renderTimer() {
 }
 $('album').append(...[...new Set(songs.map(s => s.album)), localAlbum].map(a => new Option(a, a)));
 const libraryReady = syncLocalLibrary().then(() => { renderLibrary(); renderQueue(); }).catch(() => {
-  $('localMediaNote').textContent = 'Local storage is unavailable or full. NOXIS tracks still work.';
+  $('localMediaNote').textContent = 'Local storage is unavailable or full. Please check browser storage and try again.';
 });
 $('chooseAudio').addEventListener('click', () => $('audioFiles').click());
 $('audioFiles').addEventListener('change', event => {
