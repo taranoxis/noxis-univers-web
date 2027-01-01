@@ -8,7 +8,7 @@
   var legacy = q.has("legacy") || Array.from(q.keys()).some(function(k){return k !== "v" && k.indexOf("utm_") !== 0;});
   var hash = location.hash;
   if (!legacy && (!hash || hash === "#choose-your-path")) {
-    var target = new URL("https://noxis-univers-origin-preview.taranoxis-author.chatgpt.site/");
+    var target = new URL("https://taranoxis.github.io/noxis-portal/");
     q.forEach(function(value,key){if(key.indexOf("utm_")===0)target.searchParams.append(key,value);});
     location.replace(target.href);
   }
